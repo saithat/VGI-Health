@@ -15,6 +15,8 @@ import { loadWorld } from "./world.js";
 import { loadRelease, releaseForPersona } from "./releases.js";
 import { daySeed } from "./night.js";
 import { sha256 } from "./program.js";
+import { requireBenchmarkCoverage } from "./benchmark-coverage.js";
+import type { TrainDay } from "./observe.js";
 import {
   simulationModesSchema,
   withSimulationModes,
@@ -54,7 +56,7 @@ async function prepare(night: number, id: string) {
   const params = world.personas.get(id);
   if (!params) throw Error("Missing persona");
   const persona = { id, userId: world.userId(id), params };
-  const past = [],
+  const past: TrainDay[] = [],
     versions = new Map<number, Program>();
   let memory: UserMemory = { actor: persona.userId, entries: [] };
   const declaredWorkload = [];
@@ -101,6 +103,13 @@ async function prepare(night: number, id: string) {
     await writeFile(file, content);
   }
   let timings: Record<string, number> = {};
+  type Pass = { simulations: number; simulationMs: number; captures: number; captureMs: number };
+  let passes: Record<string, Pass> = {};
+  function pass(day: number, policy = "expert") {
+    return passes[`${day}/${policy}`] ??= {
+      simulations: 0, simulationMs: 0, captures: 0, captureMs: 0,
+    };
+  }
   async function time<T>(phase: string, work: () => Promise<T>) {
     const start = performance.now();
     try {
@@ -116,8 +125,15 @@ async function prepare(night: number, id: string) {
       time("export", () => journal.renderScreens(i)),
     check: (i: Parameters<typeof journal.check>[0]) =>
       time("leanCheck", () => journal.check(i)),
-    simulate: (i: Parameters<typeof journal.simulate>[0]) =>
-      time(i.policy ?? "expert", () => journal.simulate(i)),
+    simulate: async (i: Parameters<typeof journal.simulate>[0]) => {
+      const row = pass(i.schedule.day, i.policy), start = performance.now();
+      row.simulations++;
+      try {
+        return await time(i.policy ?? "expert", () => journal.simulate(i));
+      } finally {
+        row.simulationMs += performance.now() - start;
+      }
+    },
   };
   const screens = new LeanScreenChecker(profiled, {
     artifactsDir: path.join(scratch, "screens"),
@@ -127,7 +143,16 @@ async function prepare(night: number, id: string) {
   });
   const ehr = geometryEhr(
     profiled,
-    (i) => time("geometry", () => screens.geometry(i)),
+    async (i) => {
+      const row = i.result ? pass(i.result.day, i.result.policy) : undefined;
+      const start = performance.now();
+      if (row) row.captures++;
+      try {
+        return await time("geometry", () => screens.geometry(i));
+      } finally {
+        if (row) row.captureMs += performance.now() - start;
+      }
+    },
     scratch,
     true,
   );
@@ -154,6 +179,7 @@ async function prepare(night: number, id: string) {
   const host = new ClimbHost(gate.measure, Infinity, async () => {});
   return async (label: string, patch: JsonPatchOp[]) => {
     timings = {};
+    passes = {};
     const start = performance.now();
     const { output: report } = await host.execute({
       command: "measure",
@@ -176,12 +202,16 @@ async function prepare(night: number, id: string) {
         label,
         ms,
         timings,
+        passes,
         processPeakKiB: process.resourceUsage().maxRSS,
         referenceStats: screens.referenceStats,
         digest: sha256(json),
         reason: z.object({ reason: z.string() }).parse(report).reason,
       }),
     );
+    requireBenchmarkCoverage(report, past.map(({ schedule }) => ({
+      day: schedule.day, tasks: schedule.tasks.length,
+    })));
   };
 }
 

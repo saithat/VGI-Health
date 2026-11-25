@@ -93,7 +93,21 @@ To benchmark P1, build the adapters once and run the harness from the repository
 export TMPDIR=/home/saithat/Projects/run-tmp
 (cd lean && lake -d ../scripts/measure-replay build)
 (cd agent && EHR_MEASURE_WORKERS=4 node --import tsx src/bench-hillclimb.ts 9)
+(cd agent && EHR_MEASURE_WORKERS=4 NODE_OPTIONS=--max-old-space-size=8192 node --import tsx src/bench-hillclimb.ts 9 --contended)
 ```
+
+The harness reports native simulation counts and time, and uncached geometry capture counts and time, by day and policy in `passes`. Expert counts include the expert convergence performed for bounded rehearsals. These are summed worker elapsed times; nested phases overlap. Each saved verdict must cover the expected days and task counts before and after for both policies. A gate refusal is saved for diagnosis and makes the benchmark exit unsuccessfully.
+
+### Current retained-input limitation
+
+On source `02ad11f9`, the retained P1 v6 is refused by the current native gate: `servicePriorAuth` requires a reachable request button and human request field on `w1Labs`. Both documented night-9 commands therefore stop before screen admission or replay. The following are refusal timings, not completed measures or evidence for the ten-minute target:
+
+| P1 new reorder | Wall seconds | Native check worker-seconds | Sampled process-tree peak GiB | Load averages before → after (1/5/15 min) |
+| --- | ---: | ---: | ---: | --- |
+| Alone | 0.894 | 0.884 | 0.45 | 1.53/0.84/0.36 → 1.64/0.99/0.44 |
+| Five personas | 1.128 | 1.117 | 0.90 | 0.90/0.88/0.43 → 4.15/1.77/0.76 |
+
+Geometry worker-seconds and convergence passes were zero in both runs. Memory was sampled once per second across the host and its children, including workspace preparation; `uptime` was recorded before and after each command. All six P1 verdict files (unchanged, reorder and repeat in both runs) were byte-identical, SHA-256 `01e91342935f848f4793816fd13e0e38149d5ce982288ffd21525f831d5e0ab0`; they contain the refusal and no scored tasks. A current-rule-compatible benchmark input is needed before profiling or comparing measurement optimizations. The historical measurements below remain historical.
 
 ### Historical P1 benchmark
 
