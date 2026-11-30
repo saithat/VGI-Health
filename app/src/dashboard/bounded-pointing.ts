@@ -11,8 +11,8 @@ type Observation = NonNullable<DayResult['observations']>[number];
 interface Row extends PointerEvent { t: number; result: unknown; }
 /** An ignored remembered-location click: no clinical event and, by
  * BOUNDED_POINT_ASSUMPTION, no additional scroll. */
-export function boundedMissClick(row: Pick<Row,'event'|'ops'|'result'>): string | null { return ghost(row as Row); }
-function ghost(row: Row): string | null {
+export function boundedMissClick(row: Pick<Row,'event'|'ops'|'result'>): string | null { return ghost(row); }
+function ghost(row: Pick<Row,'event'|'ops'|'result'>): string | null {
   if (row.result !== 'ignored' || !row.ops.includes('point') || !row.event || typeof row.event !== 'object' || !('click' in row.event)) return null;
   const payload = row.event.click;
   return payload && typeof payload === 'object' && 'comp' in payload && typeof payload.comp === 'string' && /^#+$/.test(payload.comp) ? payload.comp : null;
