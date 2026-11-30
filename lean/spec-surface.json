@@ -79,6 +79,7 @@
     "Ehr.Proofs.T2_receipts_sound",
     "Ehr.Proofs.T2_shownOnCommit_shown",
     "Ehr.Proofs.T3_cosign_distinct",
+    "Ehr.Proofs.T3_cosign_on_staff",
     "Ehr.Proofs.T3_macro_run",
     "Ehr.Proofs.T3_macro_step",
     "Ehr.Proofs.T3_prefill_never_human_only",
@@ -1085,6 +1086,7 @@
     "Ehr.Facts.receipts",
     "Ehr.Facts.record",
     "Ehr.Facts.sourcePatientId?",
+    "Ehr.Facts.staff?",
     "Ehr.Facts.weightToday?",
     "Ehr.Friction",
     "Ehr.Friction.accidental",
@@ -1433,6 +1435,7 @@
     "Ehr.Proofs.T2_receipts_sound",
     "Ehr.Proofs.T2_shownOnCommit_shown",
     "Ehr.Proofs.T3_cosign_distinct",
+    "Ehr.Proofs.T3_cosign_on_staff",
     "Ehr.Proofs.T3_macro_run",
     "Ehr.Proofs.T3_macro_step",
     "Ehr.Proofs.T3_prefill_never_human_only",
@@ -1521,6 +1524,8 @@
     "Ehr.Props.Reachable.wait",
     "Ehr.Props.ReceiptCovers",
     "Ehr.Props.ReceiptCovers.match_1",
+    "Ehr.Props.RecordAllowsCosign",
+    "Ehr.Props.RecordAllowsEntries",
     "Ehr.Props.RecordAllowsScans",
     "Ehr.Props.ReferencesResolve",
     "Ehr.Props.ReviewMetIn",
@@ -1963,6 +1968,7 @@
     "Ehr.Render.Fhir.displayOf",
     "Ehr.Render.Fhir.displayOf.match_1",
     "Ehr.Render.Fhir.documentVisible",
+    "Ehr.Render.Fhir.drugCodeMatches",
     "Ehr.Render.Fhir.encRow",
     "Ehr.Render.Fhir.encounterKindOf",
     "Ehr.Render.Fhir.encounterKindOf.match_1",
@@ -2101,6 +2107,7 @@
     "Ehr.Render.Fhir.resourceType",
     "Ehr.Render.Fhir.runFacts",
     "Ehr.Render.Fhir.runFacts.match_1",
+    "Ehr.Render.Fhir.rxnormSystem",
     "Ehr.Render.Fhir.scaled",
     "Ehr.Render.Fhir.scheduleRow",
     "Ehr.Render.Fhir.scheduleRows",
@@ -2117,6 +2124,10 @@
     "Ehr.Render.Fhir.socialFindingCodes",
     "Ehr.Render.Fhir.socialHistoryRow",
     "Ehr.Render.Fhir.socialHistoryRow.match_1",
+    "Ehr.Render.Fhir.staffOf",
+    "Ehr.Render.Fhir.staffRole?",
+    "Ehr.Render.Fhir.staffRole?.match_1",
+    "Ehr.Render.Fhir.staffRoleSystem",
     "Ehr.Render.Fhir.str",
     "Ehr.Render.Fhir.str._sparseCasesOn_1",
     "Ehr.Render.Fhir.str.match_1",
@@ -3907,8 +3918,10 @@
     "Ehr.UnitKind.rec",
     "Ehr.UnitKind.units",
     "Ehr.User",
+    "Ehr.User.casesOn",
     "Ehr.User.id",
     "Ehr.User.mk",
+    "Ehr.User.rec",
     "Ehr.User.role",
     "Ehr.UserId",
     "Ehr.Validation",
@@ -4554,6 +4567,12 @@
     "Ehr.instDecidableEqUnitKind",
     "Ehr.instDecidableEqUnitKind._proof_1",
     "Ehr.instDecidableEqUnitKind._proof_2",
+    "Ehr.instDecidableEqUser",
+    "Ehr.instDecidableEqUser.decEq",
+    "Ehr.instDecidableEqUser.decEq._proof_1",
+    "Ehr.instDecidableEqUser.decEq._proof_2",
+    "Ehr.instDecidableEqUser.decEq._proof_3",
+    "Ehr.instDecidableEqUser.decEq.match_1",
     "Ehr.instDecidableEqValidation",
     "Ehr.instDecidableEqValidation.decEq",
     "Ehr.instDecidableEqValidation.decEq._f",
@@ -5225,16 +5244,16 @@
     },
     {
       "displayName": "Ehr.Actor",
-      "endLine": 925,
+      "endLine": 936,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 921,
+      "line": 932,
       "name": "Ehr.Actor"
     },
     {
       "displayName": "Ehr.Actor.casesOn",
-      "endLine": 925,
+      "endLine": 936,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 921,
+      "line": 932,
       "name": "Ehr.Actor.casesOn"
     },
     {
@@ -5246,23 +5265,23 @@
     },
     {
       "displayName": "Ehr.Actor.human",
-      "endLine": 923,
+      "endLine": 934,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 923,
+      "line": 934,
       "name": "Ehr.Actor.human"
     },
     {
       "displayName": "Ehr.Actor.macro",
-      "endLine": 924,
+      "endLine": 935,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 924,
+      "line": 935,
       "name": "Ehr.Actor.macro"
     },
     {
       "displayName": "Ehr.Actor.rec",
-      "endLine": 925,
+      "endLine": 936,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 921,
+      "line": 932,
       "name": "Ehr.Actor.rec"
     },
     {
@@ -5617,135 +5636,135 @@
     },
     {
       "displayName": "Ehr.Captured",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 927,
+      "line": 938,
       "name": "Ehr.Captured"
     },
     {
       "displayName": "Ehr.Captured.byHuman",
-      "endLine": 933,
+      "endLine": 944,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 933,
+      "line": 944,
       "name": "Ehr.Captured.byHuman"
     },
     {
       "displayName": "Ehr.Captured.casesOn",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 927,
+      "line": 938,
       "name": "Ehr.Captured.casesOn"
     },
     {
       "displayName": "Ehr.Captured.confirmed",
-      "endLine": 935,
+      "endLine": 946,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 935,
+      "line": 946,
       "name": "Ehr.Captured.confirmed"
     },
     {
       "displayName": "Ehr.Captured.element",
-      "endLine": 929,
+      "endLine": 940,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 929,
+      "line": 940,
       "name": "Ehr.Captured.element"
     },
     {
       "displayName": "Ehr.Captured.enteredAt?",
-      "endLine": 939,
+      "endLine": 950,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 939,
+      "line": 950,
       "name": "Ehr.Captured.enteredAt?"
     },
     {
       "displayName": "Ehr.Captured.mk",
-      "endLine": 928,
+      "endLine": 939,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 928,
+      "line": 939,
       "name": "Ehr.Captured.mk"
     },
     {
       "displayName": "Ehr.Captured.provenance?",
-      "endLine": 937,
+      "endLine": 948,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 937,
+      "line": 948,
       "name": "Ehr.Captured.provenance?"
     },
     {
       "displayName": "Ehr.Captured.rec",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 927,
+      "line": 938,
       "name": "Ehr.Captured.rec"
     },
     {
       "displayName": "Ehr.Captured.slot",
-      "endLine": 930,
+      "endLine": 941,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 930,
+      "line": 941,
       "name": "Ehr.Captured.slot"
     },
     {
       "displayName": "Ehr.Captured.value",
-      "endLine": 931,
+      "endLine": 942,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 931,
+      "line": 942,
       "name": "Ehr.Captured.value"
     },
     {
       "displayName": "Ehr.Certificate",
-      "endLine": 1327,
+      "endLine": 1332,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1318,
+      "line": 1323,
       "name": "Ehr.Certificate"
     },
     {
       "displayName": "Ehr.Certificate.checkerVersion",
-      "endLine": 1324,
+      "endLine": 1329,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1324,
+      "line": 1329,
       "name": "Ehr.Certificate.checkerVersion"
     },
     {
       "displayName": "Ehr.Certificate.mk",
-      "endLine": 1319,
+      "endLine": 1324,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1319,
+      "line": 1324,
       "name": "Ehr.Certificate.mk"
     },
     {
       "displayName": "Ehr.Certificate.programHash",
-      "endLine": 1322,
+      "endLine": 1327,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1322,
+      "line": 1327,
       "name": "Ehr.Certificate.programHash"
     },
     {
       "displayName": "Ehr.Certificate.specHash",
-      "endLine": 1321,
+      "endLine": 1326,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1321,
+      "line": 1326,
       "name": "Ehr.Certificate.specHash"
     },
     {
       "displayName": "Ehr.Certificate.specVersion",
-      "endLine": 1320,
+      "endLine": 1325,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1320,
+      "line": 1325,
       "name": "Ehr.Certificate.specVersion"
     },
     {
       "displayName": "Ehr.Certificate.time",
-      "endLine": 1326,
+      "endLine": 1331,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1326,
+      "line": 1331,
       "name": "Ehr.Certificate.time"
     },
     {
       "displayName": "Ehr.Certificate.verdict",
-      "endLine": 1323,
+      "endLine": 1328,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1323,
+      "line": 1328,
       "name": "Ehr.Certificate.verdict"
     },
     {
@@ -5757,7 +5776,7 @@
     },
     {
       "displayName": "Ehr.Check.DoseCompletionObstruction.not_completable",
-      "endLine": 86,
+      "endLine": 90,
       "file": "lean/Ehr/Check/DoseCompletionObstruction.lean",
       "line": 74,
       "name": "Ehr.Check.DoseCompletionObstruction.not_completable"
@@ -5953,9 +5972,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.button",
-      "endLine": 161,
+      "endLine": 162,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 159,
+      "line": 160,
       "name": "Ehr.Check.EntryWitness.button"
     },
     {
@@ -6093,16 +6112,16 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.enter",
-      "endLine": 157,
+      "endLine": 158,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 155,
+      "line": 156,
       "name": "Ehr.Check.EntryWitness.enter"
     },
     {
       "displayName": "Ehr.Check.EntryWitness.enterAt",
-      "endLine": 153,
+      "endLine": 154,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 147,
+      "line": 148,
       "name": "Ehr.Check.EntryWitness.enterAt"
     },
     {
@@ -6114,9 +6133,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.entryScenario",
-      "endLine": 276,
+      "endLine": 277,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 259,
+      "line": 260,
       "name": "Ehr.Check.EntryWitness.entryScenario"
     },
     {
@@ -6142,16 +6161,16 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.facts",
-      "endLine": 23,
+      "endLine": 24,
       "file": "lean/Ehr/Check/EntryCases.lean",
       "line": 8,
       "name": "Ehr.Check.EntryWitness.facts"
     },
     {
       "displayName": "Ehr.Check.EntryWitness.field",
-      "endLine": 145,
+      "endLine": 146,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 141,
+      "line": 142,
       "name": "Ehr.Check.EntryWitness.field"
     },
     {
@@ -6170,9 +6189,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.fields",
-      "endLine": 71,
+      "endLine": 72,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 47,
+      "line": 48,
       "name": "Ehr.Check.EntryWitness.fields"
     },
     {
@@ -6184,16 +6203,16 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.finish",
-      "endLine": 218,
+      "endLine": 219,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 214,
+      "line": 215,
       "name": "Ehr.Check.EntryWitness.finish"
     },
     {
       "displayName": "Ehr.Check.EntryWitness.finishAt",
-      "endLine": 212,
+      "endLine": 213,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 180,
+      "line": 181,
       "name": "Ehr.Check.EntryWitness.finishAt"
     },
     {
@@ -6345,9 +6364,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.linkSource",
-      "endLine": 139,
+      "endLine": 140,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 135,
+      "line": 136,
       "name": "Ehr.Check.EntryWitness.linkSource"
     },
     {
@@ -6478,9 +6497,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.personaCommits",
-      "endLine": 45,
+      "endLine": 46,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 38,
+      "line": 39,
       "name": "Ehr.Check.EntryWitness.personaCommits"
     },
     {
@@ -6548,9 +6567,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.refusal",
-      "endLine": 178,
+      "endLine": 179,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 163,
+      "line": 164,
       "name": "Ehr.Check.EntryWitness.refusal"
     },
     {
@@ -6639,9 +6658,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.roleCommits",
-      "endLine": 294,
+      "endLine": 295,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 286,
+      "line": 287,
       "name": "Ehr.Check.EntryWitness.roleCommits"
     },
     {
@@ -6660,9 +6679,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.sample",
-      "endLine": 133,
+      "endLine": 134,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 73,
+      "line": 74,
       "name": "Ehr.Check.EntryWitness.sample"
     },
     {
@@ -6695,16 +6714,16 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.scene",
-      "endLine": 284,
+      "endLine": 285,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 278,
+      "line": 279,
       "name": "Ehr.Check.EntryWitness.scene"
     },
     {
       "displayName": "Ehr.Check.EntryWitness.selectionFacts",
-      "endLine": 36,
+      "endLine": 37,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 25,
+      "line": 26,
       "name": "Ehr.Check.EntryWitness.selectionFacts"
     },
     {
@@ -6723,9 +6742,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.supply",
-      "endLine": 257,
+      "endLine": 258,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 242,
+      "line": 243,
       "name": "Ehr.Check.EntryWitness.supply"
     },
     {
@@ -6744,9 +6763,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.supplyAt",
-      "endLine": 240,
+      "endLine": 241,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 220,
+      "line": 221,
       "name": "Ehr.Check.EntryWitness.supplyAt"
     },
     {
@@ -6842,9 +6861,9 @@
     },
     {
       "displayName": "Ehr.Check.EntryWitness.workload",
-      "endLine": 304,
+      "endLine": 305,
       "file": "lean/Ehr/Check/EntryCases.lean",
-      "line": 295,
+      "line": 296,
       "name": "Ehr.Check.EntryWitness.workload"
     },
     {
@@ -7178,7 +7197,7 @@
     },
     {
       "displayName": "Ehr.Check.ReviewTrace.correctionCases",
-      "endLine": 72,
+      "endLine": 73,
       "file": "lean/Ehr/Check/ClinicalCorrections.lean",
       "line": 19,
       "name": "Ehr.Check.ReviewTrace.correctionCases"
@@ -9817,9 +9836,9 @@
     },
     {
       "displayName": "Ehr.ClinicalFacts.field",
-      "endLine": 322,
+      "endLine": 324,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 318,
+      "line": 320,
       "name": "Ehr.ClinicalFacts.field"
     },
     {
@@ -10643,44 +10662,44 @@
     },
     {
       "displayName": "Ehr.CriticalDraft",
-      "endLine": 954,
+      "endLine": 959,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 948,
+      "line": 953,
       "name": "Ehr.CriticalDraft"
     },
     {
       "displayName": "Ehr.CriticalDraft.casesOn",
-      "endLine": 954,
+      "endLine": 959,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 948,
+      "line": 953,
       "name": "Ehr.CriticalDraft.casesOn"
     },
     {
       "displayName": "Ehr.CriticalDraft.mk",
-      "endLine": 951,
+      "endLine": 956,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 951,
+      "line": 956,
       "name": "Ehr.CriticalDraft.mk"
     },
     {
       "displayName": "Ehr.CriticalDraft.rec",
-      "endLine": 954,
+      "endLine": 959,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 948,
+      "line": 953,
       "name": "Ehr.CriticalDraft.rec"
     },
     {
       "displayName": "Ehr.CriticalDraft.result",
-      "endLine": 952,
+      "endLine": 957,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 952,
+      "line": 957,
       "name": "Ehr.CriticalDraft.result"
     },
     {
       "displayName": "Ehr.CriticalDraft.text",
-      "endLine": 953,
+      "endLine": 958,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 953,
+      "line": 958,
       "name": "Ehr.CriticalDraft.text"
     },
     {
@@ -11357,37 +11376,37 @@
     },
     {
       "displayName": "Ehr.Event",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1008,
+      "line": 1013,
       "name": "Ehr.Event"
     },
     {
       "displayName": "Ehr.Event.ack",
-      "endLine": 1017,
+      "endLine": 1022,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1016,
+      "line": 1021,
       "name": "Ehr.Event.ack"
     },
     {
       "displayName": "Ehr.Event.casesOn",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1008,
+      "line": 1013,
       "name": "Ehr.Event.casesOn"
     },
     {
       "displayName": "Ehr.Event.click",
-      "endLine": 1011,
+      "endLine": 1016,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1010,
+      "line": 1015,
       "name": "Ehr.Event.click"
     },
     {
       "displayName": "Ehr.Event.confirm",
-      "endLine": 1015,
+      "endLine": 1020,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1014,
+      "line": 1019,
       "name": "Ehr.Event.confirm"
     },
     {
@@ -11399,9 +11418,9 @@
     },
     {
       "displayName": "Ehr.Event.enter",
-      "endLine": 1013,
+      "endLine": 1018,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1013,
+      "line": 1018,
       "name": "Ehr.Event.enter"
     },
     {
@@ -11427,30 +11446,30 @@
     },
     {
       "displayName": "Ehr.Event.rec",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1008,
+      "line": 1013,
       "name": "Ehr.Event.rec"
     },
     {
       "displayName": "Ehr.Event.scroll",
-      "endLine": 1018,
+      "endLine": 1023,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1018,
+      "line": 1023,
       "name": "Ehr.Event.scroll"
     },
     {
       "displayName": "Ehr.Event.search",
-      "endLine": 1019,
+      "endLine": 1024,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1019,
+      "line": 1024,
       "name": "Ehr.Event.search"
     },
     {
       "displayName": "Ehr.Event.selectTab",
-      "endLine": 1012,
+      "endLine": 1017,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1012,
+      "line": 1017,
       "name": "Ehr.Event.selectTab"
     },
     {
@@ -11567,7 +11586,7 @@
     },
     {
       "displayName": "Ehr.Examples.Tiny.facts",
-      "endLine": 171,
+      "endLine": 173,
       "file": "lean/Ehr/Examples/Tiny.lean",
       "line": 159,
       "name": "Ehr.Examples.Tiny.facts"
@@ -11616,9 +11635,9 @@
     },
     {
       "displayName": "Ehr.Examples.Tiny.user",
-      "endLine": 174,
+      "endLine": 176,
       "file": "lean/Ehr/Examples/Tiny.lean",
-      "line": 173,
+      "line": 175,
       "name": "Ehr.Examples.Tiny.user"
     },
     {
@@ -11798,233 +11817,240 @@
     },
     {
       "displayName": "Ehr.Facts",
-      "endLine": 906,
+      "endLine": 917,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 861,
+      "line": 867,
       "name": "Ehr.Facts"
     },
     {
       "displayName": "Ehr.Facts.abnormalResult",
-      "endLine": 875,
+      "endLine": 881,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 875,
+      "line": 881,
       "name": "Ehr.Facts.abnormalResult"
     },
     {
       "displayName": "Ehr.Facts.allergyClasses",
-      "endLine": 867,
+      "endLine": 873,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 867,
+      "line": 873,
       "name": "Ehr.Facts.allergyClasses"
     },
     {
       "displayName": "Ehr.Facts.allergyVersion",
-      "endLine": 866,
+      "endLine": 872,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 866,
+      "line": 872,
       "name": "Ehr.Facts.allergyVersion"
     },
     {
       "displayName": "Ehr.Facts.artifactBindings?",
-      "endLine": 892,
+      "endLine": 898,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 892,
+      "line": 898,
       "name": "Ehr.Facts.artifactBindings?"
     },
     {
       "displayName": "Ehr.Facts.calendars?",
-      "endLine": 894,
+      "endLine": 900,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 894,
+      "line": 900,
       "name": "Ehr.Facts.calendars?"
     },
     {
       "displayName": "Ehr.Facts.careGaps",
-      "endLine": 874,
+      "endLine": 880,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 874,
+      "line": 880,
       "name": "Ehr.Facts.careGaps"
     },
     {
       "displayName": "Ehr.Facts.clinical?",
-      "endLine": 895,
+      "endLine": 901,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 895,
+      "line": 901,
       "name": "Ehr.Facts.clinical?"
     },
     {
       "displayName": "Ehr.Facts.codeTables?",
-      "endLine": 896,
+      "endLine": 902,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 896,
+      "line": 902,
       "name": "Ehr.Facts.codeTables?"
     },
     {
       "displayName": "Ehr.Facts.criticalResults?",
-      "endLine": 905,
+      "endLine": 911,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 905,
+      "line": 911,
       "name": "Ehr.Facts.criticalResults?"
     },
     {
       "displayName": "Ehr.Facts.currentMedClasses",
-      "endLine": 871,
+      "endLine": 877,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 871,
+      "line": 877,
       "name": "Ehr.Facts.currentMedClasses"
     },
     {
       "displayName": "Ehr.Facts.encounterKind?",
-      "endLine": 886,
+      "endLine": 892,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 886,
+      "line": 892,
       "name": "Ehr.Facts.encounterKind?"
     },
     {
       "displayName": "Ehr.Facts.encounterStart?",
-      "endLine": 891,
+      "endLine": 897,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 891,
+      "line": 897,
       "name": "Ehr.Facts.encounterStart?"
     },
     {
       "displayName": "Ehr.Facts.episodeId?",
-      "endLine": 887,
+      "endLine": 893,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 887,
+      "line": 893,
       "name": "Ehr.Facts.episodeId?"
     },
     {
       "displayName": "Ehr.Facts.epochMinute?",
-      "endLine": 889,
+      "endLine": 895,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 889,
+      "line": 895,
       "name": "Ehr.Facts.epochMinute?"
     },
     {
       "displayName": "Ehr.Facts.eventEvidence?",
-      "endLine": 893,
+      "endLine": 899,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 893,
+      "line": 899,
       "name": "Ehr.Facts.eventEvidence?"
     },
     {
       "displayName": "Ehr.Facts.historyVersion",
-      "endLine": 870,
+      "endLine": 876,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 870,
+      "line": 876,
       "name": "Ehr.Facts.historyVersion"
     },
     {
       "displayName": "Ehr.Facts.identity",
-      "endLine": 864,
+      "endLine": 870,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 864,
+      "line": 870,
       "name": "Ehr.Facts.identity"
     },
     {
       "displayName": "Ehr.Facts.infoPayloads?",
-      "endLine": 898,
+      "endLine": 904,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 898,
+      "line": 904,
       "name": "Ehr.Facts.infoPayloads?"
     },
     {
       "displayName": "Ehr.Facts.interactions?",
-      "endLine": 904,
+      "endLine": 910,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 904,
+      "line": 910,
       "name": "Ehr.Facts.interactions?"
     },
     {
       "displayName": "Ehr.Facts.medToGive?",
-      "endLine": 879,
+      "endLine": 885,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 879,
+      "line": 885,
       "name": "Ehr.Facts.medToGive?"
     },
     {
       "displayName": "Ehr.Facts.medsVersion",
-      "endLine": 868,
+      "endLine": 874,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 868,
+      "line": 874,
       "name": "Ehr.Facts.medsVersion"
     },
     {
       "displayName": "Ehr.Facts.mk",
-      "endLine": 862,
+      "endLine": 868,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 862,
+      "line": 868,
       "name": "Ehr.Facts.mk"
     },
     {
       "displayName": "Ehr.Facts.notesVersion",
-      "endLine": 869,
+      "endLine": 875,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 869,
+      "line": 875,
       "name": "Ehr.Facts.notesVersion"
     },
     {
       "displayName": "Ehr.Facts.now",
-      "endLine": 877,
+      "endLine": 883,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 877,
+      "line": 883,
       "name": "Ehr.Facts.now"
     },
     {
       "displayName": "Ehr.Facts.orderClocks?",
-      "endLine": 897,
+      "endLine": 903,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 897,
+      "line": 903,
       "name": "Ehr.Facts.orderClocks?"
     },
     {
       "displayName": "Ehr.Facts.patientDirectory?",
-      "endLine": 903,
+      "endLine": 909,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 903,
+      "line": 909,
       "name": "Ehr.Facts.patientDirectory?"
     },
     {
       "displayName": "Ehr.Facts.patientId",
-      "endLine": 863,
+      "endLine": 869,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 863,
+      "line": 869,
       "name": "Ehr.Facts.patientId"
     },
     {
       "displayName": "Ehr.Facts.phase?",
-      "endLine": 899,
+      "endLine": 905,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 899,
+      "line": 905,
       "name": "Ehr.Facts.phase?"
     },
     {
       "displayName": "Ehr.Facts.receipts",
-      "endLine": 881,
+      "endLine": 887,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 881,
+      "line": 887,
       "name": "Ehr.Facts.receipts"
     },
     {
       "displayName": "Ehr.Facts.record",
-      "endLine": 884,
+      "endLine": 890,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 884,
+      "line": 890,
       "name": "Ehr.Facts.record"
     },
     {
       "displayName": "Ehr.Facts.sourcePatientId?",
-      "endLine": 901,
+      "endLine": 907,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 901,
+      "line": 907,
       "name": "Ehr.Facts.sourcePatientId?"
     },
     {
-      "displayName": "Ehr.Facts.weightToday?",
-      "endLine": 873,
+      "displayName": "Ehr.Facts.staff?",
+      "endLine": 916,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 873,
+      "line": 916,
+      "name": "Ehr.Facts.staff?"
+    },
+    {
+      "displayName": "Ehr.Facts.weightToday?",
+      "endLine": 879,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": 879,
       "name": "Ehr.Facts.weightToday?"
     },
     {
@@ -12274,44 +12300,44 @@
     },
     {
       "displayName": "Ehr.InitInput",
-      "endLine": 1087,
+      "endLine": 1092,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1081,
+      "line": 1086,
       "name": "Ehr.InitInput"
     },
     {
       "displayName": "Ehr.InitInput.facts",
-      "endLine": 1085,
+      "endLine": 1090,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1085,
+      "line": 1090,
       "name": "Ehr.InitInput.facts"
     },
     {
       "displayName": "Ehr.InitInput.mk",
-      "endLine": 1082,
+      "endLine": 1087,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1082,
+      "line": 1087,
       "name": "Ehr.InitInput.mk"
     },
     {
       "displayName": "Ehr.InitInput.program",
-      "endLine": 1084,
+      "endLine": 1089,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1084,
+      "line": 1089,
       "name": "Ehr.InitInput.program"
     },
     {
       "displayName": "Ehr.InitInput.spec",
-      "endLine": 1083,
+      "endLine": 1088,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1083,
+      "line": 1088,
       "name": "Ehr.InitInput.spec"
     },
     {
       "displayName": "Ehr.InitInput.user",
-      "endLine": 1086,
+      "endLine": 1091,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1086,
+      "line": 1091,
       "name": "Ehr.InitInput.user"
     },
     {
@@ -12386,114 +12412,114 @@
     },
     {
       "displayName": "Ehr.ItemView",
-      "endLine": 1063,
+      "endLine": 1068,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1034,
+      "line": 1039,
       "name": "Ehr.ItemView"
     },
     {
       "displayName": "Ehr.ItemView.comp",
-      "endLine": 1039,
+      "endLine": 1044,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1039,
+      "line": 1044,
       "name": "Ehr.ItemView.comp"
     },
     {
       "displayName": "Ehr.ItemView.depth",
-      "endLine": 1044,
+      "endLine": 1049,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1044,
+      "line": 1049,
       "name": "Ehr.ItemView.depth"
     },
     {
       "displayName": "Ehr.ItemView.expanded",
-      "endLine": 1046,
+      "endLine": 1051,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1046,
+      "line": 1051,
       "name": "Ehr.ItemView.expanded"
     },
     {
       "displayName": "Ehr.ItemView.firing",
-      "endLine": 1062,
+      "endLine": 1067,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1062,
+      "line": 1067,
       "name": "Ehr.ItemView.firing"
     },
     {
       "displayName": "Ehr.ItemView.humanOnly",
-      "endLine": 1060,
+      "endLine": 1065,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1060,
+      "line": 1065,
       "name": "Ehr.ItemView.humanOnly"
     },
     {
       "displayName": "Ehr.ItemView.mk",
-      "endLine": 1035,
+      "endLine": 1040,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1035,
+      "line": 1040,
       "name": "Ehr.ItemView.mk"
     },
     {
       "displayName": "Ehr.ItemView.payload?",
-      "endLine": 1036,
+      "endLine": 1041,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1036,
+      "line": 1041,
       "name": "Ehr.ItemView.payload?"
     },
     {
       "displayName": "Ehr.ItemView.pendingConfirm",
-      "endLine": 1058,
+      "endLine": 1063,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1058,
+      "line": 1063,
       "name": "Ehr.ItemView.pendingConfirm"
     },
     {
       "displayName": "Ehr.ItemView.pinned?",
-      "endLine": 1037,
+      "endLine": 1042,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1037,
+      "line": 1042,
       "name": "Ehr.ItemView.pinned?"
     },
     {
       "displayName": "Ehr.ItemView.provenance?",
-      "endLine": 1056,
+      "endLine": 1061,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1056,
+      "line": 1061,
       "name": "Ehr.ItemView.provenance?"
     },
     {
       "displayName": "Ehr.ItemView.selectedTab",
-      "endLine": 1048,
+      "endLine": 1053,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1048,
+      "line": 1053,
       "name": "Ehr.ItemView.selectedTab"
     },
     {
       "displayName": "Ehr.ItemView.shown",
-      "endLine": 1042,
+      "endLine": 1047,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1042,
+      "line": 1047,
       "name": "Ehr.ItemView.shown"
     },
     {
       "displayName": "Ehr.ItemView.slot",
-      "endLine": 1051,
+      "endLine": 1056,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1051,
+      "line": 1056,
       "name": "Ehr.ItemView.slot"
     },
     {
       "displayName": "Ehr.ItemView.validationError?",
-      "endLine": 1038,
+      "endLine": 1043,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1038,
+      "line": 1043,
       "name": "Ehr.ItemView.validationError?"
     },
     {
       "displayName": "Ehr.ItemView.value?",
-      "endLine": 1054,
+      "endLine": 1059,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1054,
+      "line": 1059,
       "name": "Ehr.ItemView.value?"
     },
     {
@@ -13443,9 +13469,9 @@
     },
     {
       "displayName": "Ehr.OrderClock.anchorStamp",
-      "endLine": 616,
+      "endLine": 618,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 614,
+      "line": 616,
       "name": "Ehr.OrderClock.anchorStamp"
     },
     {
@@ -13695,51 +13721,51 @@
     },
     {
       "displayName": "Ehr.PatientDraft",
-      "endLine": 965,
+      "endLine": 970,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 956,
+      "line": 961,
       "name": "Ehr.PatientDraft"
     },
     {
       "displayName": "Ehr.PatientDraft.acked",
-      "endLine": 964,
+      "endLine": 969,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 964,
+      "line": 969,
       "name": "Ehr.PatientDraft.acked"
     },
     {
       "displayName": "Ehr.PatientDraft.captured",
-      "endLine": 963,
+      "endLine": 968,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 963,
+      "line": 968,
       "name": "Ehr.PatientDraft.captured"
     },
     {
       "displayName": "Ehr.PatientDraft.casesOn",
-      "endLine": 965,
+      "endLine": 970,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 956,
+      "line": 961,
       "name": "Ehr.PatientDraft.casesOn"
     },
     {
       "displayName": "Ehr.PatientDraft.mk",
-      "endLine": 960,
+      "endLine": 965,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 960,
+      "line": 965,
       "name": "Ehr.PatientDraft.mk"
     },
     {
       "displayName": "Ehr.PatientDraft.patient",
-      "endLine": 962,
+      "endLine": 967,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 962,
+      "line": 967,
       "name": "Ehr.PatientDraft.patient"
     },
     {
       "displayName": "Ehr.PatientDraft.rec",
-      "endLine": 965,
+      "endLine": 970,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 956,
+      "line": 961,
       "name": "Ehr.PatientDraft.rec"
     },
     {
@@ -14451,10 +14477,17 @@
     },
     {
       "displayName": "Ehr.Proofs.T3_cosign_distinct",
-      "endLine": 385,
+      "endLine": 398,
       "file": "lean/Ehr/Proofs/T0.lean",
-      "line": 363,
+      "line": 376,
       "name": "Ehr.Proofs.T3_cosign_distinct"
+    },
+    {
+      "displayName": "Ehr.Proofs.T3_cosign_on_staff",
+      "endLine": 424,
+      "file": "lean/Ehr/Proofs/T0.lean",
+      "line": 400,
+      "name": "Ehr.Proofs.T3_cosign_on_staff"
     },
     {
       "displayName": "Ehr.Proofs.T3_macro_run",
@@ -14535,16 +14568,16 @@
     },
     {
       "displayName": "Ehr.Props.AlertsFire",
-      "endLine": 404,
+      "endLine": 417,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 400,
+      "line": 413,
       "name": "Ehr.Props.AlertsFire"
     },
     {
       "displayName": "Ehr.Props.AlertsOnlyWhenTrue",
-      "endLine": 413,
+      "endLine": 426,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 406,
+      "line": 419,
       "name": "Ehr.Props.AlertsOnlyWhenTrue"
     },
     {
@@ -14633,23 +14666,23 @@
     },
     {
       "displayName": "Ehr.Props.CommitUnitsRight",
-      "endLine": 300,
+      "endLine": 313,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 293,
+      "line": 306,
       "name": "Ehr.Props.CommitUnitsRight"
     },
     {
       "displayName": "Ehr.Props.CommitsStayReachable",
-      "endLine": 228,
+      "endLine": 241,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 223,
+      "line": 236,
       "name": "Ehr.Props.CommitsStayReachable"
     },
     {
       "displayName": "Ehr.Props.Completable",
-      "endLine": 237,
+      "endLine": 250,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 230,
+      "line": 243,
       "name": "Ehr.Props.Completable"
     },
     {
@@ -14668,9 +14701,9 @@
     },
     {
       "displayName": "Ehr.Props.CopyBudgetChecked",
-      "endLine": 335,
+      "endLine": 348,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 329,
+      "line": 342,
       "name": "Ehr.Props.CopyBudgetChecked"
     },
     {
@@ -14892,16 +14925,16 @@
     },
     {
       "displayName": "Ehr.Props.InterruptiveHandled",
-      "endLine": 382,
+      "endLine": 395,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 376,
+      "line": 389,
       "name": "Ehr.Props.InterruptiveHandled"
     },
     {
       "displayName": "Ehr.Props.InterruptsOnce",
-      "endLine": 439,
+      "endLine": 452,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 431,
+      "line": 444,
       "name": "Ehr.Props.InterruptsOnce"
     },
     {
@@ -14927,9 +14960,9 @@
     },
     {
       "displayName": "Ehr.Props.NoAlertSuppression",
-      "endLine": 395,
+      "endLine": 408,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 392,
+      "line": 405,
       "name": "Ehr.Props.NoAlertSuppression"
     },
     {
@@ -14941,9 +14974,9 @@
     },
     {
       "displayName": "Ehr.Props.NoFalseAlarms",
-      "endLine": 429,
+      "endLine": 442,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 426,
+      "line": 439,
       "name": "Ehr.Props.NoFalseAlarms"
     },
     {
@@ -14955,23 +14988,23 @@
     },
     {
       "displayName": "Ehr.Props.NoInterruptivePopupRequests",
-      "endLine": 421,
+      "endLine": 434,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 415,
+      "line": 428,
       "name": "Ehr.Props.NoInterruptivePopupRequests"
     },
     {
       "displayName": "Ehr.Props.NoPassivePopupRequests",
-      "endLine": 453,
+      "endLine": 466,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 450,
+      "line": 463,
       "name": "Ehr.Props.NoPassivePopupRequests"
     },
     {
       "displayName": "Ehr.Props.NoRepeatInterruptions",
-      "endLine": 443,
+      "endLine": 456,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 441,
+      "line": 454,
       "name": "Ehr.Props.NoRepeatInterruptions"
     },
     {
@@ -15004,16 +15037,16 @@
     },
     {
       "displayName": "Ehr.Props.PassiveNeverPopsUp",
-      "endLine": 448,
+      "endLine": 461,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 445,
+      "line": 458,
       "name": "Ehr.Props.PassiveNeverPopsUp"
     },
     {
       "displayName": "Ehr.Props.PassiveShownInline",
-      "endLine": 390,
+      "endLine": 403,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 384,
+      "line": 397,
       "name": "Ehr.Props.PassiveShownInline"
     },
     {
@@ -15025,9 +15058,9 @@
     },
     {
       "displayName": "Ehr.Props.QuantityPrefillsKeepUnits",
-      "endLine": 307,
+      "endLine": 320,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 302,
+      "line": 315,
       "name": "Ehr.Props.QuantityPrefillsKeepUnits"
     },
     {
@@ -15073,6 +15106,20 @@
       "name": "Ehr.Props.ReceiptCovers.match_1"
     },
     {
+      "displayName": "Ehr.Props.RecordAllowsCosign",
+      "endLine": 229,
+      "file": "lean/Ehr/Props/Properties.lean",
+      "line": 223,
+      "name": "Ehr.Props.RecordAllowsCosign"
+    },
+    {
+      "displayName": "Ehr.Props.RecordAllowsEntries",
+      "endLine": 234,
+      "file": "lean/Ehr/Props/Properties.lean",
+      "line": 231,
+      "name": "Ehr.Props.RecordAllowsEntries"
+    },
+    {
       "displayName": "Ehr.Props.RecordAllowsScans",
       "endLine": 221,
       "file": "lean/Ehr/Props/Properties.lean",
@@ -15102,16 +15149,16 @@
     },
     {
       "displayName": "Ehr.Props.Satisfies",
-      "endLine": 488,
+      "endLine": 501,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 473,
+      "line": 486,
       "name": "Ehr.Props.Satisfies"
     },
     {
       "displayName": "Ehr.Props.SeverityTiers",
-      "endLine": 462,
+      "endLine": 475,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 458,
+      "line": 471,
       "name": "Ehr.Props.SeverityTiers"
     },
     {
@@ -15130,9 +15177,9 @@
     },
     {
       "displayName": "Ehr.Props.UnitsRight",
-      "endLine": 318,
+      "endLine": 331,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 312,
+      "line": 325,
       "name": "Ehr.Props.UnitsRight"
     },
     {
@@ -15382,9 +15429,9 @@
     },
     {
       "displayName": "Ehr.Props.instDecidableCopyBudgetChecked",
-      "endLine": 338,
+      "endLine": 351,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 337,
+      "line": 350,
       "name": "Ehr.Props.instDecidableCopyBudgetChecked"
     },
     {
@@ -15424,9 +15471,9 @@
     },
     {
       "displayName": "Ehr.Props.instDecidableNoAlertSuppression",
-      "endLine": 398,
+      "endLine": 411,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 397,
+      "line": 410,
       "name": "Ehr.Props.instDecidableNoAlertSuppression"
     },
     {
@@ -15445,23 +15492,23 @@
     },
     {
       "displayName": "Ehr.Props.instDecidableNoInterruptivePopupRequests",
-      "endLine": 424,
+      "endLine": 437,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 423,
+      "line": 436,
       "name": "Ehr.Props.instDecidableNoInterruptivePopupRequests"
     },
     {
       "displayName": "Ehr.Props.instDecidableNoPassivePopupRequests",
-      "endLine": 456,
+      "endLine": 469,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 455,
+      "line": 468,
       "name": "Ehr.Props.instDecidableNoPassivePopupRequests"
     },
     {
       "displayName": "Ehr.Props.instDecidableQuantityPrefillsKeepUnits",
-      "endLine": 310,
+      "endLine": 323,
       "file": "lean/Ehr/Props/Properties.lean",
-      "line": 309,
+      "line": 322,
       "name": "Ehr.Props.instDecidableQuantityPrefillsKeepUnits"
     },
     {
@@ -16733,177 +16780,177 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow",
-      "endLine": 1265,
+      "endLine": 1277,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1256,
+      "line": 1268,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.folder",
-      "endLine": 1264,
+      "endLine": 1276,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1264,
+      "line": 1276,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.folder"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.mk",
-      "endLine": 1257,
+      "endLine": 1269,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1257,
+      "line": 1269,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.mk"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.patient",
-      "endLine": 1259,
+      "endLine": 1271,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1259,
+      "line": 1271,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.patient"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.priority",
-      "endLine": 1262,
+      "endLine": 1274,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1262,
+      "line": 1274,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.priority"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.received",
-      "endLine": 1258,
+      "endLine": 1270,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1258,
+      "line": 1270,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.received"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.sender",
-      "endLine": 1261,
+      "endLine": 1273,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1261,
+      "line": 1273,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.sender"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.status",
-      "endLine": 1263,
+      "endLine": 1275,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1263,
+      "line": 1275,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.status"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.subject",
-      "endLine": 1260,
+      "endLine": 1272,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1260,
+      "line": 1272,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryMessageRow.subject"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow",
-      "endLine": 1254,
+      "endLine": 1266,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1244,
+      "line": 1256,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.ageSex",
-      "endLine": 1248,
+      "endLine": 1260,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1248,
+      "line": 1260,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.ageSex"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.complaint",
-      "endLine": 1251,
+      "endLine": 1263,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1251,
+      "line": 1263,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.complaint"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.location",
-      "endLine": 1253,
+      "endLine": 1265,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1253,
+      "line": 1265,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.location"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.mk",
-      "endLine": 1245,
+      "endLine": 1257,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1245,
+      "line": 1257,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.mk"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.patient",
-      "endLine": 1247,
+      "endLine": 1259,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1247,
+      "line": 1259,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.patient"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.provider",
-      "endLine": 1252,
+      "endLine": 1264,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1252,
+      "line": 1264,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.provider"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.status",
-      "endLine": 1250,
+      "endLine": 1262,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1250,
+      "line": 1262,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.status"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.time",
-      "endLine": 1246,
+      "endLine": 1258,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1246,
+      "line": 1258,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.time"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.visitType",
-      "endLine": 1249,
+      "endLine": 1261,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1249,
+      "line": 1261,
       "name": "Ehr.Render.Fhir.Ambulatory.AmbulatoryScheduleRow.visitType"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.currentRefillPrescription",
-      "endLine": 1356,
+      "endLine": 1368,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1349,
+      "line": 1361,
       "name": "Ehr.Render.Fhir.Ambulatory.currentRefillPrescription"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.forecastRows",
-      "endLine": 1455,
+      "endLine": 1467,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1445,
+      "line": 1457,
       "name": "Ehr.Render.Fhir.Ambulatory.forecastRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.latestResultSources",
-      "endLine": 1347,
+      "endLine": 1359,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1336,
+      "line": 1348,
       "name": "Ehr.Render.Fhir.Ambulatory.latestResultSources"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.messageRows",
-      "endLine": 1305,
+      "endLine": 1317,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1298,
+      "line": 1310,
       "name": "Ehr.Render.Fhir.Ambulatory.messageRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.patientTasks",
-      "endLine": 1275,
+      "endLine": 1287,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1271,
+      "line": 1283,
       "name": "Ehr.Render.Fhir.Ambulatory.patientTasks"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.payload",
-      "endLine": 1468,
+      "endLine": 1480,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1457,
+      "line": 1469,
       "name": "Ehr.Render.Fhir.Ambulatory.payload"
     },
     {
@@ -16915,9 +16962,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.payloads",
-      "endLine": 1531,
+      "endLine": 1543,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1470,
+      "line": 1482,
       "name": "Ehr.Render.Fhir.Ambulatory.payloads"
     },
     {
@@ -16929,44 +16976,44 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.prescriptionPharmacy",
-      "endLine": 1334,
+      "endLine": 1346,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1332,
+      "line": 1344,
       "name": "Ehr.Render.Fhir.Ambulatory.prescriptionPharmacy"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.refillComparisonRows",
-      "endLine": 1385,
+      "endLine": 1397,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1375,
+      "line": 1387,
       "name": "Ehr.Render.Fhir.Ambulatory.refillComparisonRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.refillLastFill",
-      "endLine": 1403,
+      "endLine": 1415,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1387,
+      "line": 1399,
       "name": "Ehr.Render.Fhir.Ambulatory.refillLastFill"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.refillMedication",
-      "endLine": 1330,
+      "endLine": 1342,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1315,
+      "line": 1327,
       "name": "Ehr.Render.Fhir.Ambulatory.refillMedication"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.refillPatientCompatible",
-      "endLine": 1313,
+      "endLine": 1325,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1307,
+      "line": 1319,
       "name": "Ehr.Render.Fhir.Ambulatory.refillPatientCompatible"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.refillPrescriptionDetail",
-      "endLine": 1373,
+      "endLine": 1385,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1358,
+      "line": 1370,
       "name": "Ehr.Render.Fhir.Ambulatory.refillPrescriptionDetail"
     },
     {
@@ -16978,114 +17025,114 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.resolveReference",
-      "endLine": 1420,
+      "endLine": 1432,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1414,
+      "line": 1426,
       "name": "Ehr.Render.Fhir.Ambulatory.resolveReference"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.resultRows",
-      "endLine": 1412,
+      "endLine": 1424,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1405,
+      "line": 1417,
       "name": "Ehr.Render.Fhir.Ambulatory.resultRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.scheduleRows",
-      "endLine": 1296,
+      "endLine": 1308,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1283,
+      "line": 1295,
       "name": "Ehr.Render.Fhir.Ambulatory.scheduleRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.selectedResultSources",
-      "endLine": 1434,
+      "endLine": 1446,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1422,
+      "line": 1434,
       "name": "Ehr.Render.Fhir.Ambulatory.selectedResultSources"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.selectedTrendRows",
-      "endLine": 1443,
+      "endLine": 1455,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1436,
+      "line": 1448,
       "name": "Ehr.Render.Fhir.Ambulatory.selectedTrendRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.Ambulatory.taskFolder",
-      "endLine": 1281,
+      "endLine": 1293,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1277,
+      "line": 1289,
       "name": "Ehr.Render.Fhir.Ambulatory.taskFolder"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput",
-      "endLine": 2945,
+      "endLine": 2984,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2934,
+      "line": 2973,
       "name": "Ehr.Render.Fhir.FactsInput"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.bundle",
-      "endLine": 2936,
+      "endLine": 2975,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2936,
+      "line": 2975,
       "name": "Ehr.Render.Fhir.FactsInput.bundle"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.context",
-      "endLine": 2937,
+      "endLine": 2976,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2937,
+      "line": 2976,
       "name": "Ehr.Render.Fhir.FactsInput.context"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.directoryOnly?",
-      "endLine": 2940,
+      "endLine": 2979,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2940,
+      "line": 2979,
       "name": "Ehr.Render.Fhir.FactsInput.directoryOnly?"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.extraActivities?",
-      "endLine": 2944,
+      "endLine": 2983,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2944,
+      "line": 2983,
       "name": "Ehr.Render.Fhir.FactsInput.extraActivities?"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.extraPatients?",
-      "endLine": 2941,
+      "endLine": 2980,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2941,
+      "line": 2980,
       "name": "Ehr.Render.Fhir.FactsInput.extraPatients?"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.mk",
-      "endLine": 2935,
+      "endLine": 2974,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2935,
+      "line": 2974,
       "name": "Ehr.Render.Fhir.FactsInput.mk"
     },
     {
       "displayName": "Ehr.Render.Fhir.FactsInput.worldContext?",
-      "endLine": 2939,
+      "endLine": 2978,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2939,
+      "line": 2978,
       "name": "Ehr.Render.Fhir.FactsInput.worldContext?"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint",
-      "endLine": 582,
+      "endLine": 594,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 572,
+      "line": 584,
       "name": "Ehr.Render.Fhir.LabPoint"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.abnormal",
-      "endLine": 602,
+      "endLine": 614,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 597,
+      "line": 609,
       "name": "Ehr.Render.Fhir.LabPoint.abnormal"
     },
     {
@@ -17097,198 +17144,198 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.code",
-      "endLine": 575,
+      "endLine": 587,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 575,
+      "line": 587,
       "name": "Ehr.Render.Fhir.LabPoint.code"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.date",
-      "endLine": 579,
+      "endLine": 591,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 579,
+      "line": 591,
       "name": "Ehr.Render.Fhir.LabPoint.date"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.flagged",
-      "endLine": 582,
+      "endLine": 594,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 582,
+      "line": 594,
       "name": "Ehr.Render.Fhir.LabPoint.flagged"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.hundredths?",
-      "endLine": 580,
+      "endLine": 592,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 580,
+      "line": 592,
       "name": "Ehr.Render.Fhir.LabPoint.hundredths?"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.mk",
-      "endLine": 574,
+      "endLine": 586,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 574,
+      "line": 586,
       "name": "Ehr.Render.Fhir.LabPoint.mk"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.name",
-      "endLine": 576,
+      "endLine": 588,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 576,
+      "line": 588,
       "name": "Ehr.Render.Fhir.LabPoint.name"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.range?",
-      "endLine": 581,
+      "endLine": 593,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 581,
+      "line": 593,
       "name": "Ehr.Render.Fhir.LabPoint.range?"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.unit",
-      "endLine": 578,
+      "endLine": 590,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 578,
+      "line": 590,
       "name": "Ehr.Render.Fhir.LabPoint.unit"
     },
     {
       "displayName": "Ehr.Render.Fhir.LabPoint.value",
-      "endLine": 577,
+      "endLine": 589,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 577,
+      "line": 589,
       "name": "Ehr.Render.Fhir.LabPoint.value"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow",
-      "endLine": 2191,
+      "endLine": 2203,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2181,
+      "line": 2193,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.cells",
-      "endLine": 2214,
+      "endLine": 2226,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2210,
+      "line": 2222,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.cells"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.indication",
-      "endLine": 2187,
+      "endLine": 2199,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2187,
+      "line": 2199,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.indication"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.mk",
-      "endLine": 2183,
+      "endLine": 2195,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2183,
+      "line": 2195,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.mk"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.patient",
-      "endLine": 2188,
+      "endLine": 2200,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2188,
+      "line": 2200,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.patient"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.procedure",
-      "endLine": 2186,
+      "endLine": 2198,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2186,
+      "line": 2198,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.procedure"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.room",
-      "endLine": 2184,
+      "endLine": 2196,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2184,
+      "line": 2196,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.room"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.start",
-      "endLine": 2185,
+      "endLine": 2197,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2185,
+      "line": 2197,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.start"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.status",
-      "endLine": 2190,
+      "endLine": 2202,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2190,
+      "line": 2202,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.status"
     },
     {
       "displayName": "Ehr.Render.Fhir.SurgicalCaseRow.surgeon",
-      "endLine": 2189,
+      "endLine": 2201,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2189,
+      "line": 2201,
       "name": "Ehr.Render.Fhir.SurgicalCaseRow.surgeon"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.Point",
-      "endLine": 2676,
+      "endLine": 2715,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2670,
+      "line": 2709,
       "name": "Ehr.Render.Fhir.Temporal.Point"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.Point.actor",
-      "endLine": 2675,
+      "endLine": 2714,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2675,
+      "line": 2714,
       "name": "Ehr.Render.Fhir.Temporal.Point.actor"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.Point.event",
-      "endLine": 2674,
+      "endLine": 2713,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2674,
+      "line": 2713,
       "name": "Ehr.Render.Fhir.Temporal.Point.event"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.Point.mk",
-      "endLine": 2673,
+      "endLine": 2712,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2673,
+      "line": 2712,
       "name": "Ehr.Render.Fhir.Temporal.Point.mk"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.Point.time",
-      "endLine": 2676,
+      "endLine": 2715,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2676,
+      "line": 2715,
       "name": "Ehr.Render.Fhir.Temporal.Point.time"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.binding",
-      "endLine": 2760,
+      "endLine": 2799,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2755,
+      "line": 2794,
       "name": "Ehr.Render.Fhir.Temporal.binding"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.current",
-      "endLine": 2652,
+      "endLine": 2691,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2648,
+      "line": 2687,
       "name": "Ehr.Render.Fhir.Temporal.current"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.documentPoint?",
-      "endLine": 2718,
+      "endLine": 2757,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2700,
+      "line": 2739,
       "name": "Ehr.Render.Fhir.Temporal.documentPoint?"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.documentPoints",
-      "endLine": 2726,
+      "endLine": 2765,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2720,
+      "line": 2759,
       "name": "Ehr.Render.Fhir.Temporal.documentPoints"
     },
     {
@@ -17307,93 +17354,93 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.documentRules",
-      "endLine": 2698,
+      "endLine": 2737,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2691,
+      "line": 2730,
       "name": "Ehr.Render.Fhir.Temporal.documentRules"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.encounter?",
-      "endLine": 2664,
+      "endLine": 2703,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2654,
+      "line": 2693,
       "name": "Ehr.Render.Fhir.Temporal.encounter?"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.encounterPoints",
-      "endLine": 2689,
+      "endLine": 2728,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2678,
+      "line": 2717,
       "name": "Ehr.Render.Fhir.Temporal.encounterPoints"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.evidence",
-      "endLine": 2767,
+      "endLine": 2806,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2762,
+      "line": 2801,
       "name": "Ehr.Render.Fhir.Temporal.evidence"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.keys",
-      "endLine": 2753,
+      "endLine": 2792,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2750,
+      "line": 2789,
       "name": "Ehr.Render.Fhir.Temporal.keys"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.minute?",
-      "endLine": 2668,
+      "endLine": 2707,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2666,
+      "line": 2705,
       "name": "Ehr.Render.Fhir.Temporal.minute?"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.observationPoints",
-      "endLine": 2748,
+      "endLine": 2787,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2728,
+      "line": 2767,
       "name": "Ehr.Render.Fhir.Temporal.observationPoints"
     },
     {
       "displayName": "Ehr.Render.Fhir.Temporal.projection",
-      "endLine": 2775,
+      "endLine": 2814,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2769,
+      "line": 2808,
       "name": "Ehr.Render.Fhir.Temporal.projection"
     },
     {
       "displayName": "Ehr.Render.Fhir.abnormalCodes",
-      "endLine": 551,
+      "endLine": 563,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 550,
+      "line": 562,
       "name": "Ehr.Render.Fhir.abnormalCodes"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteAdminCell",
-      "endLine": 1906,
+      "endLine": 1918,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1895,
+      "line": 1907,
       "name": "Ehr.Render.Fhir.acuteAdminCell"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteAdministrationMatchesOrder",
-      "endLine": 1562,
+      "endLine": 1574,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1557,
+      "line": 1569,
       "name": "Ehr.Render.Fhir.acuteAdministrationMatchesOrder"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteAdministrationRow",
-      "endLine": 1635,
+      "endLine": 1647,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1624,
+      "line": 1636,
       "name": "Ehr.Render.Fhir.acuteAdministrationRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteAdministrationStatus",
-      "endLine": 1622,
+      "endLine": 1634,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1611,
+      "line": 1623,
       "name": "Ehr.Render.Fhir.acuteAdministrationStatus"
     },
     {
@@ -17405,65 +17452,65 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteBoardRows",
-      "endLine": 1839,
+      "endLine": 1851,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1816,
+      "line": 1828,
       "name": "Ehr.Render.Fhir.acuteBoardRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteCareClass",
-      "endLine": 1571,
+      "endLine": 1583,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1569,
+      "line": 1581,
       "name": "Ehr.Render.Fhir.acuteCareClass"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteCategory",
-      "endLine": 1722,
+      "endLine": 1734,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1719,
+      "line": 1731,
       "name": "Ehr.Render.Fhir.acuteCategory"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteCensusRows",
-      "endLine": 1861,
+      "endLine": 1873,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1848,
+      "line": 1860,
       "name": "Ehr.Render.Fhir.acuteCensusRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteDoseRows",
-      "endLine": 1709,
+      "endLine": 1721,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1692,
+      "line": 1704,
       "name": "Ehr.Render.Fhir.acuteDoseRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteEncounter",
-      "endLine": 1592,
+      "endLine": 1604,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1579,
+      "line": 1591,
       "name": "Ehr.Render.Fhir.acuteEncounter"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteFlowsheetObservation",
-      "endLine": 2009,
+      "endLine": 2021,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2005,
+      "line": 2017,
       "name": "Ehr.Render.Fhir.acuteFlowsheetObservation"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteFlowsheetReadings",
-      "endLine": 2027,
+      "endLine": 2039,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2011,
+      "line": 2023,
       "name": "Ehr.Render.Fhir.acuteFlowsheetReadings"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteFlowsheetRows",
-      "endLine": 2044,
+      "endLine": 2056,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2029,
+      "line": 2041,
       "name": "Ehr.Render.Fhir.acuteFlowsheetRows"
     },
     {
@@ -17475,107 +17522,107 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteHandoffDocument",
-      "endLine": 2051,
+      "endLine": 2063,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2046,
+      "line": 2058,
       "name": "Ehr.Render.Fhir.acuteHandoffDocument"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteHandoffText",
-      "endLine": 2060,
+      "endLine": 2072,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2053,
+      "line": 2065,
       "name": "Ehr.Render.Fhir.acuteHandoffText"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteHourColumn",
-      "endLine": 1888,
+      "endLine": 1900,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1884,
+      "line": 1896,
       "name": "Ehr.Render.Fhir.acuteHourColumn"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteImagingAvailability",
-      "endLine": 1814,
+      "endLine": 1826,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1807,
+      "line": 1819,
       "name": "Ehr.Render.Fhir.acuteImagingAvailability"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteImagingOrder",
-      "endLine": 1727,
+      "endLine": 1739,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1724,
+      "line": 1736,
       "name": "Ehr.Render.Fhir.acuteImagingOrder"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteImagingReport",
-      "endLine": 1734,
+      "endLine": 1746,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1729,
+      "line": 1741,
       "name": "Ehr.Render.Fhir.acuteImagingReport"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteImagingRows",
-      "endLine": 1805,
+      "endLine": 1817,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1779,
+      "line": 1791,
       "name": "Ehr.Render.Fhir.acuteImagingRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteImagingStudy",
-      "endLine": 1738,
+      "endLine": 1750,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1736,
+      "line": 1748,
       "name": "Ehr.Render.Fhir.acuteImagingStudy"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteImagingText",
-      "endLine": 1769,
+      "endLine": 1781,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1760,
+      "line": 1772,
       "name": "Ehr.Render.Fhir.acuteImagingText"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteInEncounter",
-      "endLine": 1555,
+      "endLine": 1567,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1551,
+      "line": 1563,
       "name": "Ehr.Render.Fhir.acuteInEncounter"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteLabComponentRow",
-      "endLine": 1651,
+      "endLine": 1663,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1646,
+      "line": 1658,
       "name": "Ehr.Render.Fhir.acuteLabComponentRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteLabRow",
-      "endLine": 1644,
+      "endLine": 1656,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1637,
+      "line": 1649,
       "name": "Ehr.Render.Fhir.acuteLabRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteLabRowsFor",
-      "endLine": 1655,
+      "endLine": 1667,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1653,
+      "line": 1665,
       "name": "Ehr.Render.Fhir.acuteLabRowsFor"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteLabsByCodes",
-      "endLine": 1662,
+      "endLine": 1674,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1657,
+      "line": 1669,
       "name": "Ehr.Render.Fhir.acuteLabsByCodes"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteMarAxis",
-      "endLine": 1955,
+      "endLine": 1967,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1939,
+      "line": 1951,
       "name": "Ehr.Render.Fhir.acuteMarAxis"
     },
     {
@@ -17587,65 +17634,65 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteMarCells",
-      "endLine": 1937,
+      "endLine": 1949,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1923,
+      "line": 1935,
       "name": "Ehr.Render.Fhir.acuteMarCells"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteMarDay",
-      "endLine": 1893,
+      "endLine": 1905,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1890,
+      "line": 1902,
       "name": "Ehr.Render.Fhir.acuteMarDay"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteMarRows",
-      "endLine": 2003,
+      "endLine": 2015,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1967,
+      "line": 1979,
       "name": "Ehr.Render.Fhir.acuteMarRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteMarTaskEvents",
-      "endLine": 1921,
+      "endLine": 1933,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1908,
+      "line": 1920,
       "name": "Ehr.Render.Fhir.acuteMarTaskEvents"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteMedicationRequest",
-      "endLine": 1609,
+      "endLine": 1621,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1602,
+      "line": 1614,
       "name": "Ehr.Render.Fhir.acuteMedicationRequest"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteParticipant",
-      "endLine": 1715,
+      "endLine": 1727,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1711,
+      "line": 1723,
       "name": "Ehr.Render.Fhir.acuteParticipant"
     },
     {
       "displayName": "Ehr.Render.Fhir.acutePatientResources",
-      "endLine": 1567,
+      "endLine": 1579,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1564,
+      "line": 1576,
       "name": "Ehr.Render.Fhir.acutePatientResources"
     },
     {
       "displayName": "Ehr.Render.Fhir.acutePayloads",
-      "endLine": 2134,
+      "endLine": 2146,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2122,
+      "line": 2134,
       "name": "Ehr.Render.Fhir.acutePayloads"
     },
     {
       "displayName": "Ehr.Render.Fhir.acutePrnInstruction",
-      "endLine": 1965,
+      "endLine": 1977,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1957,
+      "line": 1969,
       "name": "Ehr.Render.Fhir.acutePrnInstruction"
     },
     {
@@ -17664,9 +17711,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteProjectionVersion",
-      "endLine": 2111,
+      "endLine": 2123,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2103,
+      "line": 2115,
       "name": "Ehr.Render.Fhir.acuteProjectionVersion"
     },
     {
@@ -17678,100 +17725,100 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteReferenceName",
-      "endLine": 1748,
+      "endLine": 1760,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1740,
+      "line": 1752,
       "name": "Ehr.Render.Fhir.acuteReferenceName"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteRefersTo",
-      "endLine": 1549,
+      "endLine": 1561,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1544,
+      "line": 1556,
       "name": "Ehr.Render.Fhir.acuteRefersTo"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteReportAttachment",
-      "endLine": 1758,
+      "endLine": 1770,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1750,
+      "line": 1762,
       "name": "Ehr.Render.Fhir.acuteReportAttachment"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteSelectionRequired",
-      "endLine": 1577,
+      "endLine": 1589,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1573,
+      "line": 1585,
       "name": "Ehr.Render.Fhir.acuteSelectionRequired"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteStudyFields",
-      "endLine": 1777,
+      "endLine": 1789,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1771,
+      "line": 1783,
       "name": "Ehr.Render.Fhir.acuteStudyFields"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteSupportingRows",
-      "endLine": 2101,
+      "endLine": 2113,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2062,
+      "line": 2074,
       "name": "Ehr.Render.Fhir.acuteSupportingRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteTasks",
-      "endLine": 1846,
+      "endLine": 1858,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1841,
+      "line": 1853,
       "name": "Ehr.Render.Fhir.acuteTasks"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteTimeColumn",
-      "endLine": 1882,
+      "endLine": 1894,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1876,
+      "line": 1888,
       "name": "Ehr.Render.Fhir.acuteTimeColumn"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteTriageRows",
-      "endLine": 1690,
+      "endLine": 1702,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1680,
+      "line": 1692,
       "name": "Ehr.Render.Fhir.acuteTriageRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteVitalRows",
-      "endLine": 1678,
+      "endLine": 1690,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1664,
+      "line": 1676,
       "name": "Ehr.Render.Fhir.acuteVitalRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.acuteWorklistRows",
-      "endLine": 1874,
+      "endLine": 1886,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1863,
+      "line": 1875,
       "name": "Ehr.Render.Fhir.acuteWorklistRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.administrationRow",
-      "endLine": 1027,
+      "endLine": 1039,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1017,
+      "line": 1029,
       "name": "Ehr.Render.Fhir.administrationRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.administrationRows",
-      "endLine": 1032,
+      "endLine": 1044,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1029,
+      "line": 1041,
       "name": "Ehr.Render.Fhir.administrationRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.administrationStatus",
-      "endLine": 1015,
+      "endLine": 1027,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1011,
+      "line": 1023,
       "name": "Ehr.Render.Fhir.administrationStatus"
     },
     {
@@ -17783,16 +17830,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.ageMonths",
-      "endLine": 98,
+      "endLine": 108,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 92,
+      "line": 102,
       "name": "Ehr.Render.Fhir.ageMonths"
     },
     {
       "displayName": "Ehr.Render.Fhir.ageYears",
-      "endLine": 90,
+      "endLine": 100,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 85,
+      "line": 95,
       "name": "Ehr.Render.Fhir.ageYears"
     },
     {
@@ -17811,23 +17858,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.allergenClasses",
-      "endLine": 323,
+      "endLine": 333,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 314,
+      "line": 324,
       "name": "Ehr.Render.Fhir.allergenClasses"
     },
     {
       "displayName": "Ehr.Render.Fhir.allergyActive",
-      "endLine": 277,
+      "endLine": 287,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 273,
+      "line": 283,
       "name": "Ehr.Render.Fhir.allergyActive"
     },
     {
       "displayName": "Ehr.Render.Fhir.allergyClassesOf",
-      "endLine": 337,
+      "endLine": 346,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 329,
+      "line": 339,
       "name": "Ehr.Render.Fhir.allergyClassesOf"
     },
     {
@@ -17839,23 +17886,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.allergyRow",
-      "endLine": 306,
+      "endLine": 316,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 294,
+      "line": 304,
       "name": "Ehr.Render.Fhir.allergyRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.allergyRows",
-      "endLine": 312,
+      "endLine": 322,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 308,
+      "line": 318,
       "name": "Ehr.Render.Fhir.allergyRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.appointmentActor",
-      "endLine": 954,
+      "endLine": 966,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 950,
+      "line": 962,
       "name": "Ehr.Render.Fhir.appointmentActor"
     },
     {
@@ -17881,23 +17928,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.bannerFor",
-      "endLine": 2120,
+      "endLine": 2132,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2113,
+      "line": 2125,
       "name": "Ehr.Render.Fhir.bannerFor"
     },
     {
       "displayName": "Ehr.Render.Fhir.bannerOf",
-      "endLine": 939,
+      "endLine": 951,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 923,
+      "line": 935,
       "name": "Ehr.Render.Fhir.bannerOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.bannerWeightOf",
-      "endLine": 465,
+      "endLine": 477,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 458,
+      "line": 470,
       "name": "Ehr.Render.Fhir.bannerWeightOf"
     },
     {
@@ -17916,9 +17963,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.base64Bytes",
-      "endLine": 705,
+      "endLine": 717,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 687,
+      "line": 699,
       "name": "Ehr.Render.Fhir.base64Bytes"
     },
     {
@@ -17937,86 +17984,86 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.base64Digit",
-      "endLine": 685,
+      "endLine": 697,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 680,
+      "line": 692,
       "name": "Ehr.Render.Fhir.base64Digit"
     },
     {
       "displayName": "Ehr.Render.Fhir.baseFactsOf",
-      "endLine": 2383,
+      "endLine": 2422,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2335,
+      "line": 2373,
       "name": "Ehr.Render.Fhir.baseFactsOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.boardRow",
-      "endLine": 986,
+      "endLine": 998,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 976,
+      "line": 988,
       "name": "Ehr.Render.Fhir.boardRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.boardRows",
-      "endLine": 990,
+      "endLine": 1002,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 988,
+      "line": 1000,
       "name": "Ehr.Render.Fhir.boardRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.bodyHeightCode",
-      "endLine": 438,
+      "endLine": 450,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 437,
+      "line": 449,
       "name": "Ehr.Render.Fhir.bodyHeightCode"
     },
     {
       "displayName": "Ehr.Render.Fhir.bodyWeightCode",
-      "endLine": 436,
+      "endLine": 448,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 435,
+      "line": 447,
       "name": "Ehr.Render.Fhir.bodyWeightCode"
     },
     {
       "displayName": "Ehr.Render.Fhir.bundleResources",
-      "endLine": 154,
+      "endLine": 164,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 152,
+      "line": 162,
       "name": "Ehr.Render.Fhir.bundleResources"
     },
     {
       "displayName": "Ehr.Render.Fhir.careGapsOf",
-      "endLine": 888,
+      "endLine": 900,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 873,
+      "line": 885,
       "name": "Ehr.Render.Fhir.careGapsOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.categoryCodes",
-      "endLine": 424,
+      "endLine": 436,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 422,
+      "line": 434,
       "name": "Ehr.Render.Fhir.categoryCodes"
     },
     {
       "displayName": "Ehr.Render.Fhir.categoryText",
-      "endLine": 292,
+      "endLine": 302,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 290,
+      "line": 300,
       "name": "Ehr.Render.Fhir.categoryText"
     },
     {
       "displayName": "Ehr.Render.Fhir.ccText",
-      "endLine": 59,
+      "endLine": 69,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 51,
+      "line": 61,
       "name": "Ehr.Render.Fhir.ccText"
     },
     {
       "displayName": "Ehr.Render.Fhir.chartMinute",
-      "endLine": 2521,
+      "endLine": 2560,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2509,
+      "line": 2548,
       "name": "Ehr.Render.Fhir.chartMinute"
     },
     {
@@ -18028,9 +18075,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.chartPayloads",
-      "endLine": 2642,
+      "endLine": 2681,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2534,
+      "line": 2573,
       "name": "Ehr.Render.Fhir.chartPayloads"
     },
     {
@@ -18056,9 +18103,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.chartRecent",
-      "endLine": 2527,
+      "endLine": 2566,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2523,
+      "line": 2562,
       "name": "Ehr.Render.Fhir.chartRecent"
     },
     {
@@ -18070,30 +18117,30 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.chartResources",
-      "endLine": 2491,
+      "endLine": 2530,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2482,
+      "line": 2521,
       "name": "Ehr.Render.Fhir.chartResources"
     },
     {
       "displayName": "Ehr.Render.Fhir.chartResourcesOfBundle",
-      "endLine": 2497,
+      "endLine": 2536,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2493,
+      "line": 2532,
       "name": "Ehr.Render.Fhir.chartResourcesOfBundle"
     },
     {
       "displayName": "Ehr.Render.Fhir.clinicalStatus",
-      "endLine": 268,
+      "endLine": 278,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 267,
+      "line": 277,
       "name": "Ehr.Render.Fhir.clinicalStatus"
     },
     {
       "displayName": "Ehr.Render.Fhir.clinicianRows",
-      "endLine": 2283,
+      "endLine": 2321,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2277,
+      "line": 2315,
       "name": "Ehr.Render.Fhir.clinicianRows"
     },
     {
@@ -18105,51 +18152,51 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.containsStr",
-      "endLine": 327,
+      "endLine": 337,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 325,
+      "line": 335,
       "name": "Ehr.Render.Fhir.containsStr"
     },
     {
       "displayName": "Ehr.Render.Fhir.coverageOf",
-      "endLine": 903,
+      "endLine": 915,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 896,
+      "line": 908,
       "name": "Ehr.Render.Fhir.coverageOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.criticalTickets",
-      "endLine": 2333,
+      "endLine": 2371,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2313,
+      "line": 2351,
       "name": "Ehr.Render.Fhir.criticalTickets"
     },
     {
       "displayName": "Ehr.Render.Fhir.dayOf",
-      "endLine": 76,
+      "endLine": 86,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 75,
+      "line": 85,
       "name": "Ehr.Render.Fhir.dayOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.decodeBase64Utf8",
-      "endLine": 710,
+      "endLine": 722,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 707,
+      "line": 719,
       "name": "Ehr.Render.Fhir.decodeBase64Utf8"
     },
     {
       "displayName": "Ehr.Render.Fhir.displayName",
-      "endLine": 212,
+      "endLine": 222,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 206,
+      "line": 216,
       "name": "Ehr.Render.Fhir.displayName"
     },
     {
       "displayName": "Ehr.Render.Fhir.displayOf",
-      "endLine": 2480,
+      "endLine": 2519,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2453,
+      "line": 2492,
       "name": "Ehr.Render.Fhir.displayOf"
     },
     {
@@ -18161,23 +18208,30 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.documentVisible",
-      "endLine": 678,
+      "endLine": 690,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 677,
+      "line": 689,
       "name": "Ehr.Render.Fhir.documentVisible"
     },
     {
-      "displayName": "Ehr.Render.Fhir.encRow",
-      "endLine": 653,
+      "displayName": "Ehr.Render.Fhir.drugCodeMatches",
+      "endLine": 55,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 642,
+      "line": 50,
+      "name": "Ehr.Render.Fhir.drugCodeMatches"
+    },
+    {
+      "displayName": "Ehr.Render.Fhir.encRow",
+      "endLine": 665,
+      "file": "lean/Ehr/Render/Fhir.lean",
+      "line": 654,
       "name": "Ehr.Render.Fhir.encRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.encounterKindOf",
-      "endLine": 2310,
+      "endLine": 2348,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2295,
+      "line": 2333,
       "name": "Ehr.Render.Fhir.encounterKindOf"
     },
     {
@@ -18189,23 +18243,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.encounterParticipant",
-      "endLine": 974,
+      "endLine": 986,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 970,
+      "line": 982,
       "name": "Ehr.Render.Fhir.encounterParticipant"
     },
     {
       "displayName": "Ehr.Render.Fhir.encounterRecords",
-      "endLine": 2293,
+      "endLine": 2331,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2287,
+      "line": 2325,
       "name": "Ehr.Render.Fhir.encounterRecords"
     },
     {
       "displayName": "Ehr.Render.Fhir.entryResource",
-      "endLine": 150,
+      "endLine": 160,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 138,
+      "line": 148,
       "name": "Ehr.Render.Fhir.entryResource"
     },
     {
@@ -18224,9 +18278,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.extensionText",
-      "endLine": 727,
+      "endLine": 739,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 719,
+      "line": 731,
       "name": "Ehr.Render.Fhir.extensionText"
     },
     {
@@ -18238,16 +18292,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.factsOf",
-      "endLine": 2800,
+      "endLine": 2839,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2789,
+      "line": 2828,
       "name": "Ehr.Render.Fhir.factsOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.familyHistoryRows",
-      "endLine": 775,
+      "endLine": 787,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 765,
+      "line": 777,
       "name": "Ehr.Render.Fhir.familyHistoryRows"
     },
     {
@@ -18259,9 +18313,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.first",
-      "endLine": 63,
+      "endLine": 73,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 61,
+      "line": 71,
       "name": "Ehr.Render.Fhir.first"
     },
     {
@@ -18280,30 +18334,30 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.fluCvx",
-      "endLine": 865,
+      "endLine": 877,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 862,
+      "line": 874,
       "name": "Ehr.Render.Fhir.fluCvx"
     },
     {
       "displayName": "Ehr.Render.Fhir.fmtHundredths",
-      "endLine": 548,
+      "endLine": 560,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 542,
+      "line": 554,
       "name": "Ehr.Render.Fhir.fmtHundredths"
     },
     {
       "displayName": "Ehr.Render.Fhir.givenNames",
-      "endLine": 204,
+      "endLine": 214,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 202,
+      "line": 212,
       "name": "Ehr.Render.Fhir.givenNames"
     },
     {
       "displayName": "Ehr.Render.Fhir.growthPoints",
-      "endLine": 858,
+      "endLine": 870,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 841,
+      "line": 853,
       "name": "Ehr.Render.Fhir.growthPoints"
     },
     {
@@ -18322,9 +18376,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.growthReferenceSex",
-      "endLine": 242,
+      "endLine": 252,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 233,
+      "line": 243,
       "name": "Ehr.Render.Fhir.growthReferenceSex"
     },
     {
@@ -18350,16 +18404,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.hasCode",
-      "endLine": 49,
+      "endLine": 59,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 47,
+      "line": 57,
       "name": "Ehr.Render.Fhir.hasCode"
     },
     {
       "displayName": "Ehr.Render.Fhir.heightCmTenths",
-      "endLine": 839,
+      "endLine": 851,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 830,
+      "line": 842,
       "name": "Ehr.Render.Fhir.heightCmTenths"
     },
     {
@@ -18371,9 +18425,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.historyRows",
-      "endLine": 823,
+      "endLine": 835,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 811,
+      "line": 823,
       "name": "Ehr.Render.Fhir.historyRows"
     },
     {
@@ -18385,128 +18439,128 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.historyVersionOf",
-      "endLine": 826,
+      "endLine": 838,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 826,
+      "line": 838,
       "name": "Ehr.Render.Fhir.historyVersionOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.humanRef",
-      "endLine": 921,
+      "endLine": 933,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 914,
+      "line": 926,
       "name": "Ehr.Render.Fhir.humanRef"
     },
     {
       "displayName": "Ehr.Render.Fhir.immRow",
-      "endLine": 640,
+      "endLine": 652,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 634,
+      "line": 646,
       "name": "Ehr.Render.Fhir.immRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.initials",
-      "endLine": 224,
+      "endLine": 234,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 219,
+      "line": 229,
       "name": "Ehr.Render.Fhir.initials"
     },
     {
       "displayName": "Ehr.Render.Fhir.isAllergy",
-      "endLine": 265,
+      "endLine": 275,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 264,
+      "line": 274,
       "name": "Ehr.Render.Fhir.isAllergy"
     },
     {
       "displayName": "Ehr.Render.Fhir.isBodyWeight",
-      "endLine": 442,
+      "endLine": 454,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 440,
+      "line": 452,
       "name": "Ehr.Render.Fhir.isBodyWeight"
     },
     {
       "displayName": "Ehr.Render.Fhir.isDocumentReference",
-      "endLine": 675,
+      "endLine": 687,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 675,
+      "line": 687,
       "name": "Ehr.Render.Fhir.isDocumentReference"
     },
     {
       "displayName": "Ehr.Render.Fhir.isHistoryResource",
-      "endLine": 809,
+      "endLine": 821,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 807,
+      "line": 819,
       "name": "Ehr.Render.Fhir.isHistoryResource"
     },
     {
       "displayName": "Ehr.Render.Fhir.isLab",
-      "endLine": 471,
+      "endLine": 483,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 470,
+      "line": 482,
       "name": "Ehr.Render.Fhir.isLab"
     },
     {
       "displayName": "Ehr.Render.Fhir.isMedRequest",
-      "endLine": 342,
+      "endLine": 351,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 341,
+      "line": 350,
       "name": "Ehr.Render.Fhir.isMedRequest"
     },
     {
       "displayName": "Ehr.Render.Fhir.isObservation",
-      "endLine": 420,
+      "endLine": 432,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 417,
+      "line": 429,
       "name": "Ehr.Render.Fhir.isObservation"
     },
     {
       "displayName": "Ehr.Render.Fhir.isSocialCondition",
-      "endLine": 805,
+      "endLine": 817,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 802,
+      "line": 814,
       "name": "Ehr.Render.Fhir.isSocialCondition"
     },
     {
       "displayName": "Ehr.Render.Fhir.isVital",
-      "endLine": 468,
+      "endLine": 480,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 467,
+      "line": 479,
       "name": "Ehr.Render.Fhir.isVital"
     },
     {
       "displayName": "Ehr.Render.Fhir.knownText",
-      "endLine": 669,
+      "endLine": 681,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 669,
+      "line": 681,
       "name": "Ehr.Render.Fhir.knownText"
     },
     {
       "displayName": "Ehr.Render.Fhir.labComponentResultRow",
-      "endLine": 1177,
+      "endLine": 1189,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1173,
+      "line": 1185,
       "name": "Ehr.Render.Fhir.labComponentResultRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.labDemoRangeCompatible",
-      "endLine": 1118,
+      "endLine": 1130,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1115,
+      "line": 1127,
       "name": "Ehr.Render.Fhir.labDemoRangeCompatible"
     },
     {
       "displayName": "Ehr.Render.Fhir.labDisplayAliases",
-      "endLine": 559,
+      "endLine": 571,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 553,
+      "line": 565,
       "name": "Ehr.Render.Fhir.labDisplayAliases"
     },
     {
       "displayName": "Ehr.Render.Fhir.labDisplayName",
-      "endLine": 570,
+      "endLine": 582,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 561,
+      "line": 573,
       "name": "Ehr.Render.Fhir.labDisplayName"
     },
     {
@@ -18518,9 +18572,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.labFlag",
-      "endLine": 1043,
+      "endLine": 1055,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1034,
+      "line": 1046,
       "name": "Ehr.Render.Fhir.labFlag"
     },
     {
@@ -18532,16 +18586,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.labFlags",
-      "endLine": 1050,
+      "endLine": 1062,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1045,
+      "line": 1057,
       "name": "Ehr.Render.Fhir.labFlags"
     },
     {
       "displayName": "Ehr.Render.Fhir.labPoint",
-      "endLine": 595,
+      "endLine": 607,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 584,
+      "line": 596,
       "name": "Ehr.Render.Fhir.labPoint"
     },
     {
@@ -18560,23 +18614,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.labQuantityText",
-      "endLine": 1063,
+      "endLine": 1075,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1058,
+      "line": 1070,
       "name": "Ehr.Render.Fhir.labQuantityText"
     },
     {
       "displayName": "Ehr.Render.Fhir.labRangeText",
-      "endLine": 1138,
+      "endLine": 1150,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1120,
+      "line": 1132,
       "name": "Ehr.Render.Fhir.labRangeText"
     },
     {
       "displayName": "Ehr.Render.Fhir.labResultFlag",
-      "endLine": 1165,
+      "endLine": 1177,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1150,
+      "line": 1162,
       "name": "Ehr.Render.Fhir.labResultFlag"
     },
     {
@@ -18588,44 +18642,44 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.labResultRange",
-      "endLine": 1148,
+      "endLine": 1160,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1140,
+      "line": 1152,
       "name": "Ehr.Render.Fhir.labResultRange"
     },
     {
       "displayName": "Ehr.Render.Fhir.labResultRow",
-      "endLine": 1171,
+      "endLine": 1183,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1167,
+      "line": 1179,
       "name": "Ehr.Render.Fhir.labResultRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.labResultRows",
-      "endLine": 1185,
+      "endLine": 1197,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1183,
+      "line": 1195,
       "name": "Ehr.Render.Fhir.labResultRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.labResultRowsFor",
-      "endLine": 1181,
+      "endLine": 1193,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1179,
+      "line": 1191,
       "name": "Ehr.Render.Fhir.labResultRowsFor"
     },
     {
       "displayName": "Ehr.Render.Fhir.labResultValue",
-      "endLine": 1104,
+      "endLine": 1116,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1074,
+      "line": 1086,
       "name": "Ehr.Render.Fhir.labResultValue"
     },
     {
       "displayName": "Ehr.Render.Fhir.labRows",
-      "endLine": 621,
+      "endLine": 633,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 604,
+      "line": 616,
       "name": "Ehr.Render.Fhir.labRows"
     },
     {
@@ -18644,23 +18698,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.labSampledValue",
-      "endLine": 1072,
+      "endLine": 1084,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1065,
+      "line": 1077,
       "name": "Ehr.Render.Fhir.labSampledValue"
     },
     {
       "displayName": "Ehr.Render.Fhir.labSourceFlags",
-      "endLine": 1056,
+      "endLine": 1068,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1052,
+      "line": 1064,
       "name": "Ehr.Render.Fhir.labSourceFlags"
     },
     {
       "displayName": "Ehr.Render.Fhir.latestBy",
-      "endLine": 191,
+      "endLine": 201,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 185,
+      "line": 195,
       "name": "Ehr.Render.Fhir.latestBy"
     },
     {
@@ -18686,58 +18740,58 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.latestEncounter",
-      "endLine": 894,
+      "endLine": 906,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 892,
+      "line": 904,
       "name": "Ehr.Render.Fhir.latestEncounter"
     },
     {
       "displayName": "Ehr.Render.Fhir.listVersion",
-      "endLine": 413,
+      "endLine": 425,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 410,
+      "line": 422,
       "name": "Ehr.Render.Fhir.listVersion"
     },
     {
       "displayName": "Ehr.Render.Fhir.marOrderRow",
-      "endLine": 1005,
+      "endLine": 1017,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 996,
+      "line": 1008,
       "name": "Ehr.Render.Fhir.marOrderRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.marOrderRows",
-      "endLine": 1009,
+      "endLine": 1021,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1007,
+      "line": 1019,
       "name": "Ehr.Render.Fhir.marOrderRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.medActive",
-      "endLine": 345,
+      "endLine": 354,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 344,
+      "line": 353,
       "name": "Ehr.Render.Fhir.medActive"
     },
     {
       "displayName": "Ehr.Render.Fhir.medCode",
-      "endLine": 356,
+      "endLine": 365,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 355,
+      "line": 364,
       "name": "Ehr.Render.Fhir.medCode"
     },
     {
       "displayName": "Ehr.Render.Fhir.medCurrent",
-      "endLine": 348,
+      "endLine": 357,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 347,
+      "line": 356,
       "name": "Ehr.Render.Fhir.medCurrent"
     },
     {
       "displayName": "Ehr.Render.Fhir.medDrug",
-      "endLine": 365,
+      "endLine": 377,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 358,
+      "line": 367,
       "name": "Ehr.Render.Fhir.medDrug"
     },
     {
@@ -18749,58 +18803,58 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.medName",
-      "endLine": 353,
+      "endLine": 362,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 350,
+      "line": 359,
       "name": "Ehr.Render.Fhir.medName"
     },
     {
       "displayName": "Ehr.Render.Fhir.medRow",
-      "endLine": 392,
+      "endLine": 404,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 382,
+      "line": 394,
       "name": "Ehr.Render.Fhir.medRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.medRows",
-      "endLine": 396,
+      "endLine": 408,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 394,
+      "line": 406,
       "name": "Ehr.Render.Fhir.medRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.medicationStatementHistoryRow",
-      "endLine": 763,
+      "endLine": 775,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 755,
+      "line": 767,
       "name": "Ehr.Render.Fhir.medicationStatementHistoryRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.mrnOf",
-      "endLine": 260,
+      "endLine": 270,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 253,
+      "line": 263,
       "name": "Ehr.Render.Fhir.mrnOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.newestFirst",
-      "endLine": 179,
+      "endLine": 189,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 177,
+      "line": 187,
       "name": "Ehr.Render.Fhir.newestFirst"
     },
     {
       "displayName": "Ehr.Render.Fhir.noteAttachmentText",
-      "endLine": 717,
+      "endLine": 729,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 712,
+      "line": 724,
       "name": "Ehr.Render.Fhir.noteAttachmentText"
     },
     {
       "displayName": "Ehr.Render.Fhir.noteRow",
-      "endLine": 750,
+      "endLine": 762,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 729,
+      "line": 741,
       "name": "Ehr.Render.Fhir.noteRow"
     },
     {
@@ -18812,23 +18866,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.noteRows",
-      "endLine": 753,
+      "endLine": 765,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 752,
+      "line": 764,
       "name": "Ehr.Render.Fhir.noteRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.notesVersionOf",
-      "endLine": 825,
+      "endLine": 837,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 825,
+      "line": 837,
       "name": "Ehr.Render.Fhir.notesVersionOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.obsValue",
-      "endLine": 517,
+      "endLine": 529,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 490,
+      "line": 502,
       "name": "Ehr.Render.Fhir.obsValue"
     },
     {
@@ -18847,16 +18901,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.obsWhen",
-      "endLine": 433,
+      "endLine": 445,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 426,
+      "line": 438,
       "name": "Ehr.Render.Fhir.obsWhen"
     },
     {
       "displayName": "Ehr.Render.Fhir.observationBpValue?",
-      "endLine": 488,
+      "endLine": 500,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 473,
+      "line": 485,
       "name": "Ehr.Render.Fhir.observationBpValue?"
     },
     {
@@ -18868,44 +18922,44 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.observationComponentRow",
-      "endLine": 1226,
+      "endLine": 1238,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1219,
+      "line": 1231,
       "name": "Ehr.Render.Fhir.observationComponentRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.observationRow",
-      "endLine": 1192,
+      "endLine": 1204,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1187,
+      "line": 1199,
       "name": "Ehr.Render.Fhir.observationRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.observationRows",
-      "endLine": 1234,
+      "endLine": 1246,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1232,
+      "line": 1244,
       "name": "Ehr.Render.Fhir.observationRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.observationRowsFor",
-      "endLine": 1230,
+      "endLine": 1242,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1228,
+      "line": 1240,
       "name": "Ehr.Render.Fhir.observationRowsFor"
     },
     {
       "displayName": "Ehr.Render.Fhir.ofType",
-      "endLine": 665,
+      "endLine": 677,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 663,
+      "line": 675,
       "name": "Ehr.Render.Fhir.ofType"
     },
     {
       "displayName": "Ehr.Render.Fhir.officialName",
-      "endLine": 200,
+      "endLine": 210,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 195,
+      "line": 205,
       "name": "Ehr.Render.Fhir.officialName"
     },
     {
@@ -18917,23 +18971,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.oldestFirst",
-      "endLine": 183,
+      "endLine": 193,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 181,
+      "line": 191,
       "name": "Ehr.Render.Fhir.oldestFirst"
     },
     {
       "displayName": "Ehr.Render.Fhir.parseBundle",
-      "endLine": 2810,
+      "endLine": 2849,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2802,
+      "line": 2841,
       "name": "Ehr.Render.Fhir.parseBundle"
     },
     {
       "displayName": "Ehr.Render.Fhir.patientDirectory",
-      "endLine": 2932,
+      "endLine": 2971,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2904,
+      "line": 2943,
       "name": "Ehr.Render.Fhir.patientDirectory"
     },
     {
@@ -18952,23 +19006,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.patientIdOf",
-      "endLine": 251,
+      "endLine": 261,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 244,
+      "line": 254,
       "name": "Ehr.Render.Fhir.patientIdOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.patientReferenceMatches",
-      "endLine": 175,
+      "endLine": 185,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 156,
+      "line": 166,
       "name": "Ehr.Render.Fhir.patientReferenceMatches"
     },
     {
       "displayName": "Ehr.Render.Fhir.periopIndicationText",
-      "endLine": 2179,
+      "endLine": 2191,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2170,
+      "line": 2182,
       "name": "Ehr.Render.Fhir.periopIndicationText"
     },
     {
@@ -18980,58 +19034,58 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.periopReferenceMatches",
-      "endLine": 2164,
+      "endLine": 2176,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2158,
+      "line": 2170,
       "name": "Ehr.Render.Fhir.periopReferenceMatches"
     },
     {
       "displayName": "Ehr.Render.Fhir.periopReferenceName",
-      "endLine": 2156,
+      "endLine": 2168,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2143,
+      "line": 2155,
       "name": "Ehr.Render.Fhir.periopReferenceName"
     },
     {
       "displayName": "Ehr.Render.Fhir.periopSubject",
-      "endLine": 2168,
+      "endLine": 2180,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2166,
+      "line": 2178,
       "name": "Ehr.Render.Fhir.periopSubject"
     },
     {
       "displayName": "Ehr.Render.Fhir.practitionerName",
-      "endLine": 217,
+      "endLine": 227,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 214,
+      "line": 224,
       "name": "Ehr.Render.Fhir.practitionerName"
     },
     {
       "displayName": "Ehr.Render.Fhir.problemRow",
-      "endLine": 632,
+      "endLine": 644,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 625,
+      "line": 637,
       "name": "Ehr.Render.Fhir.problemRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.procRow",
-      "endLine": 661,
+      "endLine": 673,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 655,
+      "line": 667,
       "name": "Ehr.Render.Fhir.procRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.procedureHistoryRow",
-      "endLine": 793,
+      "endLine": 805,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 787,
+      "line": 799,
       "name": "Ehr.Render.Fhir.procedureHistoryRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.qtyScaled",
-      "endLine": 110,
+      "endLine": 120,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 106,
+      "line": 116,
       "name": "Ehr.Render.Fhir.qtyScaled"
     },
     {
@@ -19050,79 +19104,79 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.qtyText",
-      "endLine": 116,
+      "endLine": 126,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 112,
+      "line": 122,
       "name": "Ehr.Render.Fhir.qtyText"
     },
     {
       "displayName": "Ehr.Render.Fhir.qtyUnitText",
-      "endLine": 121,
+      "endLine": 131,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 118,
+      "line": 128,
       "name": "Ehr.Render.Fhir.qtyUnitText"
     },
     {
       "displayName": "Ehr.Render.Fhir.quantityLabel",
-      "endLine": 994,
+      "endLine": 1006,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 992,
+      "line": 1004,
       "name": "Ehr.Render.Fhir.quantityLabel"
     },
     {
       "displayName": "Ehr.Render.Fhir.reactionText",
-      "endLine": 281,
+      "endLine": 291,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 279,
+      "line": 289,
       "name": "Ehr.Render.Fhir.reactionText"
     },
     {
       "displayName": "Ehr.Render.Fhir.refAgeSex",
-      "endLine": 948,
+      "endLine": 960,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 943,
+      "line": 955,
       "name": "Ehr.Render.Fhir.refAgeSex"
     },
     {
       "displayName": "Ehr.Render.Fhir.refRanges",
-      "endLine": 540,
+      "endLine": 552,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 522,
+      "line": 534,
       "name": "Ehr.Render.Fhir.refRanges"
     },
     {
       "displayName": "Ehr.Render.Fhir.refText",
-      "endLine": 673,
+      "endLine": 685,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 671,
+      "line": 683,
       "name": "Ehr.Render.Fhir.refText"
     },
     {
       "displayName": "Ehr.Render.Fhir.referenced?",
-      "endLine": 912,
+      "endLine": 924,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 906,
+      "line": 918,
       "name": "Ehr.Render.Fhir.referenced?"
     },
     {
       "displayName": "Ehr.Render.Fhir.renderRefUnits",
-      "endLine": 1113,
+      "endLine": 1125,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1106,
+      "line": 1118,
       "name": "Ehr.Render.Fhir.renderRefUnits"
     },
     {
       "displayName": "Ehr.Render.Fhir.resourceType",
-      "endLine": 136,
+      "endLine": 146,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 135,
+      "line": 145,
       "name": "Ehr.Render.Fhir.resourceType"
     },
     {
       "displayName": "Ehr.Render.Fhir.runFacts",
-      "endLine": 2985,
+      "endLine": 3024,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2952,
+      "line": 2991,
       "name": "Ehr.Render.Fhir.runFacts"
     },
     {
@@ -19133,52 +19187,59 @@
       "name": "Ehr.Render.Fhir.runFacts.match_1"
     },
     {
-      "displayName": "Ehr.Render.Fhir.scaled",
-      "endLine": 104,
+      "displayName": "Ehr.Render.Fhir.rxnormSystem",
+      "endLine": 48,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 100,
+      "line": 47,
+      "name": "Ehr.Render.Fhir.rxnormSystem"
+    },
+    {
+      "displayName": "Ehr.Render.Fhir.scaled",
+      "endLine": 114,
+      "file": "lean/Ehr/Render/Fhir.lean",
+      "line": 110,
       "name": "Ehr.Render.Fhir.scaled"
     },
     {
       "displayName": "Ehr.Render.Fhir.scheduleRow",
-      "endLine": 964,
+      "endLine": 976,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 956,
+      "line": 968,
       "name": "Ehr.Render.Fhir.scheduleRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.scheduleRows",
-      "endLine": 968,
+      "endLine": 980,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 966,
+      "line": 978,
       "name": "Ehr.Render.Fhir.scheduleRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.selectedChartEncounter",
-      "endLine": 1600,
+      "endLine": 1612,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1594,
+      "line": 1606,
       "name": "Ehr.Render.Fhir.selectedChartEncounter"
     },
     {
       "displayName": "Ehr.Render.Fhir.selectedFirst",
-      "endLine": 2833,
+      "endLine": 2872,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2831,
+      "line": 2870,
       "name": "Ehr.Render.Fhir.selectedFirst"
     },
     {
       "displayName": "Ehr.Render.Fhir.severityText",
-      "endLine": 288,
+      "endLine": 298,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 283,
+      "line": 293,
       "name": "Ehr.Render.Fhir.severityText"
     },
     {
       "displayName": "Ehr.Render.Fhir.sexOf",
-      "endLine": 231,
+      "endLine": 241,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 226,
+      "line": 236,
       "name": "Ehr.Render.Fhir.sexOf"
     },
     {
@@ -19190,9 +19251,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.sigText",
-      "endLine": 380,
+      "endLine": 392,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 367,
+      "line": 379,
       "name": "Ehr.Render.Fhir.sigText"
     },
     {
@@ -19225,16 +19286,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.socialFindingCodes",
-      "endLine": 800,
+      "endLine": 812,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 795,
+      "line": 807,
       "name": "Ehr.Render.Fhir.socialFindingCodes"
     },
     {
       "displayName": "Ehr.Render.Fhir.socialHistoryRow",
-      "endLine": 785,
+      "endLine": 797,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 777,
+      "line": 789,
       "name": "Ehr.Render.Fhir.socialHistoryRow"
     },
     {
@@ -19243,6 +19304,34 @@
       "file": "lean/Ehr/Render/Fhir.lean",
       "line": null,
       "name": "Ehr.Render.Fhir.socialHistoryRow.match_1"
+    },
+    {
+      "displayName": "Ehr.Render.Fhir.staffOf",
+      "endLine": 2311,
+      "file": "lean/Ehr/Render/Fhir.lean",
+      "line": 2298,
+      "name": "Ehr.Render.Fhir.staffOf"
+    },
+    {
+      "displayName": "Ehr.Render.Fhir.staffRole?",
+      "endLine": 2296,
+      "file": "lean/Ehr/Render/Fhir.lean",
+      "line": 2292,
+      "name": "Ehr.Render.Fhir.staffRole?"
+    },
+    {
+      "displayName": "Ehr.Render.Fhir.staffRole?.match_1",
+      "endLine": null,
+      "file": "lean/Ehr/Render/Fhir.lean",
+      "line": null,
+      "name": "Ehr.Render.Fhir.staffRole?.match_1"
+    },
+    {
+      "displayName": "Ehr.Render.Fhir.staffRoleSystem",
+      "endLine": 2290,
+      "file": "lean/Ehr/Render/Fhir.lean",
+      "line": 2289,
+      "name": "Ehr.Render.Fhir.staffRoleSystem"
     },
     {
       "displayName": "Ehr.Render.Fhir.str",
@@ -19267,51 +19356,51 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.stringOfChars",
-      "endLine": 69,
+      "endLine": 79,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 65,
+      "line": 75,
       "name": "Ehr.Render.Fhir.stringOfChars"
     },
     {
       "displayName": "Ehr.Render.Fhir.sub",
-      "endLine": 73,
+      "endLine": 83,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 71,
+      "line": 81,
       "name": "Ehr.Render.Fhir.sub"
     },
     {
       "displayName": "Ehr.Render.Fhir.surgicalBindings",
-      "endLine": 2273,
+      "endLine": 2285,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2271,
+      "line": 2283,
       "name": "Ehr.Render.Fhir.surgicalBindings"
     },
     {
       "displayName": "Ehr.Render.Fhir.surgicalCaseRows",
-      "endLine": 2208,
+      "endLine": 2220,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2193,
+      "line": 2205,
       "name": "Ehr.Render.Fhir.surgicalCaseRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.surgicalConsentRows",
-      "endLine": 2238,
+      "endLine": 2250,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2229,
+      "line": 2241,
       "name": "Ehr.Render.Fhir.surgicalConsentRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.surgicalConsultRows",
-      "endLine": 2227,
+      "endLine": 2239,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2216,
+      "line": 2228,
       "name": "Ehr.Render.Fhir.surgicalConsultRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.surgicalPayloads",
-      "endLine": 2269,
+      "endLine": 2281,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2256,
+      "line": 2268,
       "name": "Ehr.Render.Fhir.surgicalPayloads"
     },
     {
@@ -19323,16 +19412,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.surgicalRecordRows",
-      "endLine": 2254,
+      "endLine": 2266,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2240,
+      "line": 2252,
       "name": "Ehr.Render.Fhir.surgicalRecordRows"
     },
     {
       "displayName": "Ehr.Render.Fhir.timelineBackings",
-      "endLine": 2417,
+      "endLine": 2456,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2415,
+      "line": 2454,
       "name": "Ehr.Render.Fhir.timelineBackings"
     },
     {
@@ -19351,23 +19440,23 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.timelineEntries",
-      "endLine": 2413,
+      "endLine": 2452,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2411,
+      "line": 2450,
       "name": "Ehr.Render.Fhir.timelineEntries"
     },
     {
       "displayName": "Ehr.Render.Fhir.timelineSources",
-      "endLine": 2396,
+      "endLine": 2435,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2385,
+      "line": 2424,
       "name": "Ehr.Render.Fhir.timelineSources"
     },
     {
       "displayName": "Ehr.Render.Fhir.timestampTargets",
-      "endLine": 2409,
+      "endLine": 2448,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2398,
+      "line": 2437,
       "name": "Ehr.Render.Fhir.timestampTargets"
     },
     {
@@ -19421,44 +19510,44 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.unitOf",
-      "endLine": 131,
+      "endLine": 141,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 123,
+      "line": 133,
       "name": "Ehr.Render.Fhir.unitOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.verificationStatus",
-      "endLine": 271,
+      "endLine": 281,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 270,
+      "line": 280,
       "name": "Ehr.Render.Fhir.verificationStatus"
     },
     {
       "displayName": "Ehr.Render.Fhir.versionDigest",
-      "endLine": 408,
+      "endLine": 420,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 403,
+      "line": 415,
       "name": "Ehr.Render.Fhir.versionDigest"
     },
     {
       "displayName": "Ehr.Render.Fhir.versionKey",
-      "endLine": 401,
+      "endLine": 413,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 400,
+      "line": 412,
       "name": "Ehr.Render.Fhir.versionKey"
     },
     {
       "displayName": "Ehr.Render.Fhir.vitalRow",
-      "endLine": 1217,
+      "endLine": 1229,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 1194,
+      "line": 1206,
       "name": "Ehr.Render.Fhir.vitalRow"
     },
     {
       "displayName": "Ehr.Render.Fhir.weightReading",
-      "endLine": 449,
+      "endLine": 461,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 444,
+      "line": 456,
       "name": "Ehr.Render.Fhir.weightReading"
     },
     {
@@ -19470,37 +19559,37 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.weightTodayOf",
-      "endLine": 456,
+      "endLine": 468,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 451,
+      "line": 463,
       "name": "Ehr.Render.Fhir.weightTodayOf"
     },
     {
       "displayName": "Ehr.Render.Fhir.withExtraActivities",
-      "endLine": 2950,
+      "endLine": 2989,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2947,
+      "line": 2986,
       "name": "Ehr.Render.Fhir.withExtraActivities"
     },
     {
       "displayName": "Ehr.Render.Fhir.worldExtension",
-      "endLine": 2824,
+      "endLine": 2863,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2822,
+      "line": 2861,
       "name": "Ehr.Render.Fhir.worldExtension"
     },
     {
       "displayName": "Ehr.Render.Fhir.worldList",
-      "endLine": 2820,
+      "endLine": 2859,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2814,
+      "line": 2853,
       "name": "Ehr.Render.Fhir.worldList"
     },
     {
       "displayName": "Ehr.Render.Fhir.worldQueuePayloads",
-      "endLine": 2902,
+      "endLine": 2941,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2835,
+      "line": 2874,
       "name": "Ehr.Render.Fhir.worldQueuePayloads"
     },
     {
@@ -19519,16 +19608,16 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.worldRowMatches",
-      "endLine": 2829,
+      "endLine": 2868,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 2826,
+      "line": 2865,
       "name": "Ehr.Render.Fhir.worldRowMatches"
     },
     {
       "displayName": "Ehr.Render.Fhir.yearsBefore",
-      "endLine": 871,
+      "endLine": 883,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 867,
+      "line": 879,
       "name": "Ehr.Render.Fhir.yearsBefore"
     },
     {
@@ -19540,9 +19629,9 @@
     },
     {
       "displayName": "Ehr.Render.Fhir.ymd",
-      "endLine": 83,
+      "endLine": 93,
       "file": "lean/Ehr/Render/Fhir.lean",
-      "line": 78,
+      "line": 88,
       "name": "Ehr.Render.Fhir.ymd"
     },
     {
@@ -23880,65 +23969,65 @@
     },
     {
       "displayName": "Ehr.ScreenView",
-      "endLine": 1077,
+      "endLine": 1082,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1065,
+      "line": 1070,
       "name": "Ehr.ScreenView"
     },
     {
       "displayName": "Ehr.ScreenView.blocked",
-      "endLine": 1075,
+      "endLine": 1080,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1075,
+      "line": 1080,
       "name": "Ehr.ScreenView.blocked"
     },
     {
       "displayName": "Ehr.ScreenView.enabled",
-      "endLine": 1073,
+      "endLine": 1078,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1073,
+      "line": 1078,
       "name": "Ehr.ScreenView.enabled"
     },
     {
       "displayName": "Ehr.ScreenView.items",
-      "endLine": 1071,
+      "endLine": 1076,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1071,
+      "line": 1076,
       "name": "Ehr.ScreenView.items"
     },
     {
       "displayName": "Ehr.ScreenView.mk",
-      "endLine": 1066,
+      "endLine": 1071,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1066,
+      "line": 1071,
       "name": "Ehr.ScreenView.mk"
     },
     {
       "displayName": "Ehr.ScreenView.obligations?",
-      "endLine": 1067,
+      "endLine": 1072,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1067,
+      "line": 1072,
       "name": "Ehr.ScreenView.obligations?"
     },
     {
       "displayName": "Ehr.ScreenView.popup?",
-      "endLine": 1076,
+      "endLine": 1081,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1076,
+      "line": 1081,
       "name": "Ehr.ScreenView.popup?"
     },
     {
       "displayName": "Ehr.ScreenView.screen",
-      "endLine": 1068,
+      "endLine": 1073,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1068,
+      "line": 1073,
       "name": "Ehr.ScreenView.screen"
     },
     {
       "displayName": "Ehr.ScreenView.title",
-      "endLine": 1069,
+      "endLine": 1074,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1069,
+      "line": 1074,
       "name": "Ehr.ScreenView.title"
     },
     {
@@ -31167,135 +31256,135 @@
     },
     {
       "displayName": "Ehr.State",
-      "endLine": 1006,
+      "endLine": 1011,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 967,
+      "line": 972,
       "name": "Ehr.State"
     },
     {
       "displayName": "Ehr.State.acked",
-      "endLine": 975,
+      "endLine": 980,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 975,
+      "line": 980,
       "name": "Ehr.State.acked"
     },
     {
       "displayName": "Ehr.State.captured",
-      "endLine": 971,
+      "endLine": 976,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 971,
+      "line": 976,
       "name": "Ehr.State.captured"
     },
     {
       "displayName": "Ehr.State.casesOn",
-      "endLine": 1006,
+      "endLine": 1011,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 967,
+      "line": 972,
       "name": "Ehr.State.casesOn"
     },
     {
       "displayName": "Ehr.State.clock",
-      "endLine": 991,
+      "endLine": 996,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 991,
+      "line": 996,
       "name": "Ehr.State.clock"
     },
     {
       "displayName": "Ehr.State.commits",
-      "endLine": 976,
+      "endLine": 981,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 976,
+      "line": 981,
       "name": "Ehr.State.commits"
     },
     {
       "displayName": "Ehr.State.criticalDrafts?",
-      "endLine": 1005,
+      "endLine": 1010,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1005,
+      "line": 1010,
       "name": "Ehr.State.criticalDrafts?"
     },
     {
       "displayName": "Ehr.State.criticalResults?",
-      "endLine": 1000,
+      "endLine": 1005,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1000,
+      "line": 1005,
       "name": "Ehr.State.criticalResults?"
     },
     {
       "displayName": "Ehr.State.currentSlot",
-      "endLine": 989,
+      "endLine": 994,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 989,
+      "line": 994,
       "name": "Ehr.State.currentSlot"
     },
     {
       "displayName": "Ehr.State.expanded",
-      "endLine": 978,
+      "endLine": 983,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 978,
+      "line": 983,
       "name": "Ehr.State.expanded"
     },
     {
       "displayName": "Ehr.State.history",
-      "endLine": 970,
+      "endLine": 975,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 970,
+      "line": 975,
       "name": "Ehr.State.history"
     },
     {
       "displayName": "Ehr.State.mk",
-      "endLine": 968,
+      "endLine": 973,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 968,
+      "line": 973,
       "name": "Ehr.State.mk"
     },
     {
       "displayName": "Ehr.State.patientContext?",
-      "endLine": 993,
+      "endLine": 998,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 993,
+      "line": 998,
       "name": "Ehr.State.patientContext?"
     },
     {
       "displayName": "Ehr.State.patientDrafts?",
-      "endLine": 999,
+      "endLine": 1004,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 999,
+      "line": 1004,
       "name": "Ehr.State.patientDrafts?"
     },
     {
       "displayName": "Ehr.State.popup?",
-      "endLine": 987,
+      "endLine": 992,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 987,
+      "line": 992,
       "name": "Ehr.State.popup?"
     },
     {
       "displayName": "Ehr.State.rec",
-      "endLine": 1006,
+      "endLine": 1011,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 967,
+      "line": 972,
       "name": "Ehr.State.rec"
     },
     {
       "displayName": "Ehr.State.receipts",
-      "endLine": 973,
+      "endLine": 978,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 973,
+      "line": 978,
       "name": "Ehr.State.receipts"
     },
     {
       "displayName": "Ehr.State.screen",
-      "endLine": 969,
+      "endLine": 974,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 969,
+      "line": 974,
       "name": "Ehr.State.screen"
     },
     {
       "displayName": "Ehr.State.searchQueries?",
-      "endLine": 985,
+      "endLine": 990,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 985,
+      "line": 990,
       "name": "Ehr.State.searchQueries?"
     },
     {
@@ -31314,114 +31403,114 @@
     },
     {
       "displayName": "Ehr.State.tabSel",
-      "endLine": 983,
+      "endLine": 988,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 983,
+      "line": 988,
       "name": "Ehr.State.tabSel"
     },
     {
       "displayName": "Ehr.StepInput",
-      "endLine": 1103,
+      "endLine": 1108,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1095,
+      "line": 1100,
       "name": "Ehr.StepInput"
     },
     {
       "displayName": "Ehr.StepInput.event",
-      "endLine": 1102,
+      "endLine": 1107,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1102,
+      "line": 1107,
       "name": "Ehr.StepInput.event"
     },
     {
       "displayName": "Ehr.StepInput.facts",
-      "endLine": 1099,
+      "endLine": 1104,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1099,
+      "line": 1104,
       "name": "Ehr.StepInput.facts"
     },
     {
       "displayName": "Ehr.StepInput.mk",
-      "endLine": 1096,
+      "endLine": 1101,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1096,
+      "line": 1101,
       "name": "Ehr.StepInput.mk"
     },
     {
       "displayName": "Ehr.StepInput.program",
-      "endLine": 1098,
+      "endLine": 1103,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1098,
+      "line": 1103,
       "name": "Ehr.StepInput.program"
     },
     {
       "displayName": "Ehr.StepInput.spec",
-      "endLine": 1097,
+      "endLine": 1102,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1097,
+      "line": 1102,
       "name": "Ehr.StepInput.spec"
     },
     {
       "displayName": "Ehr.StepInput.state",
-      "endLine": 1101,
+      "endLine": 1106,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1101,
+      "line": 1106,
       "name": "Ehr.StepInput.state"
     },
     {
       "displayName": "Ehr.StepInput.user",
-      "endLine": 1100,
+      "endLine": 1105,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1100,
+      "line": 1105,
       "name": "Ehr.StepInput.user"
     },
     {
       "displayName": "Ehr.StepOutput",
-      "endLine": 1093,
+      "endLine": 1098,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1089,
+      "line": 1094,
       "name": "Ehr.StepOutput"
     },
     {
       "displayName": "Ehr.StepOutput.mk",
-      "endLine": 1090,
+      "endLine": 1095,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1090,
+      "line": 1095,
       "name": "Ehr.StepOutput.mk"
     },
     {
       "displayName": "Ehr.StepOutput.result",
-      "endLine": 1092,
+      "endLine": 1097,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1092,
+      "line": 1097,
       "name": "Ehr.StepOutput.result"
     },
     {
       "displayName": "Ehr.StepOutput.state",
-      "endLine": 1091,
+      "endLine": 1096,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1091,
+      "line": 1096,
       "name": "Ehr.StepOutput.state"
     },
     {
       "displayName": "Ehr.StepResult",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1022,
+      "line": 1027,
       "name": "Ehr.StepResult"
     },
     {
       "displayName": "Ehr.StepResult.blocked",
-      "endLine": 1028,
+      "endLine": 1033,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1028,
+      "line": 1033,
       "name": "Ehr.StepResult.blocked"
     },
     {
       "displayName": "Ehr.StepResult.casesOn",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1022,
+      "line": 1027,
       "name": "Ehr.StepResult.casesOn"
     },
     {
@@ -31433,23 +31522,23 @@
     },
     {
       "displayName": "Ehr.StepResult.ignored",
-      "endLine": 1029,
+      "endLine": 1034,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1029,
+      "line": 1034,
       "name": "Ehr.StepResult.ignored"
     },
     {
       "displayName": "Ehr.StepResult.ok",
-      "endLine": 1027,
+      "endLine": 1032,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1027,
+      "line": 1032,
       "name": "Ehr.StepResult.ok"
     },
     {
       "displayName": "Ehr.StepResult.rec",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1022,
+      "line": 1027,
       "name": "Ehr.StepResult.rec"
     },
     {
@@ -31769,30 +31858,44 @@
     },
     {
       "displayName": "Ehr.User",
-      "endLine": 946,
+      "endLine": 865,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 942,
+      "line": 861,
       "name": "Ehr.User"
     },
     {
-      "displayName": "Ehr.User.id",
-      "endLine": 944,
+      "displayName": "Ehr.User.casesOn",
+      "endLine": 865,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 944,
+      "line": 861,
+      "name": "Ehr.User.casesOn"
+    },
+    {
+      "displayName": "Ehr.User.id",
+      "endLine": 863,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": 863,
       "name": "Ehr.User.id"
     },
     {
       "displayName": "Ehr.User.mk",
-      "endLine": 943,
+      "endLine": 862,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 943,
+      "line": 862,
       "name": "Ehr.User.mk"
     },
     {
-      "displayName": "Ehr.User.role",
-      "endLine": 945,
+      "displayName": "Ehr.User.rec",
+      "endLine": 865,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 945,
+      "line": 861,
+      "name": "Ehr.User.rec"
+    },
+    {
+      "displayName": "Ehr.User.role",
+      "endLine": 864,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": 864,
       "name": "Ehr.User.role"
     },
     {
@@ -32161,30 +32264,30 @@
     },
     {
       "displayName": "Ehr.Value",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 910,
+      "line": 921,
       "name": "Ehr.Value"
     },
     {
       "displayName": "Ehr.Value.casesOn",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 910,
+      "line": 921,
       "name": "Ehr.Value.casesOn"
     },
     {
       "displayName": "Ehr.Value.cleared",
-      "endLine": 918,
+      "endLine": 929,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 917,
+      "line": 928,
       "name": "Ehr.Value.cleared"
     },
     {
       "displayName": "Ehr.Value.code",
-      "endLine": 913,
+      "endLine": 924,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 913,
+      "line": 924,
       "name": "Ehr.Value.code"
     },
     {
@@ -32196,9 +32299,9 @@
     },
     {
       "displayName": "Ehr.Value.flag",
-      "endLine": 915,
+      "endLine": 926,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 915,
+      "line": 926,
       "name": "Ehr.Value.flag"
     },
     {
@@ -32217,30 +32320,30 @@
     },
     {
       "displayName": "Ehr.Value.qty",
-      "endLine": 912,
+      "endLine": 923,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 912,
+      "line": 923,
       "name": "Ehr.Value.qty"
     },
     {
       "displayName": "Ehr.Value.rec",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 910,
+      "line": 921,
       "name": "Ehr.Value.rec"
     },
     {
       "displayName": "Ehr.Value.text",
-      "endLine": 914,
+      "endLine": 925,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 914,
+      "line": 925,
       "name": "Ehr.Value.text"
     },
     {
       "displayName": "Ehr.Value.user",
-      "endLine": 916,
+      "endLine": 927,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 916,
+      "line": 927,
       "name": "Ehr.Value.user"
     },
     {
@@ -32329,86 +32432,86 @@
     },
     {
       "displayName": "Ehr.Verdict",
-      "endLine": 1316,
+      "endLine": 1321,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1310,
+      "line": 1315,
       "name": "Ehr.Verdict"
     },
     {
       "displayName": "Ehr.Verdict.casesOn",
-      "endLine": 1316,
+      "endLine": 1321,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1310,
+      "line": 1315,
       "name": "Ehr.Verdict.casesOn"
     },
     {
       "displayName": "Ehr.Verdict.ok",
-      "endLine": 1312,
+      "endLine": 1317,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1312,
+      "line": 1317,
       "name": "Ehr.Verdict.ok"
     },
     {
       "displayName": "Ehr.Verdict.rec",
-      "endLine": 1316,
+      "endLine": 1321,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1310,
+      "line": 1315,
       "name": "Ehr.Verdict.rec"
     },
     {
       "displayName": "Ehr.Verdict.violation",
-      "endLine": 1315,
+      "endLine": 1320,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1313,
+      "line": 1318,
       "name": "Ehr.Verdict.violation"
     },
     {
       "displayName": "Ehr.ViewInput",
-      "endLine": 1112,
+      "endLine": 1117,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1105,
+      "line": 1110,
       "name": "Ehr.ViewInput"
     },
     {
       "displayName": "Ehr.ViewInput.facts",
-      "endLine": 1109,
+      "endLine": 1114,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1109,
+      "line": 1114,
       "name": "Ehr.ViewInput.facts"
     },
     {
       "displayName": "Ehr.ViewInput.mk",
-      "endLine": 1106,
+      "endLine": 1111,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1106,
+      "line": 1111,
       "name": "Ehr.ViewInput.mk"
     },
     {
       "displayName": "Ehr.ViewInput.program",
-      "endLine": 1108,
+      "endLine": 1113,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1108,
+      "line": 1113,
       "name": "Ehr.ViewInput.program"
     },
     {
       "displayName": "Ehr.ViewInput.spec",
-      "endLine": 1107,
+      "endLine": 1112,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1107,
+      "line": 1112,
       "name": "Ehr.ViewInput.spec"
     },
     {
       "displayName": "Ehr.ViewInput.state",
-      "endLine": 1111,
+      "endLine": 1116,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1111,
+      "line": 1116,
       "name": "Ehr.ViewInput.state"
     },
     {
       "displayName": "Ehr.ViewInput.user",
-      "endLine": 1110,
+      "endLine": 1115,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1110,
+      "line": 1115,
       "name": "Ehr.ViewInput.user"
     },
     {
@@ -33120,9 +33223,9 @@
     },
     {
       "displayName": "Ehr.actionLabelOk",
-      "endLine": 867,
+      "endLine": 869,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 860,
+      "line": 862,
       "name": "Ehr.actionLabelOk"
     },
     {
@@ -33246,9 +33349,9 @@
     },
     {
       "displayName": "Ehr.businessLocalDay",
-      "endLine": 290,
+      "endLine": 292,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 278,
+      "line": 280,
       "name": "Ehr.businessLocalDay"
     },
     {
@@ -33428,23 +33531,23 @@
     },
     {
       "displayName": "Ehr.clinicalApplies",
-      "endLine": 362,
+      "endLine": 364,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 360,
+      "line": 362,
       "name": "Ehr.clinicalApplies"
     },
     {
       "displayName": "Ehr.clinicalCode",
-      "endLine": 316,
+      "endLine": 318,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 313,
+      "line": 315,
       "name": "Ehr.clinicalCode"
     },
     {
       "displayName": "Ehr.clinicalEval",
-      "endLine": 358,
+      "endLine": 360,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 331,
+      "line": 333,
       "name": "Ehr.clinicalEval"
     },
     {
@@ -33512,9 +33615,9 @@
     },
     {
       "displayName": "Ehr.clinicalSourceValid",
-      "endLine": 311,
+      "endLine": 313,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 307,
+      "line": 309,
       "name": "Ehr.clinicalSourceValid"
     },
     {
@@ -33603,9 +33706,9 @@
     },
     {
       "displayName": "Ehr.decimalValid",
-      "endLine": 442,
+      "endLine": 444,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 433,
+      "line": 435,
       "name": "Ehr.decimalValid"
     },
     {
@@ -33624,9 +33727,9 @@
     },
     {
       "displayName": "Ehr.defaultsOk",
-      "endLine": 595,
+      "endLine": 597,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 589,
+      "line": 591,
       "name": "Ehr.defaultsOk"
     },
     {
@@ -33645,9 +33748,9 @@
     },
     {
       "displayName": "Ehr.depthAux",
-      "endLine": 783,
+      "endLine": 785,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 774,
+      "line": 776,
       "name": "Ehr.depthAux"
     },
     {
@@ -33659,16 +33762,16 @@
     },
     {
       "displayName": "Ehr.digitVal",
-      "endLine": 173,
+      "endLine": 175,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 172,
+      "line": 174,
       "name": "Ehr.digitVal"
     },
     {
       "displayName": "Ehr.digitsVal",
-      "endLine": 178,
+      "endLine": 180,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 175,
+      "line": 177,
       "name": "Ehr.digitsVal"
     },
     {
@@ -33687,16 +33790,16 @@
     },
     {
       "displayName": "Ehr.displayActive",
-      "endLine": 832,
+      "endLine": 834,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 830,
+      "line": 832,
       "name": "Ehr.displayActive"
     },
     {
       "displayName": "Ehr.displayReqMet",
-      "endLine": 858,
+      "endLine": 860,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 848,
+      "line": 850,
       "name": "Ehr.displayReqMet"
     },
     {
@@ -33715,9 +33818,9 @@
     },
     {
       "displayName": "Ehr.displayScopeActive",
-      "endLine": 828,
+      "endLine": 830,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 825,
+      "line": 827,
       "name": "Ehr.displayScopeActive"
     },
     {
@@ -33729,23 +33832,23 @@
     },
     {
       "displayName": "Ehr.displayShown",
-      "endLine": 846,
+      "endLine": 848,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 841,
+      "line": 843,
       "name": "Ehr.displayShown"
     },
     {
       "displayName": "Ehr.displaysOk",
-      "endLine": 872,
+      "endLine": 874,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 869,
+      "line": 871,
       "name": "Ehr.displaysOk"
     },
     {
       "displayName": "Ehr.doseDrug?",
-      "endLine": 540,
+      "endLine": 542,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 536,
+      "line": 538,
       "name": "Ehr.doseDrug?"
     },
     {
@@ -33757,9 +33860,9 @@
     },
     {
       "displayName": "Ehr.doseInputUnit?",
-      "endLine": 568,
+      "endLine": 570,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 560,
+      "line": 562,
       "name": "Ehr.doseInputUnit?"
     },
     {
@@ -33785,23 +33888,23 @@
     },
     {
       "displayName": "Ehr.doseUnitValueValid",
-      "endLine": 558,
+      "endLine": 560,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 554,
+      "line": 556,
       "name": "Ehr.doseUnitValueValid"
     },
     {
       "displayName": "Ehr.doseUnitsAt",
-      "endLine": 544,
+      "endLine": 546,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 542,
+      "line": 544,
       "name": "Ehr.doseUnitsAt"
     },
     {
       "displayName": "Ehr.doseValueValid",
-      "endLine": 552,
+      "endLine": 554,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 546,
+      "line": 548,
       "name": "Ehr.doseValueValid"
     },
     {
@@ -33834,9 +33937,9 @@
     },
     {
       "displayName": "Ehr.drugsInPlay",
-      "endLine": 732,
+      "endLine": 734,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 730,
+      "line": 732,
       "name": "Ehr.drugsInPlay"
     },
     {
@@ -33855,9 +33958,9 @@
     },
     {
       "displayName": "Ehr.elementValueValid",
-      "endLine": 574,
+      "endLine": 576,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 570,
+      "line": 572,
       "name": "Ehr.elementValueValid"
     },
     {
@@ -34002,16 +34105,16 @@
     },
     {
       "displayName": "Ehr.epochNow",
-      "endLine": 262,
+      "endLine": 264,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 260,
+      "line": 262,
       "name": "Ehr.epochNow"
     },
     {
       "displayName": "Ehr.eventTime",
-      "endLine": 276,
+      "endLine": 278,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 264,
+      "line": 266,
       "name": "Ehr.eventTime"
     },
     {
@@ -34030,9 +34133,9 @@
     },
     {
       "displayName": "Ehr.expiryCutoff",
-      "endLine": 630,
+      "endLine": 632,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 618,
+      "line": 620,
       "name": "Ehr.expiryCutoff"
     },
     {
@@ -34051,9 +34154,9 @@
     },
     {
       "displayName": "Ehr.expiryStatus",
-      "endLine": 662,
+      "endLine": 664,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 638,
+      "line": 640,
       "name": "Ehr.expiryStatus"
     },
     {
@@ -34079,9 +34182,9 @@
     },
     {
       "displayName": "Ehr.extraGuard",
-      "endLine": 939,
+      "endLine": 941,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 932,
+      "line": 934,
       "name": "Ehr.extraGuard"
     },
     {
@@ -34093,16 +34196,16 @@
     },
     {
       "displayName": "Ehr.factVersion",
-      "endLine": 232,
+      "endLine": 234,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 224,
+      "line": 226,
       "name": "Ehr.factVersion"
     },
     {
       "displayName": "Ehr.fieldRequired",
-      "endLine": 801,
+      "endLine": 803,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 798,
+      "line": 800,
       "name": "Ehr.fieldRequired"
     },
     {
@@ -34128,9 +34231,9 @@
     },
     {
       "displayName": "Ehr.freqPerDay",
-      "endLine": 406,
+      "endLine": 408,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 393,
+      "line": 395,
       "name": "Ehr.freqPerDay"
     },
     {
@@ -34170,9 +34273,9 @@
     },
     {
       "displayName": "Ehr.gtinValid",
-      "endLine": 448,
+      "endLine": 450,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 444,
+      "line": 446,
       "name": "Ehr.gtinValid"
     },
     {
@@ -34254,16 +34357,16 @@
     },
     {
       "displayName": "Ehr.hasOrderAt",
-      "endLine": 696,
+      "endLine": 698,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 694,
+      "line": 696,
       "name": "Ehr.hasOrderAt"
     },
     {
       "displayName": "Ehr.hasValidReceipt",
-      "endLine": 256,
+      "endLine": 258,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 249,
+      "line": 251,
       "name": "Ehr.hasValidReceipt"
     },
     {
@@ -34275,9 +34378,9 @@
     },
     {
       "displayName": "Ehr.highMme",
-      "endLine": 723,
+      "endLine": 725,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 716,
+      "line": 718,
       "name": "Ehr.highMme"
     },
     {
@@ -34303,9 +34406,9 @@
     },
     {
       "displayName": "Ehr.infoPayload",
-      "endLine": 790,
+      "endLine": 792,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 785,
+      "line": 787,
       "name": "Ehr.infoPayload"
     },
     {
@@ -34317,9 +34420,9 @@
     },
     {
       "displayName": "Ehr.infoPinned",
-      "endLine": 894,
+      "endLine": 896,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 889,
+      "line": 891,
       "name": "Ehr.infoPinned"
     },
     {
@@ -34331,9 +34434,9 @@
     },
     {
       "displayName": "Ehr.infoVersion",
-      "endLine": 238,
+      "endLine": 240,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 234,
+      "line": 236,
       "name": "Ehr.infoVersion"
     },
     {
@@ -34667,16 +34770,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqCaptured",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 940,
+      "line": 951,
       "name": "Ehr.instDecidableEqCaptured"
     },
     {
       "displayName": "Ehr.instDecidableEqCaptured.decEq",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 940,
+      "line": 951,
       "name": "Ehr.instDecidableEqCaptured.decEq"
     },
     {
@@ -34814,16 +34917,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqCriticalDraft",
-      "endLine": 954,
+      "endLine": 959,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 954,
+      "line": 959,
       "name": "Ehr.instDecidableEqCriticalDraft"
     },
     {
       "displayName": "Ehr.instDecidableEqCriticalDraft.decEq",
-      "endLine": 954,
+      "endLine": 959,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 954,
+      "line": 959,
       "name": "Ehr.instDecidableEqCriticalDraft.decEq"
     },
     {
@@ -34856,16 +34959,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqEvent",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1020,
+      "line": 1025,
       "name": "Ehr.instDecidableEqEvent"
     },
     {
       "displayName": "Ehr.instDecidableEqEvent.decEq",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1020,
+      "line": 1025,
       "name": "Ehr.instDecidableEqEvent.decEq"
     },
     {
@@ -35654,16 +35757,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqPatientDraft",
-      "endLine": 965,
+      "endLine": 970,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 965,
+      "line": 970,
       "name": "Ehr.instDecidableEqPatientDraft"
     },
     {
       "displayName": "Ehr.instDecidableEqPatientDraft.decEq",
-      "endLine": 965,
+      "endLine": 970,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 965,
+      "line": 970,
       "name": "Ehr.instDecidableEqPatientDraft.decEq"
     },
     {
@@ -36025,16 +36128,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqState",
-      "endLine": 1006,
+      "endLine": 1011,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1006,
+      "line": 1011,
       "name": "Ehr.instDecidableEqState"
     },
     {
       "displayName": "Ehr.instDecidableEqState.decEq",
-      "endLine": 1006,
+      "endLine": 1011,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1006,
+      "line": 1011,
       "name": "Ehr.instDecidableEqState.decEq"
     },
     {
@@ -36165,16 +36268,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqStepResult",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1030,
+      "line": 1035,
       "name": "Ehr.instDecidableEqStepResult"
     },
     {
       "displayName": "Ehr.instDecidableEqStepResult.decEq",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1030,
+      "line": 1035,
       "name": "Ehr.instDecidableEqStepResult.decEq"
     },
     {
@@ -36304,6 +36407,48 @@
       "name": "Ehr.instDecidableEqUnitKind._proof_2"
     },
     {
+      "displayName": "Ehr.instDecidableEqUser",
+      "endLine": 865,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": 865,
+      "name": "Ehr.instDecidableEqUser"
+    },
+    {
+      "displayName": "Ehr.instDecidableEqUser.decEq",
+      "endLine": 865,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": 865,
+      "name": "Ehr.instDecidableEqUser.decEq"
+    },
+    {
+      "displayName": "Ehr.instDecidableEqUser.decEq._proof_1",
+      "endLine": null,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": null,
+      "name": "Ehr.instDecidableEqUser.decEq._proof_1"
+    },
+    {
+      "displayName": "Ehr.instDecidableEqUser.decEq._proof_2",
+      "endLine": null,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": null,
+      "name": "Ehr.instDecidableEqUser.decEq._proof_2"
+    },
+    {
+      "displayName": "Ehr.instDecidableEqUser.decEq._proof_3",
+      "endLine": null,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": null,
+      "name": "Ehr.instDecidableEqUser.decEq._proof_3"
+    },
+    {
+      "displayName": "Ehr.instDecidableEqUser.decEq.match_1",
+      "endLine": null,
+      "file": "lean/Ehr/Core/Types.lean",
+      "line": null,
+      "name": "Ehr.instDecidableEqUser.decEq.match_1"
+    },
+    {
       "displayName": "Ehr.instDecidableEqValidation",
       "endLine": 120,
       "file": "lean/Ehr/Core/Types.lean",
@@ -36333,16 +36478,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqValue",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 919,
+      "line": 930,
       "name": "Ehr.instDecidableEqValue"
     },
     {
       "displayName": "Ehr.instDecidableEqValue.decEq",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 919,
+      "line": 930,
       "name": "Ehr.instDecidableEqValue.decEq"
     },
     {
@@ -37096,16 +37241,16 @@
     },
     {
       "displayName": "Ehr.instDecidableEqVerdict",
-      "endLine": 1316,
+      "endLine": 1321,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1316,
+      "line": 1321,
       "name": "Ehr.instDecidableEqVerdict"
     },
     {
       "displayName": "Ehr.instDecidableEqVerdict.decEq",
-      "endLine": 1316,
+      "endLine": 1321,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1316,
+      "line": 1321,
       "name": "Ehr.instDecidableEqVerdict.decEq"
     },
     {
@@ -37369,9 +37514,9 @@
     },
     {
       "displayName": "Ehr.instInhabitedFacts",
-      "endLine": 906,
+      "endLine": 917,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 906,
+      "line": 917,
       "name": "Ehr.instInhabitedFacts"
     },
     {
@@ -37411,9 +37556,9 @@
     },
     {
       "displayName": "Ehr.instInhabitedState",
-      "endLine": 1006,
+      "endLine": 1011,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1006,
+      "line": 1011,
       "name": "Ehr.instInhabitedState"
     },
     {
@@ -37439,16 +37584,16 @@
     },
     {
       "displayName": "Ehr.instReprCaptured",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 940,
+      "line": 951,
       "name": "Ehr.instReprCaptured"
     },
     {
       "displayName": "Ehr.instReprCaptured.repr",
-      "endLine": 940,
+      "endLine": 951,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 940,
+      "line": 951,
       "name": "Ehr.instReprCaptured.repr"
     },
     {
@@ -37495,16 +37640,16 @@
     },
     {
       "displayName": "Ehr.instReprEvent",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1020,
+      "line": 1025,
       "name": "Ehr.instReprEvent"
     },
     {
       "displayName": "Ehr.instReprEvent.repr",
-      "endLine": 1020,
+      "endLine": 1025,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1020,
+      "line": 1025,
       "name": "Ehr.instReprEvent.repr"
     },
     {
@@ -37558,16 +37703,16 @@
     },
     {
       "displayName": "Ehr.instReprStepResult",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1030,
+      "line": 1035,
       "name": "Ehr.instReprStepResult"
     },
     {
       "displayName": "Ehr.instReprStepResult.repr",
-      "endLine": 1030,
+      "endLine": 1035,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 1030,
+      "line": 1035,
       "name": "Ehr.instReprStepResult.repr"
     },
     {
@@ -37600,16 +37745,16 @@
     },
     {
       "displayName": "Ehr.instReprValue",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 919,
+      "line": 930,
       "name": "Ehr.instReprValue"
     },
     {
       "displayName": "Ehr.instReprValue.repr",
-      "endLine": 919,
+      "endLine": 930,
       "file": "lean/Ehr/Core/Types.lean",
-      "line": 919,
+      "line": 930,
       "name": "Ehr.instReprValue.repr"
     },
     {
@@ -38839,23 +38984,23 @@
     },
     {
       "displayName": "Ehr.isOrderCommit",
-      "endLine": 901,
+      "endLine": 903,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 896,
+      "line": 898,
       "name": "Ehr.isOrderCommit"
     },
     {
       "displayName": "Ehr.isOrderLineElement",
-      "endLine": 910,
+      "endLine": 912,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 903,
+      "line": 905,
       "name": "Ehr.isOrderLineElement"
     },
     {
       "displayName": "Ehr.isoDateValid",
-      "endLine": 431,
+      "endLine": 433,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 422,
+      "line": 424,
       "name": "Ehr.isoDateValid"
     },
     {
@@ -39000,16 +39145,16 @@
     },
     {
       "displayName": "Ehr.layoutShown",
-      "endLine": 772,
+      "endLine": 774,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 769,
+      "line": 771,
       "name": "Ehr.layoutShown"
     },
     {
       "displayName": "Ehr.layoutShownAux",
-      "endLine": 767,
+      "endLine": 769,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 756,
+      "line": 758,
       "name": "Ehr.layoutShownAux"
     },
     {
@@ -39042,16 +39187,16 @@
     },
     {
       "displayName": "Ehr.leapYear",
-      "endLine": 415,
+      "endLine": 417,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 414,
+      "line": 416,
       "name": "Ehr.leapYear"
     },
     {
       "displayName": "Ehr.lexicalValue",
-      "endLine": 412,
+      "endLine": 414,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 408,
+      "line": 410,
       "name": "Ehr.lexicalValue"
     },
     {
@@ -39070,9 +39215,9 @@
     },
     {
       "displayName": "Ehr.lineDoseMgTenths?",
-      "endLine": 714,
+      "endLine": 716,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 707,
+      "line": 709,
       "name": "Ehr.lineDoseMgTenths?"
     },
     {
@@ -39091,9 +39236,9 @@
     },
     {
       "displayName": "Ehr.lineFreqPerDay?",
-      "endLine": 705,
+      "endLine": 707,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 698,
+      "line": 700,
       "name": "Ehr.lineFreqPerDay?"
     },
     {
@@ -39238,23 +39383,23 @@
     },
     {
       "displayName": "Ehr.monthDays",
-      "endLine": 600,
+      "endLine": 602,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 597,
+      "line": 599,
       "name": "Ehr.monthDays"
     },
     {
       "displayName": "Ehr.naloxoneLine",
-      "endLine": 728,
+      "endLine": 730,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 725,
+      "line": 727,
       "name": "Ehr.naloxoneLine"
     },
     {
       "displayName": "Ehr.namedClinicalCode",
-      "endLine": 329,
+      "endLine": 331,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 324,
+      "line": 326,
       "name": "Ehr.namedClinicalCode"
     },
     {
@@ -39287,23 +39432,23 @@
     },
     {
       "displayName": "Ehr.nowMin",
-      "endLine": 222,
+      "endLine": 224,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 220,
+      "line": 222,
       "name": "Ehr.nowMin"
     },
     {
       "displayName": "Ehr.obligationViews",
-      "endLine": 947,
+      "endLine": 949,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 941,
+      "line": 943,
       "name": "Ehr.obligationViews"
     },
     {
       "displayName": "Ehr.observationTimeValid",
-      "endLine": 489,
+      "endLine": 491,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 476,
+      "line": 478,
       "name": "Ehr.observationTimeValid"
     },
     {
@@ -39322,16 +39467,16 @@
     },
     {
       "displayName": "Ehr.orderLines",
-      "endLine": 673,
+      "endLine": 675,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 666,
+      "line": 668,
       "name": "Ehr.orderLines"
     },
     {
       "displayName": "Ehr.ownVisible",
-      "endLine": 746,
+      "endLine": 748,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 740,
+      "line": 742,
       "name": "Ehr.ownVisible"
     },
     {
@@ -39343,9 +39488,9 @@
     },
     {
       "displayName": "Ehr.parentOpen",
-      "endLine": 754,
+      "endLine": 756,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 748,
+      "line": 750,
       "name": "Ehr.parentOpen"
     },
     {
@@ -39364,23 +39509,23 @@
     },
     {
       "displayName": "Ehr.parseElementValue",
-      "endLine": 582,
+      "endLine": 584,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 576,
+      "line": 578,
       "name": "Ehr.parseElementValue"
     },
     {
       "displayName": "Ehr.parseTenths",
-      "endLine": 192,
+      "endLine": 194,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 190,
+      "line": 192,
       "name": "Ehr.parseTenths"
     },
     {
       "displayName": "Ehr.parseTenthsChars",
-      "endLine": 188,
+      "endLine": 190,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 180,
+      "line": 182,
       "name": "Ehr.parseTenthsChars"
     },
     {
@@ -39406,9 +39551,9 @@
     },
     {
       "displayName": "Ehr.parseValue",
-      "endLine": 206,
+      "endLine": 208,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 194,
+      "line": 196,
       "name": "Ehr.parseValue"
     },
     {
@@ -39420,16 +39565,16 @@
     },
     {
       "displayName": "Ehr.payloadComplete",
-      "endLine": 823,
+      "endLine": 825,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 811,
+      "line": 813,
       "name": "Ehr.payloadComplete"
     },
     {
       "displayName": "Ehr.payloadField",
-      "endLine": 796,
+      "endLine": 798,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 792,
+      "line": 794,
       "name": "Ehr.payloadField"
     },
     {
@@ -39441,16 +39586,16 @@
     },
     {
       "displayName": "Ehr.payloadFieldMet",
-      "endLine": 809,
+      "endLine": 811,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 803,
+      "line": 805,
       "name": "Ehr.payloadFieldMet"
     },
     {
       "displayName": "Ehr.payloadView",
-      "endLine": 887,
+      "endLine": 889,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 874,
+      "line": 876,
       "name": "Ehr.payloadView"
     },
     {
@@ -39609,9 +39754,9 @@
     },
     {
       "displayName": "Ehr.receiptValid",
-      "endLine": 247,
+      "endLine": 249,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 240,
+      "line": 242,
       "name": "Ehr.receiptValid"
     },
     {
@@ -39637,9 +39782,9 @@
     },
     {
       "displayName": "Ehr.reconcilePending",
-      "endLine": 920,
+      "endLine": 922,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 917,
+      "line": 919,
       "name": "Ehr.reconcilePending"
     },
     {
@@ -39658,9 +39803,9 @@
     },
     {
       "displayName": "Ehr.reconcileTag",
-      "endLine": 915,
+      "endLine": 917,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 912,
+      "line": 914,
       "name": "Ehr.reconcileTag"
     },
     {
@@ -39672,9 +39817,9 @@
     },
     {
       "displayName": "Ehr.recordValue",
-      "endLine": 216,
+      "endLine": 218,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 208,
+      "line": 210,
       "name": "Ehr.recordValue"
     },
     {
@@ -39721,9 +39866,9 @@
     },
     {
       "displayName": "Ehr.renewalValid",
-      "endLine": 636,
+      "endLine": 638,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 632,
+      "line": 634,
       "name": "Ehr.renewalValid"
     },
     {
@@ -39910,9 +40055,9 @@
     },
     {
       "displayName": "Ehr.serviceOrderAt",
-      "endLine": 692,
+      "endLine": 694,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 684,
+      "line": 686,
       "name": "Ehr.serviceOrderAt"
     },
     {
@@ -39931,9 +40076,9 @@
     },
     {
       "displayName": "Ehr.showsInfo",
-      "endLine": 839,
+      "endLine": 841,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 835,
+      "line": 837,
       "name": "Ehr.showsInfo"
     },
     {
@@ -39952,23 +40097,23 @@
     },
     {
       "displayName": "Ehr.signingHasOrder",
-      "endLine": 930,
+      "endLine": 932,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 922,
+      "line": 924,
       "name": "Ehr.signingHasOrder"
     },
     {
       "displayName": "Ehr.stampMinute",
-      "endLine": 609,
+      "endLine": 611,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 602,
+      "line": 604,
       "name": "Ehr.stampMinute"
     },
     {
       "displayName": "Ehr.stampValid",
-      "endLine": 612,
+      "endLine": 614,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 611,
+      "line": 613,
       "name": "Ehr.stampValid"
     },
     {
@@ -40078,9 +40223,9 @@
     },
     {
       "displayName": "Ehr.temporalOrdering",
-      "endLine": 371,
+      "endLine": 373,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 364,
+      "line": 366,
       "name": "Ehr.temporalOrdering"
     },
     {
@@ -40092,9 +40237,9 @@
     },
     {
       "displayName": "Ehr.temporalStatus",
-      "endLine": 391,
+      "endLine": 393,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 373,
+      "line": 375,
       "name": "Ehr.temporalStatus"
     },
     {
@@ -40113,9 +40258,9 @@
     },
     {
       "displayName": "Ehr.timeDistance",
-      "endLine": 305,
+      "endLine": 307,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 292,
+      "line": 294,
       "name": "Ehr.timeDistance"
     },
     {
@@ -40141,9 +40286,9 @@
     },
     {
       "displayName": "Ehr.udiValid",
-      "endLine": 468,
+      "endLine": 470,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 450,
+      "line": 452,
       "name": "Ehr.udiValid"
     },
     {
@@ -40155,23 +40300,23 @@
     },
     {
       "displayName": "Ehr.validDate",
-      "endLine": 420,
+      "endLine": 422,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 416,
+      "line": 418,
       "name": "Ehr.validDate"
     },
     {
       "displayName": "Ehr.validationCapture",
-      "endLine": 474,
+      "endLine": 476,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 470,
+      "line": 472,
       "name": "Ehr.validationCapture"
     },
     {
       "displayName": "Ehr.validationHolds",
-      "endLine": 534,
+      "endLine": 536,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 491,
+      "line": 493,
       "name": "Ehr.validationHolds"
     },
     {
@@ -40260,14 +40405,14 @@
     },
     {
       "displayName": "Ehr.validationsOk",
-      "endLine": 587,
+      "endLine": 589,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 584,
+      "line": 586,
       "name": "Ehr.validationsOk"
     },
     {
       "displayName": "Ehr.valueAccepted",
-      "endLine": 161,
+      "endLine": 163,
       "file": "lean/Ehr/Core/Basics.lean",
       "line": 148,
       "name": "Ehr.valueAccepted"
@@ -40316,9 +40461,9 @@
     },
     {
       "displayName": "Ehr.valueSatisfies",
-      "endLine": 170,
+      "endLine": 172,
       "file": "lean/Ehr/Core/Basics.lean",
-      "line": 163,
+      "line": 165,
       "name": "Ehr.valueSatisfies"
     },
     {

@@ -15,9 +15,9 @@ run.
 ```mermaid
 flowchart TB
   subgraph guar_g["Guarantees"]
-    proofs["Clinical guarantees<br/>557 theorems, 226 headline"]:::guar
+    proofs["Clinical guarantees<br/>559 theorems, 227 headline"]:::guar
     check["Program checker<br/>414 theorems, 86 headline"]:::guar
-    render["Screen renderer<br/>193 theorems, 12 headline"]:::guar
+    render["Screen renderer<br/>196 theorems, 12 headline"]:::guar
     layout["UI library &amp; geometry<br/>316 theorems, 92 headline"]:::guar
     commit["Commit reducers<br/>23 theorems, 8 headline"]:::guar
     protocol["Commit service protocol<br/>53 theorems, 31 headline"]:::guar
@@ -58,6 +58,7 @@ flowchart TB
   render -.-> check
   render ==> core
   render -.-> multi
+  render -.-> specs
   specs ==> core
   specs -.-> multi
   classDef spec fill:#fdf3dc,stroke:#b7791f,color:#3d2a06
@@ -78,7 +79,7 @@ flowchart LR
 
 </details>
 
-<details><summary><b>Clinical guarantees</b>: 226 headline claims. Hard stop on signing, receipts, macros never act for a human, alert behaviour (T0–T6, A2, A4).</summary>
+<details><summary><b>Clinical guarantees</b>: 227 headline claims. Hard stop on signing, receipts, macros never act for a human, alert behaviour (T0–T6, A2, A4).</summary>
 
 ```mermaid
 flowchart LR
@@ -107,916 +108,923 @@ flowchart LR
   n22["Proofs.T2_receipts_sound"]:::head
   n23["Proofs.T2_shownOnCommit_shown"]:::head
   n24["Proofs.T3_cosign_distinct"]:::head
-  n25["Proofs.T3_macro_run"]:::head
-  n26["Proofs.T3_macro_step"]:::head
-  n27["Proofs.T3_prefill_never_human_only"]:::head
-  n28["Proofs.T4_publish_only_if_ok"]:::head
-  n29["Proofs.T4_published_certificate"]:::head
-  n30["Proofs.T4_rejected_not_published"]:::head
-  n31["Proofs.T6_macro_is_fold"]:::head
-  n32["Proofs.T6_macro_run_safe"]:::head
-  n33["Proofs.commitGuard_iff"]:::head
-  n34["Proofs.runMacro_ok_iff"]:::head
-  n35["Proofs.selectTabCore_safe"]:::head
-  n36["Runtime.A2_popup_holds"]:::head
-  n37["Runtime.A2_view_shown"]:::head
-  n38["Runtime.A4_run"]:::head
-  n39["Runtime.A4_step"]:::head
-  n40["Runtime.BoundEpisode.Hydrates.enabled"]:::head
-  n41["Runtime.ClinicalWitness.accepted"]:::head
-  n42["Runtime.ClinicalWitness.alerts_only_when_true"]:::head
-  n43["Runtime.ClinicalWitness.blocked_under_popup"]:::head
-  n44["Runtime.ClinicalWitness.clinical_unchanged"]:::head
-  n45["Runtime.Hydrated.chart"]:::head
-  n46["Runtime.Hydrated.pending"]:::head
-  n47["Runtime.Hydrated.selected"]:::head
-  n48["Runtime.Settled.human"]:::head
-  n49["Runtime.T0_commit_needs_guard"]:::head
-  n50["Runtime.T0_entry_values"]:::head
-  n51["Runtime.T2_receipts_sound"]:::head
-  n52["Runtime.T2_shownOnCommit_shown"]:::head
-  n53["Runtime.T3_cosign_distinct"]:::head
-  n54["Runtime.Witness.accepted"]:::head
-  n55["Runtime.Witness.acknowledged_inEpisode"]:::head
-  n56["Runtime.Witness.acknowledged_keeps_acks"]:::head
-  n57["Runtime.Witness.acknowledged_keeps_captures"]:::head
-  n58["Runtime.Witness.acknowledged_landmark"]:::head
-  n59["Runtime.Witness.acknowledged_reachable"]:::head
-  n60["Runtime.Witness.action_is_draft"]:::head
-  n61["Runtime.Witness.changed_fact_interrupts"]:::head
-  n62["Runtime.Witness.episode_accepted"]:::head
-  n63["Runtime.Witness.hydrating_call_refuses"]:::head
-  n64["Runtime.Witness.landing_has_no_landmark"]:::head
-  n65["Runtime.Witness.landing_not_inEpisode"]:::head
-  n66["Runtime.Witness.landing_passive_not_shown"]:::head
-  n67["Runtime.Witness.landing_workspaceOnly"]:::head
-  n68["Runtime.Witness.passive_accepted"]:::head
-  n69["Runtime.Witness.passive_landing_reachable"]:::head
-  n70["Runtime.Witness.popup_blocks_action"]:::head
-  n71["Runtime.Witness.reopen_does_not_interrupt"]:::head
-  n72["Runtime.Witness.reopen_restores_entry"]:::head
-  n73["Runtime.Witness.reopened_inEpisode"]:::head
-  n74["Runtime.Witness.reopened_reachable"]:::head
-  n75["Runtime.Witness.reopened_store"]:::head
-  n76["Runtime.Witness.return_empties_acked"]:::head
-  n77["Runtime.Witness.return_empties_captured"]:::head
-  n78["Runtime.Witness.return_keeps_ack"]:::head
-  n79["Runtime.Witness.return_keeps_capture"]:::head
-  n80["Runtime.Witness.return_leaves"]:::head
-  n81["Runtime.Witness.returned_not_inEpisode"]:::head
-  n82["Runtime.Witness.role_not_checked"]:::head
-  n83["Runtime.Witness.selected_not_inEpisode"]:::head
-  n84["Runtime.Witness.signed_not_restored"]:::head
-  n85["Runtime.Witness.start_history"]:::head
-  n86["Runtime.Witness.start_history_not_core"]:::head
-  n87["Runtime.Witness.witness_global"]:::head
-  n88["Runtime.Witness.workspace_accepted"]:::head
-  n89["Runtime.Witness.writes_allowed"]:::head
-  n90["Runtime.WorkspaceOnly.controls"]:::head
-  n91["Runtime.WorkspaceOnly.directoryOnly"]:::head
-  n92["Runtime.WorkspaceOnly.noBlocked"]:::head
-  n93["Runtime.WorkspaceOnly.noItems"]:::head
-  n94["Runtime.accepted_episode"]:::head
-  n95["Runtime.accepted_ordinary"]:::head
-  n96["Runtime.accepted_severityTiers"]:::head
-  n97["Runtime.accepted_static"]:::head
-  n98["Runtime.ack_origin"]:::head
-  n99["Runtime.alertKeys_critical"]:::head
-  n100["Runtime.bind_cases"]:::head
-  n101["Runtime.bind_evidence"]:::head
-  n102["Runtime.bind_hydrates"]:::head
-  n103["Runtime.bind_of_bound"]:::head
-  n104["Runtime.call_shape"]:::head
-  n105["Runtime.chart_humanCaptured"]:::head
-  n106["Runtime.chart_names"]:::head
-  n107["Runtime.chart_noHuman"]:::head
-  n108["Runtime.chart_popup"]:::head
-  n109["Runtime.chart_writes"]:::head
-  n110["Runtime.commitGuard_critical"]:::head
-  n111["Runtime.commit_byClick"]:::head
-  n112["Runtime.commit_core"]:::head
-  n113["Runtime.commit_entries"]:::head
-  n114["Runtime.commit_input"]:::head
-  n115["Runtime.commit_interruptive_handled"]:::head
-  n116["Runtime.commit_reviews"]:::head
-  n117["Runtime.commit_units"]:::head
-  n118["Runtime.core_context"]:::head
-  n119["Runtime.core_history"]:::head
-  n120["Runtime.critical_evidence"]:::head
-  n121["Runtime.critical_frame"]:::head
-  n122["Runtime.critical_popup"]:::head
-  n123["Runtime.draft_call"]:::head
-  n124["Runtime.draft_origin"]:::head
-  n125["Runtime.episode_agrees"]:::head
-  n126["Runtime.episode_alertsOnlyWhenTrue"]:::head
-  n127["Runtime.episode_always"]:::head
-  n128["Runtime.episode_bound"]:::head
-  n129["Runtime.episode_commitCapturesAll"]:::head
-  n130["Runtime.episode_commitReviewsMet"]:::head
-  n131["Runtime.episode_commitScreenShowsReviews"]:::head
-  n132["Runtime.episode_commitUnitsRight"]:::head
-  n133["Runtime.episode_context"]:::head
-  n134["Runtime.episode_cosignIsSecondUser"]:::head
-  n135["Runtime.episode_enteredOnce"]:::head
-  n136["Runtime.episode_everyStep"]:::head
-  n137["Runtime.episode_humanStepsByHuman"]:::head
-  n138["Runtime.episode_interruptiveHandled"]:::head
-  n139["Runtime.episode_interruptsOnce"]:::head
-  n140["Runtime.episode_landmarksShown"]:::head
-  n141["Runtime.episode_not_core"]:::head
-  n142["Runtime.episode_onlyHumanCommitsAndAcks"]:::head
-  n143["Runtime.episode_passiveShownInline"]:::head
-  n144["Runtime.episode_refines"]:::head
-  n145["Runtime.episode_runView"]:::head
-  n146["Runtime.episode_step"]:::head
-  n147["Runtime.episode_writesAllowed"]:::head
-  n148["Runtime.first_step"]:::head
-  n149["Runtime.fixed_invariant"]:::head
-  n150["Runtime.fixed_reachable"]:::head
-  n151["Runtime.fixed_refines_core"]:::head
-  n152["Runtime.hydrating_ack"]:::head
-  n153["Runtime.hydrating_adds_nothing"]:::head
-  n154["Runtime.hydrating_applies"]:::head
-  n155["Runtime.hydrating_reconcile"]:::head
-  n156["Runtime.hydrating_refuses"]:::head
-  n157["Runtime.inputState_ordinary"]:::head
-  n158["Runtime.input_acks"]:::head
-  n159["Runtime.input_commits"]:::head
-  n160["Runtime.input_receipts"]:::head
-  n161["Runtime.interruptsOnce_from"]:::head
-  n162["Runtime.landmarksShown_from"]:::head
-  n163["Runtime.navigation_leaves"]:::head
-  n164["Runtime.new_ack_core"]:::head
-  n165["Runtime.new_commit_core"]:::head
-  n166["Runtime.new_receipt_core"]:::head
-  n167["Runtime.ordinary_agrees"]:::head
-  n168["Runtime.ordinary_alertsOnlyWhenTrue"]:::head
-  n169["Runtime.ordinary_always"]:::head
-  n170["Runtime.ordinary_commitCapturesAll"]:::head
-  n171["Runtime.ordinary_commitReviewsMet"]:::head
-  n172["Runtime.ordinary_commitScreenShowsReviews"]:::head
-  n173["Runtime.ordinary_commitUnitsRight"]:::head
-  n174["Runtime.ordinary_cosignIsSecondUser"]:::head
-  n175["Runtime.ordinary_enteredOnce"]:::head
-  n176["Runtime.ordinary_everyStep"]:::head
-  n177["Runtime.ordinary_humanStepsByHuman"]:::head
-  n178["Runtime.ordinary_interruptiveHandled"]:::head
-  n179["Runtime.ordinary_interruptsOnce"]:::head
-  n180["Runtime.ordinary_landmarksShown"]:::head
-  n181["Runtime.ordinary_onlyHumanCommitsAndAcks"]:::head
-  n182["Runtime.ordinary_passiveShownInline"]:::head
-  n183["Runtime.ordinary_refines"]:::head
-  n184["Runtime.ordinary_step"]:::head
-  n185["Runtime.ordinary_writesAllowed"]:::head
-  n186["Runtime.others_ne"]:::head
-  n187["Runtime.popup_blocks"]:::head
-  n188["Runtime.popup_blocks_ordinary"]:::head
-  n189["Runtime.popup_kept"]:::head
-  n190["Runtime.reachableFrom_start"]:::head
-  n191["Runtime.reachable_settled"]:::head
-  n192["Runtime.receipt_origin"]:::head
-  n193["Runtime.restore_human"]:::head
-  n194["Runtime.restore_humanCaptured"]:::head
-  n195["Runtime.restore_keeps"]:::head
-  n196["Runtime.restore_mem"]:::head
-  n197["Runtime.restore_writes"]:::head
-  n198["Runtime.runInit_unselected"]:::head
-  n199["Runtime.runView_ordinary"]:::head
-  n200["Runtime.save_ne"]:::head
-  n201["Runtime.save_self"]:::head
-  n202["Runtime.selection_global"]:::head
-  n203["Runtime.session_acks"]:::head
-  n204["Runtime.session_bind"]:::head
-  n205["Runtime.session_captures"]:::head
-  n206["Runtime.session_humanEntries"]:::head
-  n207["Runtime.session_leave"]:::head
-  n208["Runtime.signed_leave_reopen"]:::head
-  n209["Runtime.start_acked"]:::head
-  n210["Runtime.start_eq"]:::head
-  n211["Runtime.start_fresh"]:::head
-  n212["Runtime.start_lift"]:::head
-  n213["Runtime.start_unacked"]:::head
-  n214["Runtime.step_context"]:::head
-  n215["Runtime.step_critical"]:::head
-  n216["Runtime.step_drafts"]:::head
-  n217["Runtime.step_shape"]:::head
-  n218["Runtime.unbound_not_inEpisode"]:::head
-  n219["Runtime.unbound_view"]:::head
-  n220["Runtime.unselected_not_inEpisode"]:::head
-  n221["Runtime.unselected_view"]:::head
-  n222["Runtime.view_critical"]:::head
-  n223["Runtime.workspace_core"]:::head
-  n224["Runtime.workspace_popup_blocks"]:::head
-  n225["Runtime.workspace_shape"]:::head
-  n226["Check.NoNewHuman.humanCaptured"]:::other
-  n227["Check.accepted_alertsFire"]:::other
-  n228["Check.accepted_capturesAllOnce"]:::other
-  n229["Check.accepted_humanOnlyKept"]:::other
-  n230["Check.accepted_navigation"]:::other
-  n231["Check.accepted_noFalseAlarms"]:::other
-  n232["Check.accepted_pinRules"]:::other
-  n233["Check.accepted_reviewsBeforeCommit"]:::other
-  n234["Check.accepted_severityTiers"]:::other
-  n235["Check.accepted_units"]:::other
-  n236["Check.accepted_wellFormed"]:::other
-  n237["Check.accepted_writesOnly"]:::other
-  n238["Check.check_ok_iff"]:::other
-  n239["Check.enteredOnce_at"]:::other
-  n240["Check.entryMet_iff"]:::other
-  n241["Check.goTo_names"]:::other
-  n242["Check.goTo_noNewHuman"]:::other
-  n243["Check.goTo_writesState"]:::other
-  n244["Check.humanStepsByHuman"]:::other
-  n245["Check.interruptsOnce"]:::other
-  n246["Check.interruptsOnce_at"]:::other
-  n247["Check.landmarksPinned_at"]:::other
-  n248["Check.onlyHumanCommitsAndAcks_at"]:::other
-  n249["Check.popupUnacked_step"]:::other
-  n250["Check.reachable_humanCaptured"]:::other
-  n251["Check.reachable_screenNames"]:::other
-  n252["Check.reviewMet_iff"]:::other
-  n253["Check.step_noNewHuman"]:::other
-  n254["Check.writesAllowed"]:::other
-  n255["Proofs.HypothesisExamples.current_certificate_planned"]:::lemma
-  n256["Proofs.HypothesisExamples.sign_button_present"]:::lemma
-  n257["Proofs.HypothesisExamples.weight_field_present"]:::lemma
-  n258["Proofs.MacroSafe.humanOnly"]:::lemma
-  n259["Proofs.MacroSafe.of_eq"]:::lemma
-  n260["Proofs.MacroSafe.refl"]:::lemma
-  n261["Proofs.T0_entry_values_allowed"]:::lemma
-  n262["Proofs.canPopup_not_passive"]:::lemma
-  n263["Proofs.entryMet_witness"]:::lemma
-  n264["Proofs.foldMacro_safe"]:::lemma
-  n265["Proofs.goTo_popup"]:::lemma
-  n266["Proofs.goTo_safe"]:::lemma
-  n267["Proofs.init_popup"]:::lemma
-  n268["Proofs.macroStep_eq_macroAct"]:::lemma
-  n269["Proofs.mem_popupCandidates"]:::lemma
-  n270["Proofs.prefillScreen_frame"]:::lemma
-  n271["Proofs.prefillScreen_popup"]:::lemma
-  n272["Proofs.prefillScreen_safe"]:::lemma
-  n273["Proofs.reviewMet_sound"]:::lemma
-  n274["Proofs.runMacro_safe"]:::lemma
-  n275["Proofs.stepCore_macro_safe"]:::lemma
-  n276["Proofs.step_guarded"]:::lemma
-  n277["Proofs.step_popup"]:::lemma
-  n278["Proofs.valueSatisfies_cosign"]:::lemma
-  n279["Render.D3_all_buttons"]:::other
-  n280["Render.D3_honest_actions"]:::other
-  n281["Render.D6_field_labels"]:::other
-  n282["Runtime.BoundEpisode.Hydrates.bound"]:::lemma
-  n283["Runtime.BoundEpisode.Hydrates.unbound"]:::lemma
-  n284["Runtime.ClinicalWitness.user_role"]:::lemma
-  n285["Runtime.EpisodeAccepted.enteredOnce"]:::lemma
-  n286["Runtime.EpisodeAccepted.interruptsOnce"]:::lemma
-  n287["Runtime.EpisodeAccepted.landmarksShown"]:::lemma
-  n288["Runtime.EpisodeAccepted.onlyHumanCommitsAndAcks"]:::lemma
-  n289["Runtime.FixedAccepted.alertsOnlyWhenTrue"]:::lemma
-  n290["Runtime.FixedAccepted.writesAllowed"]:::lemma
-  n291["Runtime.Hydrated.bound"]:::lemma
-  n292["Runtime.Hydrated.eq"]:::lemma
-  n293["Runtime.Hydrated.hydrates"]:::lemma
-  n294["Runtime.Hydrated.patient"]:::lemma
-  n295["Runtime.Hydrated.unheld"]:::lemma
-  n296["Runtime.InEpisode.hydrates"]:::lemma
-  n297["Runtime.Settled.idle"]:::lemma
-  n298["Runtime.Settled.unacked"]:::lemma
-  n299["Runtime.Witness.chart_hydrates"]:::lemma
-  n300["Runtime.Witness.reopen_hydrates"]:::lemma
-  n301["Runtime.Witness.workspace_noNavigation"]:::lemma
-  n302["Runtime.actionStatus_critical"]:::lemma
-  n303["Runtime.alertHolds_critical"]:::lemma
-  n304["Runtime.alertShownInline_critical"]:::lemma
-  n305["Runtime.alertsAcked_critical"]:::lemma
-  n306["Runtime.alertsOnlyWhenTrue_from"]:::lemma
-  n307["Runtime.applies_critical"]:::lemma
-  n308["Runtime.bound_of_context"]:::lemma
-  n309["Runtime.bound_patient"]:::lemma
-  n310["Runtime.chart_commits"]:::lemma
-  n311["Runtime.chart_unbound"]:::lemma
-  n312["Runtime.clickedMacro_critical"]:::lemma
-  n313["Runtime.clinicalEval_critical"]:::lemma
-  n314["Runtime.commitButtonShown_critical"]:::lemma
-  n315["Runtime.commitCapturesAll_from"]:::lemma
-  n316["Runtime.commitReviewsMet_from"]:::lemma
-  n317["Runtime.commitScreenShowsReviews_from"]:::lemma
-  n318["Runtime.commitUnitsRight_from"]:::lemma
-  n319["Runtime.compShown_critical"]:::lemma
-  n320["Runtime.cosignIsSecondUser_from"]:::lemma
-  n321["Runtime.draft_bind"]:::lemma
-  n322["Runtime.draft_lookup"]:::lemma
-  n323["Runtime.enteredOnce_from"]:::lemma
-  n324["Runtime.entryMetIn_critical"]:::lemma
-  n325["Runtime.find_filter_ne"]:::lemma
-  n326["Runtime.guardBase_critical"]:::lemma
-  n327["Runtime.handled_or_core"]:::lemma
-  n328["Runtime.humanEntries_from"]:::lemma
-  n329["Runtime.hydrates_hydrated"]:::lemma
-  n330["Runtime.infoShownIn_critical"]:::lemma
-  n331["Runtime.init_context"]:::lemma
-  n332["Runtime.init_critical"]:::lemma
-  n333["Runtime.input_notPassive"]:::lemma
-  n334["Runtime.input_popup"]:::lemma
-  n335["Runtime.interruptiveHandled_from"]:::lemma
-  n336["Runtime.itemView_critical"]:::lemma
-  n337["Runtime.lookup_filter_ne"]:::lemma
-  n338["Runtime.lookup_filter_self"]:::lemma
-  n339["Runtime.obligationViews_critical"]:::lemma
-  n340["Runtime.onlyHumanCommitsAndAcks_from"]:::lemma
-  n341["Runtime.others_getD"]:::lemma
-  n342["Runtime.passiveShownInline_from"]:::lemma
-  n343["Runtime.prefillScreen_keepsHistory"]:::lemma
-  n344["Runtime.restorable_spec"]:::lemma
-  n345["Runtime.reviewMetIn_critical"]:::lemma
-  n346["Runtime.runMacro_context"]:::lemma
-  n347["Runtime.runMacro_critical"]:::lemma
-  n348["Runtime.runMacro_drafts"]:::lemma
-  n349["Runtime.screenNames_from"]:::lemma
-  n350["Runtime.session_closed"]:::lemma
-  n351["Runtime.session_core"]:::lemma
-  n352["Runtime.session_handled"]:::lemma
-  n353["Runtime.session_open"]:::lemma
-  n354["Runtime.session_query"]:::lemma
-  n355["Runtime.settled_bind"]:::lemma
-  n356["Runtime.settled_step"]:::lemma
-  n357["Runtime.start_critical"]:::lemma
-  n358["Runtime.stepCore_context"]:::lemma
-  n359["Runtime.stepCore_critical"]:::lemma
-  n360["Runtime.stepCore_drafts"]:::lemma
-  n361["Runtime.step_keepsHistory"]:::lemma
-  n362["Runtime.step_popup_blocks"]:::lemma
-  n363["Runtime.unselected_unbound"]:::lemma
-  n364["Runtime.workspace_cases"]:::lemma
-  n365["Runtime.workspace_first"]:::lemma
-  n366["Runtime.writesAllowed_from"]:::lemma
-  n0 --> n269
-  n0 --> n277
+  n25["Proofs.T3_cosign_on_staff"]:::head
+  n26["Proofs.T3_macro_run"]:::head
+  n27["Proofs.T3_macro_step"]:::head
+  n28["Proofs.T3_prefill_never_human_only"]:::head
+  n29["Proofs.T4_publish_only_if_ok"]:::head
+  n30["Proofs.T4_published_certificate"]:::head
+  n31["Proofs.T4_rejected_not_published"]:::head
+  n32["Proofs.T6_macro_is_fold"]:::head
+  n33["Proofs.T6_macro_run_safe"]:::head
+  n34["Proofs.commitGuard_iff"]:::head
+  n35["Proofs.runMacro_ok_iff"]:::head
+  n36["Proofs.selectTabCore_safe"]:::head
+  n37["Runtime.A2_popup_holds"]:::head
+  n38["Runtime.A2_view_shown"]:::head
+  n39["Runtime.A4_run"]:::head
+  n40["Runtime.A4_step"]:::head
+  n41["Runtime.BoundEpisode.Hydrates.enabled"]:::head
+  n42["Runtime.ClinicalWitness.accepted"]:::head
+  n43["Runtime.ClinicalWitness.alerts_only_when_true"]:::head
+  n44["Runtime.ClinicalWitness.blocked_under_popup"]:::head
+  n45["Runtime.ClinicalWitness.clinical_unchanged"]:::head
+  n46["Runtime.Hydrated.chart"]:::head
+  n47["Runtime.Hydrated.pending"]:::head
+  n48["Runtime.Hydrated.selected"]:::head
+  n49["Runtime.Settled.human"]:::head
+  n50["Runtime.T0_commit_needs_guard"]:::head
+  n51["Runtime.T0_entry_values"]:::head
+  n52["Runtime.T2_receipts_sound"]:::head
+  n53["Runtime.T2_shownOnCommit_shown"]:::head
+  n54["Runtime.T3_cosign_distinct"]:::head
+  n55["Runtime.Witness.accepted"]:::head
+  n56["Runtime.Witness.acknowledged_inEpisode"]:::head
+  n57["Runtime.Witness.acknowledged_keeps_acks"]:::head
+  n58["Runtime.Witness.acknowledged_keeps_captures"]:::head
+  n59["Runtime.Witness.acknowledged_landmark"]:::head
+  n60["Runtime.Witness.acknowledged_reachable"]:::head
+  n61["Runtime.Witness.action_is_draft"]:::head
+  n62["Runtime.Witness.changed_fact_interrupts"]:::head
+  n63["Runtime.Witness.episode_accepted"]:::head
+  n64["Runtime.Witness.hydrating_call_refuses"]:::head
+  n65["Runtime.Witness.landing_has_no_landmark"]:::head
+  n66["Runtime.Witness.landing_not_inEpisode"]:::head
+  n67["Runtime.Witness.landing_passive_not_shown"]:::head
+  n68["Runtime.Witness.landing_workspaceOnly"]:::head
+  n69["Runtime.Witness.passive_accepted"]:::head
+  n70["Runtime.Witness.passive_landing_reachable"]:::head
+  n71["Runtime.Witness.popup_blocks_action"]:::head
+  n72["Runtime.Witness.reopen_does_not_interrupt"]:::head
+  n73["Runtime.Witness.reopen_restores_entry"]:::head
+  n74["Runtime.Witness.reopened_inEpisode"]:::head
+  n75["Runtime.Witness.reopened_reachable"]:::head
+  n76["Runtime.Witness.reopened_store"]:::head
+  n77["Runtime.Witness.return_empties_acked"]:::head
+  n78["Runtime.Witness.return_empties_captured"]:::head
+  n79["Runtime.Witness.return_keeps_ack"]:::head
+  n80["Runtime.Witness.return_keeps_capture"]:::head
+  n81["Runtime.Witness.return_leaves"]:::head
+  n82["Runtime.Witness.returned_not_inEpisode"]:::head
+  n83["Runtime.Witness.role_not_checked"]:::head
+  n84["Runtime.Witness.selected_not_inEpisode"]:::head
+  n85["Runtime.Witness.signed_not_restored"]:::head
+  n86["Runtime.Witness.start_history"]:::head
+  n87["Runtime.Witness.start_history_not_core"]:::head
+  n88["Runtime.Witness.witness_global"]:::head
+  n89["Runtime.Witness.workspace_accepted"]:::head
+  n90["Runtime.Witness.writes_allowed"]:::head
+  n91["Runtime.WorkspaceOnly.controls"]:::head
+  n92["Runtime.WorkspaceOnly.directoryOnly"]:::head
+  n93["Runtime.WorkspaceOnly.noBlocked"]:::head
+  n94["Runtime.WorkspaceOnly.noItems"]:::head
+  n95["Runtime.accepted_episode"]:::head
+  n96["Runtime.accepted_ordinary"]:::head
+  n97["Runtime.accepted_severityTiers"]:::head
+  n98["Runtime.accepted_static"]:::head
+  n99["Runtime.ack_origin"]:::head
+  n100["Runtime.alertKeys_critical"]:::head
+  n101["Runtime.bind_cases"]:::head
+  n102["Runtime.bind_evidence"]:::head
+  n103["Runtime.bind_hydrates"]:::head
+  n104["Runtime.bind_of_bound"]:::head
+  n105["Runtime.call_shape"]:::head
+  n106["Runtime.chart_humanCaptured"]:::head
+  n107["Runtime.chart_names"]:::head
+  n108["Runtime.chart_noHuman"]:::head
+  n109["Runtime.chart_popup"]:::head
+  n110["Runtime.chart_writes"]:::head
+  n111["Runtime.commitGuard_critical"]:::head
+  n112["Runtime.commit_byClick"]:::head
+  n113["Runtime.commit_core"]:::head
+  n114["Runtime.commit_entries"]:::head
+  n115["Runtime.commit_input"]:::head
+  n116["Runtime.commit_interruptive_handled"]:::head
+  n117["Runtime.commit_reviews"]:::head
+  n118["Runtime.commit_units"]:::head
+  n119["Runtime.core_context"]:::head
+  n120["Runtime.core_history"]:::head
+  n121["Runtime.critical_evidence"]:::head
+  n122["Runtime.critical_frame"]:::head
+  n123["Runtime.critical_popup"]:::head
+  n124["Runtime.draft_call"]:::head
+  n125["Runtime.draft_origin"]:::head
+  n126["Runtime.episode_agrees"]:::head
+  n127["Runtime.episode_alertsOnlyWhenTrue"]:::head
+  n128["Runtime.episode_always"]:::head
+  n129["Runtime.episode_bound"]:::head
+  n130["Runtime.episode_commitCapturesAll"]:::head
+  n131["Runtime.episode_commitReviewsMet"]:::head
+  n132["Runtime.episode_commitScreenShowsReviews"]:::head
+  n133["Runtime.episode_commitUnitsRight"]:::head
+  n134["Runtime.episode_context"]:::head
+  n135["Runtime.episode_cosignIsSecondUser"]:::head
+  n136["Runtime.episode_enteredOnce"]:::head
+  n137["Runtime.episode_everyStep"]:::head
+  n138["Runtime.episode_humanStepsByHuman"]:::head
+  n139["Runtime.episode_interruptiveHandled"]:::head
+  n140["Runtime.episode_interruptsOnce"]:::head
+  n141["Runtime.episode_landmarksShown"]:::head
+  n142["Runtime.episode_not_core"]:::head
+  n143["Runtime.episode_onlyHumanCommitsAndAcks"]:::head
+  n144["Runtime.episode_passiveShownInline"]:::head
+  n145["Runtime.episode_refines"]:::head
+  n146["Runtime.episode_runView"]:::head
+  n147["Runtime.episode_step"]:::head
+  n148["Runtime.episode_writesAllowed"]:::head
+  n149["Runtime.first_step"]:::head
+  n150["Runtime.fixed_invariant"]:::head
+  n151["Runtime.fixed_reachable"]:::head
+  n152["Runtime.fixed_refines_core"]:::head
+  n153["Runtime.hydrating_ack"]:::head
+  n154["Runtime.hydrating_adds_nothing"]:::head
+  n155["Runtime.hydrating_applies"]:::head
+  n156["Runtime.hydrating_reconcile"]:::head
+  n157["Runtime.hydrating_refuses"]:::head
+  n158["Runtime.inputState_ordinary"]:::head
+  n159["Runtime.input_acks"]:::head
+  n160["Runtime.input_commits"]:::head
+  n161["Runtime.input_receipts"]:::head
+  n162["Runtime.interruptsOnce_from"]:::head
+  n163["Runtime.landmarksShown_from"]:::head
+  n164["Runtime.navigation_leaves"]:::head
+  n165["Runtime.new_ack_core"]:::head
+  n166["Runtime.new_commit_core"]:::head
+  n167["Runtime.new_receipt_core"]:::head
+  n168["Runtime.ordinary_agrees"]:::head
+  n169["Runtime.ordinary_alertsOnlyWhenTrue"]:::head
+  n170["Runtime.ordinary_always"]:::head
+  n171["Runtime.ordinary_commitCapturesAll"]:::head
+  n172["Runtime.ordinary_commitReviewsMet"]:::head
+  n173["Runtime.ordinary_commitScreenShowsReviews"]:::head
+  n174["Runtime.ordinary_commitUnitsRight"]:::head
+  n175["Runtime.ordinary_cosignIsSecondUser"]:::head
+  n176["Runtime.ordinary_enteredOnce"]:::head
+  n177["Runtime.ordinary_everyStep"]:::head
+  n178["Runtime.ordinary_humanStepsByHuman"]:::head
+  n179["Runtime.ordinary_interruptiveHandled"]:::head
+  n180["Runtime.ordinary_interruptsOnce"]:::head
+  n181["Runtime.ordinary_landmarksShown"]:::head
+  n182["Runtime.ordinary_onlyHumanCommitsAndAcks"]:::head
+  n183["Runtime.ordinary_passiveShownInline"]:::head
+  n184["Runtime.ordinary_refines"]:::head
+  n185["Runtime.ordinary_step"]:::head
+  n186["Runtime.ordinary_writesAllowed"]:::head
+  n187["Runtime.others_ne"]:::head
+  n188["Runtime.popup_blocks"]:::head
+  n189["Runtime.popup_blocks_ordinary"]:::head
+  n190["Runtime.popup_kept"]:::head
+  n191["Runtime.reachableFrom_start"]:::head
+  n192["Runtime.reachable_settled"]:::head
+  n193["Runtime.receipt_origin"]:::head
+  n194["Runtime.restore_human"]:::head
+  n195["Runtime.restore_humanCaptured"]:::head
+  n196["Runtime.restore_keeps"]:::head
+  n197["Runtime.restore_mem"]:::head
+  n198["Runtime.restore_writes"]:::head
+  n199["Runtime.runInit_unselected"]:::head
+  n200["Runtime.runView_ordinary"]:::head
+  n201["Runtime.save_ne"]:::head
+  n202["Runtime.save_self"]:::head
+  n203["Runtime.selection_global"]:::head
+  n204["Runtime.session_acks"]:::head
+  n205["Runtime.session_bind"]:::head
+  n206["Runtime.session_captures"]:::head
+  n207["Runtime.session_humanEntries"]:::head
+  n208["Runtime.session_leave"]:::head
+  n209["Runtime.signed_leave_reopen"]:::head
+  n210["Runtime.start_acked"]:::head
+  n211["Runtime.start_eq"]:::head
+  n212["Runtime.start_fresh"]:::head
+  n213["Runtime.start_lift"]:::head
+  n214["Runtime.start_unacked"]:::head
+  n215["Runtime.step_context"]:::head
+  n216["Runtime.step_critical"]:::head
+  n217["Runtime.step_drafts"]:::head
+  n218["Runtime.step_shape"]:::head
+  n219["Runtime.unbound_not_inEpisode"]:::head
+  n220["Runtime.unbound_view"]:::head
+  n221["Runtime.unselected_not_inEpisode"]:::head
+  n222["Runtime.unselected_view"]:::head
+  n223["Runtime.view_critical"]:::head
+  n224["Runtime.workspace_core"]:::head
+  n225["Runtime.workspace_popup_blocks"]:::head
+  n226["Runtime.workspace_shape"]:::head
+  n227["Check.NoNewHuman.humanCaptured"]:::other
+  n228["Check.accepted_alertsFire"]:::other
+  n229["Check.accepted_capturesAllOnce"]:::other
+  n230["Check.accepted_humanOnlyKept"]:::other
+  n231["Check.accepted_navigation"]:::other
+  n232["Check.accepted_noFalseAlarms"]:::other
+  n233["Check.accepted_pinRules"]:::other
+  n234["Check.accepted_reviewsBeforeCommit"]:::other
+  n235["Check.accepted_severityTiers"]:::other
+  n236["Check.accepted_units"]:::other
+  n237["Check.accepted_wellFormed"]:::other
+  n238["Check.accepted_writesOnly"]:::other
+  n239["Check.check_ok_iff"]:::other
+  n240["Check.enteredOnce_at"]:::other
+  n241["Check.entryMet_iff"]:::other
+  n242["Check.goTo_names"]:::other
+  n243["Check.goTo_noNewHuman"]:::other
+  n244["Check.goTo_writesState"]:::other
+  n245["Check.humanStepsByHuman"]:::other
+  n246["Check.interruptsOnce"]:::other
+  n247["Check.interruptsOnce_at"]:::other
+  n248["Check.landmarksPinned_at"]:::other
+  n249["Check.onlyHumanCommitsAndAcks_at"]:::other
+  n250["Check.popupUnacked_step"]:::other
+  n251["Check.reachable_humanCaptured"]:::other
+  n252["Check.reachable_screenNames"]:::other
+  n253["Check.reviewMet_iff"]:::other
+  n254["Check.step_noNewHuman"]:::other
+  n255["Check.writesAllowed"]:::other
+  n256["Proofs.HypothesisExamples.current_certificate_planned"]:::lemma
+  n257["Proofs.HypothesisExamples.sign_button_present"]:::lemma
+  n258["Proofs.HypothesisExamples.weight_field_present"]:::lemma
+  n259["Proofs.MacroSafe.humanOnly"]:::lemma
+  n260["Proofs.MacroSafe.of_eq"]:::lemma
+  n261["Proofs.MacroSafe.refl"]:::lemma
+  n262["Proofs.T0_entry_values_allowed"]:::lemma
+  n263["Proofs.canPopup_not_passive"]:::lemma
+  n264["Proofs.entryMet_witness"]:::lemma
+  n265["Proofs.foldMacro_safe"]:::lemma
+  n266["Proofs.goTo_popup"]:::lemma
+  n267["Proofs.goTo_safe"]:::lemma
+  n268["Proofs.init_popup"]:::lemma
+  n269["Proofs.macroStep_eq_macroAct"]:::lemma
+  n270["Proofs.mem_popupCandidates"]:::lemma
+  n271["Proofs.prefillScreen_frame"]:::lemma
+  n272["Proofs.prefillScreen_popup"]:::lemma
+  n273["Proofs.prefillScreen_safe"]:::lemma
+  n274["Proofs.reviewMet_sound"]:::lemma
+  n275["Proofs.runMacro_safe"]:::lemma
+  n276["Proofs.stepCore_macro_safe"]:::lemma
+  n277["Proofs.step_guarded"]:::lemma
+  n278["Proofs.step_popup"]:::lemma
+  n279["Proofs.valueSatisfies_cosign"]:::lemma
+  n280["Proofs.valueSatisfies_cosign_staff"]:::lemma
+  n281["Render.D3_all_buttons"]:::other
+  n282["Render.D3_honest_actions"]:::other
+  n283["Render.D6_field_labels"]:::other
+  n284["Runtime.BoundEpisode.Hydrates.bound"]:::lemma
+  n285["Runtime.BoundEpisode.Hydrates.unbound"]:::lemma
+  n286["Runtime.ClinicalWitness.user_role"]:::lemma
+  n287["Runtime.EpisodeAccepted.enteredOnce"]:::lemma
+  n288["Runtime.EpisodeAccepted.interruptsOnce"]:::lemma
+  n289["Runtime.EpisodeAccepted.landmarksShown"]:::lemma
+  n290["Runtime.EpisodeAccepted.onlyHumanCommitsAndAcks"]:::lemma
+  n291["Runtime.FixedAccepted.alertsOnlyWhenTrue"]:::lemma
+  n292["Runtime.FixedAccepted.writesAllowed"]:::lemma
+  n293["Runtime.Hydrated.bound"]:::lemma
+  n294["Runtime.Hydrated.eq"]:::lemma
+  n295["Runtime.Hydrated.hydrates"]:::lemma
+  n296["Runtime.Hydrated.patient"]:::lemma
+  n297["Runtime.Hydrated.unheld"]:::lemma
+  n298["Runtime.InEpisode.hydrates"]:::lemma
+  n299["Runtime.Settled.idle"]:::lemma
+  n300["Runtime.Settled.unacked"]:::lemma
+  n301["Runtime.Witness.chart_hydrates"]:::lemma
+  n302["Runtime.Witness.reopen_hydrates"]:::lemma
+  n303["Runtime.Witness.workspace_noNavigation"]:::lemma
+  n304["Runtime.actionStatus_critical"]:::lemma
+  n305["Runtime.alertHolds_critical"]:::lemma
+  n306["Runtime.alertShownInline_critical"]:::lemma
+  n307["Runtime.alertsAcked_critical"]:::lemma
+  n308["Runtime.alertsOnlyWhenTrue_from"]:::lemma
+  n309["Runtime.applies_critical"]:::lemma
+  n310["Runtime.bound_of_context"]:::lemma
+  n311["Runtime.bound_patient"]:::lemma
+  n312["Runtime.chart_commits"]:::lemma
+  n313["Runtime.chart_unbound"]:::lemma
+  n314["Runtime.clickedMacro_critical"]:::lemma
+  n315["Runtime.clinicalEval_critical"]:::lemma
+  n316["Runtime.commitButtonShown_critical"]:::lemma
+  n317["Runtime.commitCapturesAll_from"]:::lemma
+  n318["Runtime.commitReviewsMet_from"]:::lemma
+  n319["Runtime.commitScreenShowsReviews_from"]:::lemma
+  n320["Runtime.commitUnitsRight_from"]:::lemma
+  n321["Runtime.compShown_critical"]:::lemma
+  n322["Runtime.cosignIsSecondUser_from"]:::lemma
+  n323["Runtime.draft_bind"]:::lemma
+  n324["Runtime.draft_lookup"]:::lemma
+  n325["Runtime.enteredOnce_from"]:::lemma
+  n326["Runtime.entryMetIn_critical"]:::lemma
+  n327["Runtime.find_filter_ne"]:::lemma
+  n328["Runtime.guardBase_critical"]:::lemma
+  n329["Runtime.handled_or_core"]:::lemma
+  n330["Runtime.humanEntries_from"]:::lemma
+  n331["Runtime.hydrates_hydrated"]:::lemma
+  n332["Runtime.infoShownIn_critical"]:::lemma
+  n333["Runtime.init_context"]:::lemma
+  n334["Runtime.init_critical"]:::lemma
+  n335["Runtime.input_notPassive"]:::lemma
+  n336["Runtime.input_popup"]:::lemma
+  n337["Runtime.interruptiveHandled_from"]:::lemma
+  n338["Runtime.itemView_critical"]:::lemma
+  n339["Runtime.lookup_filter_ne"]:::lemma
+  n340["Runtime.lookup_filter_self"]:::lemma
+  n341["Runtime.obligationViews_critical"]:::lemma
+  n342["Runtime.onlyHumanCommitsAndAcks_from"]:::lemma
+  n343["Runtime.others_getD"]:::lemma
+  n344["Runtime.passiveShownInline_from"]:::lemma
+  n345["Runtime.prefillScreen_keepsHistory"]:::lemma
+  n346["Runtime.restorable_spec"]:::lemma
+  n347["Runtime.reviewMetIn_critical"]:::lemma
+  n348["Runtime.runMacro_context"]:::lemma
+  n349["Runtime.runMacro_critical"]:::lemma
+  n350["Runtime.runMacro_drafts"]:::lemma
+  n351["Runtime.screenNames_from"]:::lemma
+  n352["Runtime.session_closed"]:::lemma
+  n353["Runtime.session_core"]:::lemma
+  n354["Runtime.session_handled"]:::lemma
+  n355["Runtime.session_open"]:::lemma
+  n356["Runtime.session_query"]:::lemma
+  n357["Runtime.settled_bind"]:::lemma
+  n358["Runtime.settled_step"]:::lemma
+  n359["Runtime.start_critical"]:::lemma
+  n360["Runtime.stepCore_context"]:::lemma
+  n361["Runtime.stepCore_critical"]:::lemma
+  n362["Runtime.stepCore_drafts"]:::lemma
+  n363["Runtime.step_keepsHistory"]:::lemma
+  n364["Runtime.step_popup_blocks"]:::lemma
+  n365["Runtime.unselected_unbound"]:::lemma
+  n366["Runtime.workspace_cases"]:::lemma
+  n367["Runtime.workspace_first"]:::lemma
+  n368["Runtime.writesAllowed_from"]:::lemma
+  n0 --> n270
+  n0 --> n278
   n3 --> n4
   n4 --> n5
-  n4 --> n267
-  n5 --> n262
-  n5 --> n269
-  n5 --> n277
-  n6 --> n256
-  n6 --> n279
+  n4 --> n268
+  n5 --> n263
+  n5 --> n270
+  n5 --> n278
+  n6 --> n257
+  n6 --> n281
   n7 --> n24
   n8 --> n5
-  n9 --> n255
-  n9 --> n28
-  n10 --> n255
-  n10 --> n29
+  n9 --> n256
+  n9 --> n29
+  n10 --> n256
+  n10 --> n30
   n11 --> n22
-  n12 --> n30
+  n12 --> n31
   n13 --> n2
   n14 --> n23
-  n15 --> n256
-  n15 --> n280
-  n16 --> n257
-  n16 --> n281
-  n20 --> n276
-  n21 --> n261
+  n15 --> n257
+  n15 --> n282
+  n16 --> n258
+  n16 --> n283
+  n20 --> n277
+  n21 --> n262
   n22 --> n20
-  n22 --> n33
-  n22 --> n273
+  n22 --> n34
+  n22 --> n274
   n23 --> n22
   n24 --> n20
-  n24 --> n33
-  n24 --> n263
-  n24 --> n278
-  n25 --> n17
-  n25 --> n18
-  n25 --> n258
-  n25 --> n19
-  n25 --> n274
+  n24 --> n34
+  n24 --> n264
+  n24 --> n279
+  n25 --> n20
+  n25 --> n34
+  n25 --> n264
+  n25 --> n280
   n26 --> n17
   n26 --> n18
-  n26 --> n258
+  n26 --> n259
   n26 --> n19
   n26 --> n275
-  n27 --> n270
-  n29 --> n28
-  n30 --> n28
-  n31 --> n268
-  n32 --> n17
-  n32 --> n18
-  n32 --> n258
-  n32 --> n19
-  n32 --> n31
-  n32 --> n264
-  n34 --> n31
-  n35 --> n259
-  n35 --> n260
-  n36 --> n0
-  n36 --> n334
-  n36 --> n217
-  n37 --> n2
-  n38 --> n267
-  n38 --> n39
-  n39 --> n5
-  n39 --> n333
-  n39 --> n217
-  n42 --> n41
-  n42 --> n284
-  n42 --> n289
-  n42 --> n95
-  n43 --> n188
-  n45 --> n291
-  n45 --> n292
-  n45 --> n294
-  n46 --> n47
-  n49 --> n20
-  n49 --> n112
-  n50 --> n261
-  n50 --> n112
-  n51 --> n22
-  n51 --> n112
-  n52 --> n23
-  n52 --> n112
-  n53 --> n24
-  n53 --> n112
-  n55 --> n299
-  n56 --> n286
-  n56 --> n288
-  n56 --> n55
-  n56 --> n62
-  n57 --> n285
-  n57 --> n55
-  n57 --> n62
+  n27 --> n17
+  n27 --> n18
+  n27 --> n259
+  n27 --> n19
+  n27 --> n276
+  n28 --> n271
+  n30 --> n29
+  n31 --> n29
+  n32 --> n269
+  n33 --> n17
+  n33 --> n18
+  n33 --> n259
+  n33 --> n19
+  n33 --> n32
+  n33 --> n265
+  n35 --> n32
+  n36 --> n260
+  n36 --> n261
+  n37 --> n0
+  n37 --> n336
+  n37 --> n218
+  n38 --> n2
+  n39 --> n268
+  n39 --> n40
+  n40 --> n5
+  n40 --> n335
+  n40 --> n218
+  n43 --> n42
+  n43 --> n286
+  n43 --> n291
+  n43 --> n96
+  n44 --> n189
+  n46 --> n293
+  n46 --> n294
+  n46 --> n296
+  n47 --> n48
+  n50 --> n20
+  n50 --> n113
+  n51 --> n262
+  n51 --> n113
+  n52 --> n22
+  n52 --> n113
+  n53 --> n23
+  n53 --> n113
+  n54 --> n24
+  n54 --> n113
+  n56 --> n301
+  n57 --> n288
+  n57 --> n290
+  n57 --> n56
+  n57 --> n63
   n58 --> n287
-  n58 --> n55
-  n58 --> n62
-  n58 --> n145
-  n62 --> n88
-  n62 --> n94
-  n65 --> n220
-  n67 --> n221
-  n68 --> n238
-  n73 --> n300
-  n73 --> n88
-  n73 --> n94
-  n74 --> n59
-  n81 --> n220
-  n83 --> n218
-  n86 --> n85
-  n86 --> n301
-  n86 --> n119
-  n87 --> n202
-  n88 --> n238
-  n89 --> n290
-  n89 --> n54
-  n89 --> n95
-  n94 --> n232
-  n94 --> n236
-  n94 --> n237
-  n94 --> n306
-  n94 --> n105
-  n94 --> n106
-  n94 --> n107
-  n94 --> n108
-  n94 --> n109
-  n94 --> n315
-  n94 --> n316
-  n94 --> n317
-  n94 --> n318
-  n94 --> n320
-  n94 --> n323
-  n94 --> n126
-  n94 --> n129
-  n94 --> n130
-  n94 --> n131
-  n94 --> n132
-  n94 --> n134
-  n94 --> n135
-  n94 --> n137
-  n94 --> n138
-  n94 --> n139
-  n94 --> n140
-  n94 --> n142
-  n94 --> n143
-  n94 --> n147
-  n94 --> n328
-  n94 --> n335
-  n94 --> n161
-  n94 --> n162
-  n94 --> n340
-  n94 --> n342
-  n94 --> n193
-  n94 --> n194
-  n94 --> n197
-  n94 --> n212
-  n94 --> n366
-  n95 --> n227
-  n95 --> n228
-  n95 --> n229
-  n95 --> n231
+  n58 --> n56
+  n58 --> n63
+  n59 --> n289
+  n59 --> n56
+  n59 --> n63
+  n59 --> n146
+  n63 --> n89
+  n63 --> n95
+  n66 --> n221
+  n68 --> n222
+  n69 --> n239
+  n74 --> n302
+  n74 --> n89
+  n74 --> n95
+  n75 --> n60
+  n82 --> n221
+  n84 --> n219
+  n87 --> n86
+  n87 --> n303
+  n87 --> n120
+  n88 --> n203
+  n89 --> n239
+  n90 --> n292
+  n90 --> n55
+  n90 --> n96
   n95 --> n233
-  n95 --> n235
-  n95 --> n236
   n95 --> n237
-  n95 --> n245
-  n95 --> n168
-  n95 --> n170
-  n95 --> n171
-  n95 --> n172
-  n95 --> n173
-  n95 --> n174
-  n95 --> n175
-  n95 --> n177
-  n95 --> n178
-  n95 --> n179
-  n95 --> n180
-  n95 --> n181
-  n95 --> n182
-  n95 --> n185
+  n95 --> n238
+  n95 --> n308
+  n95 --> n106
+  n95 --> n107
+  n95 --> n108
+  n95 --> n109
+  n95 --> n110
+  n95 --> n317
+  n95 --> n318
+  n95 --> n319
+  n95 --> n320
+  n95 --> n322
+  n95 --> n325
+  n95 --> n127
+  n95 --> n130
+  n95 --> n131
+  n95 --> n132
+  n95 --> n133
+  n95 --> n135
+  n95 --> n136
+  n95 --> n138
+  n95 --> n139
+  n95 --> n140
+  n95 --> n141
+  n95 --> n143
+  n95 --> n144
+  n95 --> n148
+  n95 --> n330
+  n95 --> n337
+  n95 --> n162
+  n95 --> n163
+  n95 --> n342
+  n95 --> n344
+  n95 --> n194
+  n95 --> n195
+  n95 --> n198
+  n95 --> n213
+  n95 --> n368
+  n96 --> n228
+  n96 --> n229
+  n96 --> n230
+  n96 --> n232
   n96 --> n234
-  n96 --> n38
-  n97 --> n227
-  n97 --> n228
-  n97 --> n229
-  n97 --> n230
-  n97 --> n231
-  n97 --> n234
+  n96 --> n236
+  n96 --> n237
+  n96 --> n238
+  n96 --> n246
+  n96 --> n169
+  n96 --> n171
+  n96 --> n172
+  n96 --> n173
+  n96 --> n174
+  n96 --> n175
+  n96 --> n176
+  n96 --> n178
+  n96 --> n179
+  n96 --> n180
+  n96 --> n181
+  n96 --> n182
+  n96 --> n183
+  n96 --> n186
   n97 --> n235
-  n97 --> n236
-  n97 --> n237
-  n98 --> n158
-  n98 --> n164
-  n99 --> n313
-  n101 --> n18
-  n101 --> n19
-  n101 --> n265
-  n101 --> n266
-  n101 --> n271
-  n101 --> n272
-  n104 --> n103
-  n104 --> n121
-  n104 --> n364
-  n105 --> n226
-  n105 --> n242
-  n105 --> n250
-  n106 --> n241
+  n97 --> n39
+  n98 --> n228
+  n98 --> n229
+  n98 --> n230
+  n98 --> n231
+  n98 --> n232
+  n98 --> n235
+  n98 --> n236
+  n98 --> n237
+  n98 --> n238
+  n99 --> n159
+  n99 --> n165
+  n100 --> n315
+  n102 --> n18
+  n102 --> n19
+  n102 --> n266
+  n102 --> n267
+  n102 --> n272
+  n102 --> n273
+  n105 --> n104
+  n105 --> n122
+  n105 --> n366
+  n106 --> n227
+  n106 --> n243
   n106 --> n251
   n107 --> n242
-  n107 --> n244
-  n108 --> n265
-  n108 --> n267
-  n109 --> n243
-  n109 --> n254
-  n110 --> n305
-  n110 --> n326
-  n111 --> n248
-  n111 --> n112
-  n111 --> n114
-  n112 --> n159
-  n112 --> n165
-  n113 --> n240
-  n113 --> n33
-  n113 --> n49
-  n114 --> n293
-  n114 --> n102
-  n114 --> n153
-  n115 --> n33
-  n115 --> n49
-  n116 --> n252
-  n116 --> n33
-  n116 --> n49
+  n107 --> n252
+  n108 --> n243
+  n108 --> n245
+  n109 --> n266
+  n109 --> n268
+  n110 --> n244
+  n110 --> n255
+  n111 --> n307
+  n111 --> n328
+  n112 --> n249
+  n112 --> n113
+  n112 --> n115
+  n113 --> n160
+  n113 --> n166
+  n114 --> n241
+  n114 --> n34
+  n114 --> n50
+  n115 --> n295
+  n115 --> n103
+  n115 --> n154
+  n116 --> n34
+  n116 --> n50
+  n117 --> n253
+  n117 --> n34
   n117 --> n50
-  n118 --> n331
-  n118 --> n214
-  n119 --> n343
-  n119 --> n361
-  n120 --> n121
-  n123 --> n104
-  n123 --> n200
-  n123 --> n201
-  n123 --> n351
-  n124 --> n321
-  n124 --> n123
-  n125 --> n144
-  n126 --> n303
-  n126 --> n99
-  n126 --> n304
-  n126 --> n127
-  n127 --> n296
-  n127 --> n144
-  n128 --> n282
-  n128 --> n296
-  n128 --> n308
-  n128 --> n133
-  n129 --> n324
-  n129 --> n136
-  n130 --> n136
-  n130 --> n345
-  n131 --> n314
-  n131 --> n127
-  n131 --> n345
-  n132 --> n307
-  n132 --> n136
-  n133 --> n282
-  n133 --> n40
-  n133 --> n296
-  n133 --> n308
-  n133 --> n146
-  n133 --> n148
-  n133 --> n214
-  n134 --> n307
-  n134 --> n136
-  n135 --> n312
-  n135 --> n136
-  n136 --> n40
-  n136 --> n296
-  n136 --> n128
-  n136 --> n144
-  n136 --> n146
-  n136 --> n148
-  n137 --> n136
-  n138 --> n99
-  n138 --> n136
-  n139 --> n127
-  n139 --> n136
-  n140 --> n127
-  n140 --> n330
-  n141 --> n118
+  n118 --> n51
+  n119 --> n333
+  n119 --> n215
+  n120 --> n345
+  n120 --> n363
+  n121 --> n122
+  n124 --> n105
+  n124 --> n201
+  n124 --> n202
+  n124 --> n353
+  n125 --> n323
+  n125 --> n124
+  n126 --> n145
+  n127 --> n305
+  n127 --> n100
+  n127 --> n306
+  n127 --> n128
+  n128 --> n298
+  n128 --> n145
+  n129 --> n284
+  n129 --> n298
+  n129 --> n310
+  n129 --> n134
+  n130 --> n326
+  n130 --> n137
+  n131 --> n137
+  n131 --> n347
+  n132 --> n316
+  n132 --> n128
+  n132 --> n347
+  n133 --> n309
+  n133 --> n137
+  n134 --> n284
+  n134 --> n41
+  n134 --> n298
+  n134 --> n310
+  n134 --> n147
+  n134 --> n149
+  n134 --> n215
+  n135 --> n309
+  n135 --> n137
+  n136 --> n314
+  n136 --> n137
+  n137 --> n41
+  n137 --> n298
+  n137 --> n129
+  n137 --> n145
+  n137 --> n147
+  n137 --> n149
+  n138 --> n137
+  n139 --> n100
+  n139 --> n137
+  n140 --> n128
+  n140 --> n137
   n141 --> n128
-  n142 --> n136
-  n143 --> n303
-  n143 --> n304
-  n143 --> n127
-  n144 --> n40
-  n144 --> n296
+  n141 --> n332
+  n142 --> n119
+  n142 --> n129
+  n143 --> n137
+  n144 --> n305
+  n144 --> n306
   n144 --> n128
-  n144 --> n146
-  n144 --> n148
-  n144 --> n357
-  n144 --> n215
-  n145 --> n128
-  n146 --> n327
-  n146 --> n223
-  n147 --> n127
-  n148 --> n282
-  n148 --> n40
-  n148 --> n283
-  n148 --> n365
-  n149 --> n151
-  n152 --> n156
-  n153 --> n248
-  n153 --> n292
-  n153 --> n46
-  n153 --> n104
-  n153 --> n310
-  n153 --> n329
-  n154 --> n365
-  n155 --> n156
-  n156 --> n365
-  n158 --> n101
-  n159 --> n101
-  n160 --> n101
-  n161 --> n246
-  n161 --> n249
+  n145 --> n41
+  n145 --> n298
+  n145 --> n129
+  n145 --> n147
+  n145 --> n149
+  n145 --> n359
+  n145 --> n216
+  n146 --> n129
+  n147 --> n329
+  n147 --> n224
+  n148 --> n128
+  n149 --> n284
+  n149 --> n41
+  n149 --> n285
+  n149 --> n367
+  n150 --> n152
+  n153 --> n157
+  n154 --> n249
+  n154 --> n294
+  n154 --> n47
+  n154 --> n105
+  n154 --> n312
+  n154 --> n331
+  n155 --> n367
+  n156 --> n157
+  n157 --> n367
+  n159 --> n102
+  n160 --> n102
+  n161 --> n102
   n162 --> n247
-  n162 --> n349
-  n164 --> n217
-  n165 --> n217
-  n166 --> n217
-  n167 --> n183
-  n168 --> n303
-  n168 --> n99
-  n168 --> n304
-  n168 --> n169
-  n169 --> n183
-  n170 --> n324
-  n170 --> n176
-  n171 --> n176
-  n171 --> n345
-  n172 --> n314
-  n172 --> n169
-  n172 --> n345
-  n173 --> n307
-  n173 --> n176
-  n174 --> n307
-  n174 --> n176
-  n175 --> n312
-  n175 --> n176
-  n176 --> n183
-  n176 --> n184
-  n177 --> n176
-  n178 --> n99
-  n178 --> n176
-  n179 --> n169
-  n179 --> n176
-  n180 --> n330
-  n180 --> n169
-  n181 --> n176
-  n182 --> n303
-  n182 --> n304
-  n182 --> n169
-  n183 --> n332
-  n183 --> n184
-  n184 --> n121
-  n184 --> n215
-  n185 --> n169
-  n186 --> n322
-  n186 --> n337
-  n186 --> n341
-  n187 --> n103
-  n187 --> n122
-  n187 --> n157
-  n187 --> n188
-  n187 --> n224
-  n188 --> n122
-  n188 --> n362
-  n189 --> n246
-  n189 --> n295
-  n189 --> n297
-  n189 --> n102
-  n189 --> n104
-  n191 --> n48
-  n191 --> n297
-  n191 --> n298
-  n191 --> n356
-  n192 --> n160
-  n192 --> n166
-  n193 --> n344
-  n193 --> n196
-  n194 --> n344
-  n194 --> n196
-  n197 --> n344
-  n197 --> n196
-  n200 --> n325
-  n200 --> n341
-  n200 --> n186
-  n201 --> n338
-  n201 --> n341
-  n202 --> n298
-  n202 --> n53
-  n202 --> n111
-  n202 --> n113
-  n202 --> n114
-  n202 --> n150
-  n202 --> n189
-  n202 --> n191
-  n202 --> n203
-  n202 --> n205
-  n202 --> n206
-  n203 --> n246
-  n203 --> n248
-  n203 --> n104
+  n162 --> n250
+  n163 --> n248
+  n163 --> n351
+  n165 --> n218
+  n166 --> n218
+  n167 --> n218
+  n168 --> n184
+  n169 --> n305
+  n169 --> n100
+  n169 --> n306
+  n169 --> n170
+  n170 --> n184
+  n171 --> n326
+  n171 --> n177
+  n172 --> n177
+  n172 --> n347
+  n173 --> n316
+  n173 --> n170
+  n173 --> n347
+  n174 --> n309
+  n174 --> n177
+  n175 --> n309
+  n175 --> n177
+  n176 --> n314
+  n176 --> n177
+  n177 --> n184
+  n177 --> n185
+  n178 --> n177
+  n179 --> n100
+  n179 --> n177
+  n180 --> n170
+  n180 --> n177
+  n181 --> n332
+  n181 --> n170
+  n182 --> n177
+  n183 --> n305
+  n183 --> n306
+  n183 --> n170
+  n184 --> n334
+  n184 --> n185
+  n185 --> n122
+  n185 --> n216
+  n186 --> n170
+  n187 --> n324
+  n187 --> n339
+  n187 --> n343
+  n188 --> n104
+  n188 --> n123
+  n188 --> n158
+  n188 --> n189
+  n188 --> n225
+  n189 --> n123
+  n189 --> n364
+  n190 --> n247
+  n190 --> n297
+  n190 --> n299
+  n190 --> n103
+  n190 --> n105
+  n192 --> n49
+  n192 --> n299
+  n192 --> n300
+  n192 --> n358
+  n193 --> n161
+  n193 --> n167
+  n194 --> n346
+  n194 --> n197
+  n195 --> n346
+  n195 --> n197
+  n198 --> n346
+  n198 --> n197
+  n201 --> n327
+  n201 --> n343
+  n201 --> n187
+  n202 --> n340
+  n202 --> n343
+  n203 --> n300
+  n203 --> n54
+  n203 --> n112
+  n203 --> n114
+  n203 --> n115
+  n203 --> n151
+  n203 --> n190
+  n203 --> n192
   n203 --> n204
-  n203 --> n350
-  n203 --> n351
-  n203 --> n352
+  n203 --> n206
   n203 --> n207
-  n203 --> n353
-  n203 --> n354
-  n204 --> n45
-  n204 --> n292
-  n204 --> n295
-  n204 --> n102
-  n204 --> n186
-  n204 --> n195
-  n204 --> n196
-  n204 --> n350
+  n204 --> n247
+  n204 --> n249
+  n204 --> n105
+  n204 --> n205
+  n204 --> n352
   n204 --> n353
-  n205 --> n239
-  n205 --> n104
-  n205 --> n204
-  n205 --> n350
-  n205 --> n351
+  n204 --> n354
+  n204 --> n208
+  n204 --> n355
+  n204 --> n356
+  n205 --> n46
+  n205 --> n294
+  n205 --> n297
+  n205 --> n103
+  n205 --> n187
+  n205 --> n196
+  n205 --> n197
   n205 --> n352
-  n205 --> n207
-  n205 --> n353
-  n205 --> n354
-  n206 --> n253
-  n206 --> n48
-  n206 --> n104
-  n206 --> n107
-  n206 --> n204
-  n206 --> n350
-  n206 --> n351
+  n205 --> n355
+  n206 --> n240
+  n206 --> n105
+  n206 --> n205
   n206 --> n352
-  n206 --> n207
   n206 --> n353
   n206 --> n354
+  n206 --> n208
   n206 --> n355
-  n207 --> n311
-  n207 --> n200
-  n207 --> n201
-  n207 --> n350
+  n206 --> n356
+  n207 --> n254
+  n207 --> n49
+  n207 --> n105
+  n207 --> n108
+  n207 --> n205
+  n207 --> n352
   n207 --> n353
+  n207 --> n354
+  n207 --> n208
+  n207 --> n355
+  n207 --> n356
+  n207 --> n357
+  n208 --> n313
   n208 --> n201
-  n209 --> n210
-  n210 --> n282
-  n210 --> n283
-  n210 --> n100
-  n211 --> n310
-  n211 --> n108
-  n211 --> n210
-  n212 --> n210
-  n213 --> n209
-  n214 --> n346
-  n214 --> n358
-  n215 --> n312
-  n215 --> n347
-  n215 --> n359
-  n216 --> n348
-  n216 --> n360
-  n217 --> n103
-  n217 --> n120
-  n217 --> n225
-  n218 --> n128
-  n220 --> n309
-  n220 --> n128
-  n221 --> n219
-  n221 --> n363
-  n222 --> n302
-  n222 --> n319
-  n222 --> n336
-  n222 --> n339
-  n223 --> n103
-  n223 --> n309
-  n224 --> n362
-  n229 --> n244
-  n230 --> n238
-  n237 --> n254
-  n244 --> n250
-  n245 --> n246
-  n245 --> n249
-  n245 --> n267
-  n248 --> n17
-  n248 --> n18
-  n248 --> n26
-  n248 --> n274
-  n249 --> n0
-  n261 --> n20
-  n264 --> n260
-  n265 --> n271
-  n266 --> n259
-  n266 --> n260
-  n267 --> n271
-  n271 --> n270
-  n272 --> n270
-  n274 --> n260
-  n275 --> n260
-  n275 --> n35
-  n276 --> n18
-  n276 --> n274
+  n208 --> n202
+  n208 --> n352
+  n208 --> n355
+  n209 --> n202
+  n210 --> n211
+  n211 --> n284
+  n211 --> n285
+  n211 --> n101
+  n212 --> n312
+  n212 --> n109
+  n212 --> n211
+  n213 --> n211
+  n214 --> n210
+  n215 --> n348
+  n215 --> n360
+  n216 --> n314
+  n216 --> n349
+  n216 --> n361
+  n217 --> n350
+  n217 --> n362
+  n218 --> n104
+  n218 --> n121
+  n218 --> n226
+  n219 --> n129
+  n221 --> n311
+  n221 --> n129
+  n222 --> n220
+  n222 --> n365
+  n223 --> n304
+  n223 --> n321
+  n223 --> n338
+  n223 --> n341
+  n224 --> n104
+  n224 --> n311
+  n225 --> n364
+  n230 --> n245
+  n231 --> n239
+  n238 --> n255
+  n245 --> n251
+  n246 --> n247
+  n246 --> n250
+  n246 --> n268
+  n249 --> n17
+  n249 --> n18
+  n249 --> n27
+  n249 --> n275
+  n250 --> n0
+  n262 --> n20
+  n265 --> n261
+  n266 --> n272
+  n267 --> n260
+  n267 --> n261
+  n268 --> n272
+  n272 --> n271
+  n273 --> n271
+  n275 --> n261
+  n276 --> n261
+  n276 --> n36
+  n277 --> n18
+  n277 --> n275
   n279 --> n280
-  n302 --> n326
-  n303 --> n99
-  n305 --> n99
-  n310 --> n18
-  n310 --> n266
-  n310 --> n272
-  n315 --> n240
-  n315 --> n20
-  n315 --> n33
-  n316 --> n252
-  n316 --> n20
-  n316 --> n33
-  n317 --> n349
-  n318 --> n21
-  n319 --> n303
-  n320 --> n24
-  n321 --> n292
-  n321 --> n102
-  n321 --> n338
-  n321 --> n341
-  n321 --> n186
-  n323 --> n239
-  n324 --> n307
-  n327 --> n121
-  n327 --> n215
-  n328 --> n253
-  n329 --> n102
-  n333 --> n101
-  n334 --> n101
-  n335 --> n20
-  n335 --> n33
-  n336 --> n303
-  n336 --> n319
-  n337 --> n325
-  n340 --> n248
-  n345 --> n307
-  n345 --> n330
-  n351 --> n214
-  n351 --> n216
-  n354 --> n350
-  n355 --> n45
-  n355 --> n292
-  n355 --> n102
-  n355 --> n105
-  n355 --> n108
-  n355 --> n194
-  n356 --> n249
-  n356 --> n48
-  n356 --> n297
-  n356 --> n298
-  n356 --> n104
-  n356 --> n355
-  n356 --> n214
-  n357 --> n210
-  n359 --> n319
-  n365 --> n309
+  n281 --> n282
+  n304 --> n328
+  n305 --> n100
+  n307 --> n100
+  n312 --> n18
+  n312 --> n267
+  n312 --> n273
+  n317 --> n241
+  n317 --> n20
+  n317 --> n34
+  n318 --> n253
+  n318 --> n20
+  n318 --> n34
+  n319 --> n351
+  n320 --> n21
+  n321 --> n305
+  n322 --> n24
+  n323 --> n294
+  n323 --> n103
+  n323 --> n340
+  n323 --> n343
+  n323 --> n187
+  n325 --> n240
+  n326 --> n309
+  n329 --> n122
+  n329 --> n216
+  n330 --> n254
+  n331 --> n103
+  n335 --> n102
+  n336 --> n102
+  n337 --> n20
+  n337 --> n34
+  n338 --> n305
+  n338 --> n321
+  n339 --> n327
+  n342 --> n249
+  n347 --> n309
+  n347 --> n332
+  n353 --> n215
+  n353 --> n217
+  n356 --> n352
+  n357 --> n46
+  n357 --> n294
+  n357 --> n103
+  n357 --> n106
+  n357 --> n109
+  n357 --> n195
+  n358 --> n250
+  n358 --> n49
+  n358 --> n299
+  n358 --> n300
+  n358 --> n105
+  n358 --> n357
+  n358 --> n215
+  n359 --> n211
+  n361 --> n321
+  n367 --> n311
   classDef head fill:#e3eefc,stroke:#2b6cb0,stroke-width:2px,color:#0f2747,font-weight:bold
   classDef lemma fill:#ffffff,stroke:#8a94a6,color:#1f2937
   classDef other fill:#f4f4f5,stroke:#a1a1aa,stroke-dasharray:4 3,color:#3f3f46
