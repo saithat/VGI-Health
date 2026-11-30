@@ -36,7 +36,8 @@ def gTwo : Goals := deriveGoals spec facts user .W1 { orders := [amox, warf] } [
 #guard gAmox.expectedAcks == [("drugAllergy", "amoxicillin@3")]
 -- Two orders: per-line drug and dose, plus a cosign (warfarin is high-alert).
 #guard (gTwo.values.filter (·.element == "dose")).map (·.slot?) == [some 0, some 1]
-#guard (gTwo.values.find? (·.element == "cosigner")).bind (·.value?) == some (.user "u1-second")
+-- The cosigner is another physician on the staff directory.
+#guard (gTwo.values.find? (·.element == "cosigner")).bind (·.value?) == some (.user "u2")
 -- No goal commit for a workflow the spec lacks: reported as a problem.
 #guard (deriveGoals spec facts user .W7 { refill? := some "approve" } [] none).problems.length == 1
 -- A weight recorded in lb becomes the converted kg value (154.0 lb ↦ 69.9 kg).

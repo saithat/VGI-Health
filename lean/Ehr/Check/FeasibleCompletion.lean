@@ -39,7 +39,7 @@ def CommitsStayReachableWhereCanonical (ep : Episode) (canonical : Program)
 **Property 6 (canonical-witness form, option B).** Implied by
 `CompletableWhereFeasible` whenever `canonical.role = prog.role`. -/
 def CompletableWhereCanonical (spec : Spec) (canonical prog : Program) : Prop :=
-  ∀ facts user, user.role = prog.role → RecordAllowsScans spec facts →
+  ∀ facts user, user.role = prog.role → RecordAllowsEntries spec facts user →
     CommitsStayReachableWhereCanonical ⟨spec, prog, facts, user⟩ canonical
       (requiredCommitsFor spec canonical prog facts user)
 
@@ -75,7 +75,7 @@ witness in `CompletableWhereFeasible` to programs accepted by
 `check spec none p p = .ok`, ruling out witness programs that complete a task
 only by violating another accepted-program rule (such as `WritesOnly`). -/
 def CompletableWhereAcceptedFeasible (spec : Spec) (canonical prog : Program) : Prop :=
-  ∀ facts user, user.role = prog.role → RecordAllowsScans spec facts →
+  ∀ facts user, user.role = prog.role → RecordAllowsEntries spec facts user →
     CommitsStayReachableWhereAcceptedFeasible ⟨spec, prog, facts, user⟩
       (requiredCommitsFor spec canonical prog facts user)
 
@@ -335,11 +335,11 @@ feasible at some clock. -/
 theorem CompletionModel.accepted_completableWhereFeasible [DecidableEq α]
     (sp : Spec) (can p : Program)
     (model : Facts → User → CommitId → Ehr.Sim.Certificate.Graph α ε)
-    (abstraction : ∀ facts user, user.role = p.role → RecordAllowsScans sp facts →
+    (abstraction : ∀ facts user, user.role = p.role → RecordAllowsEntries sp facts user →
       ∀ c ∈ requiredCommitsFor sp can p facts user,
         (∃ clock, CommitFeasible sp facts user clock c) →
         CompletionModel.EpisodeAbstraction ⟨sp, p, facts, user⟩ c (model facts user c))
-    (certificates : ∀ facts user, user.role = p.role → RecordAllowsScans sp facts →
+    (certificates : ∀ facts user, user.role = p.role → RecordAllowsEntries sp facts user →
       ∀ c, c ∈ requiredCommitsFor sp can p facts user →
         (∃ clock, CommitFeasible sp facts user clock c) → CompletionModel.Candidate α)
     (accepted : ∀ facts user role scans c required feasible,

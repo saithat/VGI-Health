@@ -8,7 +8,8 @@ export const user = u => ({ user: { u } });
 export const facts = overrides => ({ patientId: 'heldout-A', identity: { initials: 'HA', sex: 'F', ageYears: 42 },
   allergyVersion: 3, allergyClasses: [], medsVersion: 4, notesVersion: 2, historyVersion: 1,
   currentMedClasses: [], weightToday: [700, 'kg'], careGaps: [], abnormalResult: false,
-  now: 20000, receipts: [], record: [['appointmentReason', 'Held-out visit'], ['preferredPharmacy', 'community']], ...overrides });
+  now: 20000, receipts: [], record: [['appointmentReason', 'Held-out visit'], ['preferredPharmacy', 'community']],
+  staff: [{ id: 'heldout-second-nurse', role: 'rn' }], ...overrides });
 
 export const orderLine = ['drug', 'dose', 'doseUnit', 'route', 'freq', 'duration', 'quantity', 'refills',
   'indication', 'pharmacy', 'substitution', 'prn', 'orderDiagnosis'];

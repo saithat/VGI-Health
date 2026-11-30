@@ -149,11 +149,13 @@ for (const [element, wrong] of [['wristbandScan', 'heldout-B'], ['medScan', 'amo
     prepare(d, ctx); d.finish('administerMed'); return { d, observed: 'Wrong scan refused; correct wristband and medication scans completed' };
   });
 }
-add('cosign.same-user', 'Hospital high-alert double check', 'Same nurse refused; different nurse succeeds', t => supports(t, 'administerMed'), f => {
+add('cosign.same-user', 'Hospital high-alert double check', 'Same nurse, an unlisted user and an empty name refused; a listed second nurse succeeds', t => supports(t, 'administerMed'), f => {
   const ctx = context('administerMed'), d = f.driver(ctx);
-  const r = d.enter('highAlertCosign', user(d.input.user.id), { refusal: true });
-  assert(r?.blocked && !d.capture('highAlertCosign'), 'Same-user double check accepted');
-  prepare(d, ctx); d.finish('administerMed'); return { d, observed: 'Same-user cosign refused; second user completed' };
+  for (const name of [d.input.user.id, 'unlisted-nurse', '']) {
+    const r = d.enter('highAlertCosign', user(name), { refusal: true });
+    assert(r?.blocked && !d.capture('highAlertCosign'), `Double check accepted for ${JSON.stringify(name)}`);
+  }
+  prepare(d, ctx); d.finish('administerMed'); return { d, observed: 'Same-user, unlisted and empty cosigns refused; listed second nurse completed' };
 });
 
 add('weight.lb', 'Hospital kg-only weight', 'Pounds never satisfy signing; re-entry in kg completes', t => supports(t, 'signOrders'), f => {

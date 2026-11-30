@@ -78,11 +78,15 @@ theorem not_completable : ¬ Completable spec program program := by
   let user := Ehr.Examples.Tiny.user
   let ep : Episode := ⟨spec, program, facts, user⟩
   have required : "recordReview" ∈ requiredCommitsFor spec program program facts user := by decide
-  obtain ⟨es, done⟩ := complete facts user rfl (by
+  obtain ⟨es, done⟩ := complete facts user rfl ⟨by
     rintro ⟨el, hel, hk⟩
     simp [spec, Scalar.spec, Scalar.element] at hel
     subst el
-    contradiction) ep.start .start "recordReview" required (never_commits facts user _ .start)
+    contradiction, by
+    rintro ⟨el, hel, hk⟩
+    simp [spec, Scalar.spec, Scalar.element] at hel
+    subst el
+    contradiction⟩ ep.start .start "recordReview" required (never_commits facts user _ .start)
   exact never_commits facts user _ (after_reachable ep ep.start .start es) done
 
 /-! Dependency checks cover missing, hidden and mismatched-slot drug fields. -/

@@ -350,15 +350,28 @@ theorem T0_entry_values (sp : Spec) (prog : Program) (facts : Facts) (user : Use
     T0_entry_values_allowed sp prog facts user actor s e c hnew hafter rq hrq hc hper hwhen el hel
   exact ⟨x, hx, he, hconf, hhum, hunit⟩
 
-/-- A value that satisfies a cosign requirement names a different user. -/
-theorem valueSatisfies_cosign (facts : Facts) (user : User) (v : Value)
-    (h : valueSatisfies facts user .cosign v = true) : ∃ u, v = .user u ∧ u ≠ user.id := by
+/-- New specification for owner review (2026-11-30). A value that satisfies a
+cosign requirement names a non-empty user, other than the signed-in user, who is
+on the staff directory with the signed-in user's role. -/
+theorem valueSatisfies_cosign_staff (facts : Facts) (user : User) (v : Value)
+    (h : valueSatisfies facts user .cosign v = true) :
+    ∃ u, v = .user u ∧ u ≠ "" ∧ u ≠ user.id ∧
+      ({ id := u, role := user.role } : User) ∈ facts.staff?.getD [] := by
   cases v with
   | user u =>
     simp only [valueSatisfies, valueAccepted, Bool.and_eq_true, Bool.not_eq_true',
-      bne_iff_ne, ne_eq] at h
-    exact ⟨u, rfl, h.1.2⟩
+      bne_iff_ne, ne_eq, List.contains_iff_mem] at h
+    refine ⟨u, rfl, ?_, ?_, ?_⟩
+    · intro e; simp [e] at h
+    · exact h.1.1.2
+    · exact h.1.2
   | _ => simp [valueSatisfies, valueAccepted] at h
+
+/-- A value that satisfies a cosign requirement names a different user. -/
+theorem valueSatisfies_cosign (facts : Facts) (user : User) (v : Value)
+    (h : valueSatisfies facts user .cosign v = true) : ∃ u, v = .user u ∧ u ≠ user.id :=
+  let ⟨u, hv, _, other, _⟩ := valueSatisfies_cosign_staff facts user v h
+  ⟨u, hv, other⟩
 
 /-- **T3 (double check).** If a step adds commit `c`, then for every entry
 requirement of `c` on a cosign element that is not per order line and applies,
@@ -383,6 +396,32 @@ theorem T3_cosign_distinct (sp : Spec) (prog : Program) (facts : Facts) (user : 
     · rw [hnh] at h; exact absurd h (by decide)
     · exact h
   · rw [hk] at hval; exact valueSatisfies_cosign facts user x.value hval
+
+/-- **T3 (double check by authorized staff).** New specification for owner
+review (2026-11-30). If a step adds commit `c`, then every applicable,
+not-per-order-line cosign requirement of `c` was met by a human-entered value
+naming a non-empty user, other than the signed-in user, who is on the staff
+directory with the signed-in user's role. -/
+theorem T3_cosign_on_staff (sp : Spec) (prog : Program) (facts : Facts) (user : User)
+    (actor : Actor) (s : State) (e : Event) (c : CommitId)
+    (hnew : c ∉ s.commits) (hafter : c ∈ (step sp prog facts user actor s e).1.commits)
+    (rq : EntryReq) (hrq : rq ∈ sp.entries) (hc : rq.commit = c)
+    (hper : rq.perOrderLine = false) (hwhen : whenHolds facts s rq.when = true)
+    (el : ElementSpec) (hel : sp.element? rq.element = some el) (hk : el.kind = .cosign) :
+    ∃ x ∈ s.captured, x.element = el.id ∧ x.byHuman = true ∧
+      ∃ u, x.value = .user u ∧ u ≠ "" ∧ u ≠ user.id ∧
+        ({ id := u, role := user.role } : User) ∈ facts.staff?.getD [] := by
+  have hg := T0_commit_needs_guard sp prog facts user actor s e c hnew hafter
+  have hent := ((commitGuard_iff sp prog facts user s c).1 hg).2.1 rq hrq hc
+  obtain ⟨x, hx, hxe, hsat⟩ := entryMet_witness sp facts user s rq el hel hper hwhen hent
+  simp only [capturedSatisfies, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at hsat
+  obtain ⟨⟨_, hval⟩, hhum⟩ := hsat
+  have hnh : needsHuman el = true := by simp [needsHuman, hk]
+  refine ⟨x, hx, hxe, ?_, ?_⟩
+  · rcases hhum with h | h
+    · rw [hnh] at h; exact absurd h (by decide)
+    · exact h
+  · rw [hk] at hval; exact valueSatisfies_cosign_staff facts user x.value hval
 
 /-! ## The hypotheses are satisfiable
 

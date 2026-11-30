@@ -506,7 +506,7 @@ def rejectReason (el : ElementSpec) (v : Value) : String :=
   match el.kind, v with
   | .medicationDose, _ | .coded "dose-unit", _ => "dose unit must match the selected formulary drug"
   | .identity, .text _ => s!"identity mismatch: {el.id}"
-  | .cosign, .user _ => s!"cosign must be a different user: {el.id}"
+  | .cosign, .user _ => s!"cosign must name another staff member with the signer's role: {el.id}"
   | .scan t, .code _ => s!"scan does not match {t}: {el.id}"
   | _, _ => s!"invalid value for {el.id}"
 

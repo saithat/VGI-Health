@@ -220,6 +220,19 @@ needs a medication to give. -/
 def RecordAllowsScans (spec : Spec) (facts : Facts) : Prop :=
   (∃ el ∈ spec.elements, el.kind = .scan "medication") → facts.medToGive?.isSome
 
+/-- New specification for owner review (2026-11-30). A cosign is possible at
+all: when the spec has a cosign element, the staff directory names someone
+other than the user, with the user's role. Without one, a cosigned commit stays
+a hard stop, as intended. -/
+def RecordAllowsCosign (spec : Spec) (facts : Facts) (user : User) : Prop :=
+  (∃ el ∈ spec.elements, el.kind = .cosign) →
+    ∃ u ∈ facts.staff?.getD [], u.role = user.role ∧ u.id ≠ user.id ∧ u.id ≠ ""
+
+/-- New specification for owner review (2026-11-30): the record admits every
+human entry the spec can require (`RecordAllowsScans` and `RecordAllowsCosign`). -/
+def RecordAllowsEntries (spec : Spec) (facts : Facts) (user : User) : Prop :=
+  RecordAllowsScans spec facts ∧ RecordAllowsCosign spec facts user
+
 /-- From every reachable state, each required commit not yet done can still
 be done by the human, with some list of events. The hard stop never leaves
 the user stuck. -/
@@ -233,14 +246,14 @@ every reachable state: the user can always enter what is required, see what
 must be reviewed (or enter its waiver), and acknowledge alerts. Needs the
 checker. -/
 def Completable (spec : Spec) (canonical prog : Program) : Prop :=
-  ∀ facts user, user.role = prog.role → RecordAllowsScans spec facts →
+  ∀ facts user, user.role = prog.role → RecordAllowsEntries spec facts user →
     CommitsStayReachable ⟨spec, prog, facts, user⟩ (requiredCommitsFor spec canonical prog facts user)
 
 /-- New specification for owner review.
 Commit `c` is feasible under `spec` for `(facts, user)` at `clock`: some
 program `p` for `user.role` lets the human perform `c` from `p`'s initial state
 with the clock set to `clock`. Sub-choice defaults: fresh-session premise from
-`start` with `clock := clock`, `RecordAllowsScans` retained on the outer
+`start` with `clock := clock`, `RecordAllowsEntries` retained on the outer
 property, and an unconstrained witness program `p` (see
 `AcceptedCommitFeasible` in `Ehr.Check` for the checker-accepted witness
 restriction). -/
@@ -264,7 +277,7 @@ def CommitsStayReachableWhereFeasible (ep : Episode) (commits : List CommitId) :
 allowed to perform the commit in that encounter, whenever the commit is
 feasible under `spec` at the current clock, it stays reachable from every
 reachable state of `prog`. Sub-choice defaults: fresh-session feasibility
-premise from `start` with `clock := s.clock`, `RecordAllowsScans` retained, and
+premise from `start` with `clock := s.clock`, `RecordAllowsEntries` retained, and
 an unconstrained witness program in `CommitFeasible` (restricted to checker-
 accepted witnesses in `CompletableWhereAcceptedFeasible`). Keeps the canonical
 required-commit set `requiredCommitsFor spec canonical prog facts user` with a
@@ -272,7 +285,7 @@ note because `CommitSpec` has no workflow or persona scope (`W1`–`W7`,
 `P1`–`P5`) to distinguish persona projections from full-role programs; see
 `CompletableWhereFeasibleSpec` for the canonical-free spec-derived variant. -/
 def CompletableWhereFeasible (spec : Spec) (canonical prog : Program) : Prop :=
-  ∀ facts user, user.role = prog.role → RecordAllowsScans spec facts →
+  ∀ facts user, user.role = prog.role → RecordAllowsEntries spec facts user →
     CommitsStayReachableWhereFeasible ⟨spec, prog, facts, user⟩
       (requiredCommitsFor spec canonical prog facts user)
 
@@ -284,7 +297,7 @@ without referencing `canonical`. Implies `CompletableWhereFeasible` for every
 `FixedLine.spec`), but is strictly stronger when `spec` declares role-permitted
 commits for workflows outside a persona program's scope. -/
 def CompletableWhereFeasibleSpec (spec : Spec) (prog : Program) : Prop :=
-  ∀ facts user, user.role = prog.role → RecordAllowsScans spec facts →
+  ∀ facts user, user.role = prog.role → RecordAllowsEntries spec facts user →
     CommitsStayReachableWhereFeasible ⟨spec, prog, facts, user⟩
       (specRequiredCommitsFor spec prog.role facts user)
 

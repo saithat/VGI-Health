@@ -219,7 +219,8 @@ responsible/covering user ID, which is stricter than a role check.
 | Headline theorem(s) | Guarantee and scope |
 |---|---|
 | `T0`, `T2` | Every program/record/event sequence: no sign without required confirmed entries, human provenance and declared units, valid reviews/receipts, interruptive-alert acknowledgments and an allowed role. |
-| `T3`, `T6` | Macros/prefills cannot sign, acknowledge, create receipts or supply human-only values; cosigning names a second human. |
+| `T3`, `T6` | Macros/prefills cannot sign, acknowledge, create receipts or supply human-only values; cosigning names a second human on the staff directory with the signer's role. |
+| `T12` | Every active allergy or medication in the chart whose code matches a formulary drug's RxNorm codes reaches the alert facts as that drug's class, whatever its display text. Off-formulary drugs still contribute no class. |
 | `A2`, `A4`; `D1`–`D6` | Alert conditions/passivity and the rendered banner, required reviews, honest buttons and modal alerts are preserved. |
 | `accepted_*` | Checker acceptance implies 11 of 12 screen properties for all patients and reachable states. Property 6 (completion) is proved only for restricted families. For the V1–V3 rule sets `Completable` is false as defined: it ranges over records with no trusted payload, where no program can commit (`v1_payload_domain_not_satisfies`, `EhrHeavy`). A [feasibility premise (`CompletableWhereFeasible`)](docs/design/property6-record-domain.md) excludes missing-payload records (`missing_payload_not_commitFeasible`) and carries over all restricted-family proofs (`completable_imp_completableWhereFeasible`), while static acceptance under V1–V3 still permits a reachable cross-field validation trap (`v1_v2_v3_not_acceptedCompletableWhereFeasible`). |
 | Multi-actor safety | Bed exclusivity, at-most-once doses and critical-result resolution or escalation by deadline in the Lean reducers/models. |

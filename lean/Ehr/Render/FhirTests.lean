@@ -392,4 +392,32 @@ def socialConditionExample : Json := json r#"{"resourceType":"Condition","code":
 #guard (historyRows [socialConditionExample]).any (·.kind == "Social history")
 #guard !isSocialCondition (json r#"{"resourceType":"Condition","code":{"coding":[{"system":"http://hl7.org/fhir/sid/icd-10-cm","code":"F43.9","display":"Stress reaction"}]}}"#)
 
+/-! Staff directory: active roles of present, active Practitioners, local codes only. -/
+def staffRole (id practitioner code : String) (active := true) (system := staffRoleSystem) : Json :=
+  Json.mkObj [("resourceType", "PractitionerRole"), ("id", Json.str id), ("active", Json.bool active),
+    ("practitioner", Json.mkObj [("reference", Json.str s!"Practitioner/{practitioner}")]),
+    ("code", Json.arr #[Json.mkObj [("coding", Json.arr #[Json.mkObj [("system", Json.str system), ("code", Json.str code)]])]])]
+def staffPractitioner (id : String) (active := true) : Json :=
+  Json.mkObj [("resourceType", "Practitioner"), ("id", Json.str id), ("active", Json.bool active)]
+#guard staffOf [staffPractitioner "rn1", staffPractitioner "rn2", staffRole "r1" "rn1" "rn", staffRole "r2" "rn2" "rn"] ==
+  [{ id := "rn1", role := .rn }, { id := "rn2", role := .rn }]
+-- An inactive role, an inactive or missing Practitioner, or another code system adds no one.
+#guard staffOf [staffPractitioner "rn1", staffRole "r1" "rn1" "rn" (active := false)] == []
+#guard staffOf [staffPractitioner "rn1" (active := false), staffRole "r1" "rn1" "rn"] == []
+#guard staffOf [staffRole "r1" "absent" "rn"] == []
+#guard staffOf [staffPractitioner "rn1", staffRole "r1" "rn1" "nurse" (system := "http://terminology.hl7.org/CodeSystem/practitioner-role")] == []
+
+/-! Coded drugs: a code-only allergy, an RxNorm code in a later coding, and a
+coded medication whose text names another drug. -/
+def rxCoding (code : String) (system := rxnormSystem) : Json :=
+  Json.mkObj [("system", Json.str system), ("code", Json.str code)]
+def codedAllergy (codings : List Json) : Json :=
+  Json.mkObj [("resourceType", "AllergyIntolerance"), ("code", Json.mkObj [("coding", Json.arr codings.toArray)])]
+#guard (allergyClassesOf (codedAllergy [rxCoding "723"])).contains "penicillin"
+#guard (allergyClassesOf (codedAllergy [rxCoding "91936005" "http://snomed.info/sct", rxCoding "723"])).contains "penicillin"
+-- A matching number under another system in a later coding is not RxNorm.
+#guard !(allergyClassesOf (codedAllergy [rxCoding "1" "http://snomed.info/sct", rxCoding "723" "http://snomed.info/sct"])).contains "penicillin"
+#guard medDrug (Json.mkObj [("resourceType", "MedicationRequest"),
+  ("medicationCodeableConcept", Json.mkObj [("text", "warfarin 5 mg"), ("coding", Json.arr #[rxCoding "723"])])]) == "amoxicillin"
+
 end Ehr.Render.Tests

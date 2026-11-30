@@ -36,7 +36,8 @@ def child : Facts := { adult with
 /-- Surgical / ED episode at 70 kg. -/
 def hospital : Facts := { adult with
   weightToday? := some (700, .kg)
-  currentMedClasses := [], careGaps := [] }
+  currentMedClasses := [], careGaps := []
+  staff? := some [{ id := "nurse1", role := .rn }, { id := "nurse2", role := .rn }] }
 /-- Pre-op context scopes consent, H&P and anticoagulant requirements. -/
 def preOpFacts : Facts := { hospital with encounterKind? := some "preop" }
 /-- Run actual human events from init. -/

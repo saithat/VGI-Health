@@ -208,8 +208,15 @@ def atSignWarfarin : State := run s0 (toSign "warfarin" 30 ++ [.selectTab "signT
 
 #guard reason (stepH atSignWarfarin (.click "signButton")).2 == "entry required: cosigner"
 #guard reason (stepH atSignWarfarin (.enter "cosignField" (.user "u1"))).2 ==
-  "cosign must be a different user: cosigner"
+  "cosign must name another staff member with the signer's role: cosigner"
 #guard (stepH atSignWarfarin (.enter "cosignField" (.user "u2"))).2 == .ok
+-- Not on the staff directory, or on it with another role: refused.
+#guard reason (stepH atSignWarfarin (.enter "cosignField" (.user "u3"))).2 ==
+  "cosign must name another staff member with the signer's role: cosigner"
+#guard reason (stepH atSignWarfarin (.enter "cosignField" (.user "n1"))).2 ==
+  "cosign must name another staff member with the signer's role: cosigner"
+#guard reason (stepH atSignWarfarin (.enter "cosignField" (.user ""))).2 ==
+  "cosign must name another staff member with the signer's role: cosigner"
 #guard (stepH (run atSignWarfarin [.enter "cosignField" (.user "u2")]) (.click "signButton")).2 == .ok
 
 /-! ## Other checks -/

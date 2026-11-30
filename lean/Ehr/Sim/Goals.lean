@@ -42,8 +42,13 @@ structure Goals where
 
 /-! ## Values derived from choices and facts -/
 
-/-- The user ID a second clinician types for a cosign (differs from `user`). -/
-def secondUser (user : User) : UserId := user.id ++ "-second"
+/-- The user ID a second clinician types for a cosign: a staff member with the
+user's role other than the user. With none on the directory the typed ID is not
+on staff and the interpreter refuses it, so the cosigned commit stays blocked. -/
+def secondUser (facts : Facts) (user : User) : UserId :=
+  match (facts.staff?.getD []).find? (fun u => u.role == user.role && u.id != user.id && !u.id.isEmpty) with
+  | some u => u.id
+  | none => user.id ++ "-second"
 
 /-- A decimal string for tenths (`725` ↦ `"72.5"`, `5000` ↦ `"500"`). -/
 def tenthsText (t : Nat) : String :=
@@ -146,7 +151,7 @@ def taskValue (facts : Facts) (user : User) (choices : TaskChoices) (med? : Opti
     if t == "wristband" then some (.code facts.patientId)
     else if t == "medication" then facts.medToGive?.map .code
     else some (.code t)
-  | .cosign => some (.user (secondUser user))
+  | .cosign => some (.user (secondUser facts user))
   | .flag => some (.flag true)
   | _ =>
     if el.id == weightElement || el.id == "dosingWeight" then weightKgGoal facts
@@ -182,7 +187,7 @@ def placeholder (facts : Facts) (user : User) : ValueKind → Value
   | .flag => .flag true
   | .identity => .text (identityText facts.identity)
   | .scan t => .code (if t == "wristband" then facts.patientId else (facts.medToGive?.getD t))
-  | .cosign => .user (secondUser user)
+  | .cosign => .user (secondUser facts user)
 
 /-- The value a goal asks for, or the placeholder. -/
 def goalValue (sp : Spec) (facts : Facts) (user : User) (g : ValueGoal) : Value :=

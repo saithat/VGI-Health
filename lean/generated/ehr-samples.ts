@@ -390,6 +390,10 @@ export const validationExamples: Validation[] = ["isoDate",
 export const minorPredicate: ClinicalPredicate = {"ageBetween": {"minYears": 0, "maxYears": 17}};
 
 export const minorFacts: Facts = {"weightToday": [200, "kg"],
+ "staff":
+ [{"role": "physician", "id": "u1"},
+  {"role": "physician", "id": "u2"},
+  {"role": "rn", "id": "n1"}],
  "record": [],
  "receipts": [],
  "patientId": "pt-1",
@@ -456,6 +460,10 @@ export const temporalRequirement: TemporalReq = {"subject": {"event": "assessmen
  "anchor": {"event": "procedure-start", "artifactKey": "procedure"}};
 
 export const temporalFacts: Facts = {"weightToday": [200, "kg"],
+ "staff":
+ [{"role": "physician", "id": "u1"},
+  {"role": "physician", "id": "u2"},
+  {"role": "rn", "id": "n1"}],
  "record": [],
  "receipts": [],
  "patientId": "pt-1",
@@ -1018,6 +1026,10 @@ export const sampleRenderInput: RenderInput = {"user": {"role": "physician", "id
   "id": "tiny"},
  "facts":
  {"weightToday": [200, "kg"],
+  "staff":
+  [{"role": "physician", "id": "u1"},
+   {"role": "physician", "id": "u2"},
+   {"role": "rn", "id": "n1"}],
   "record": [],
   "receipts": [],
   "patientId": "pt-1",
@@ -1072,6 +1084,10 @@ export const sampleFactsContext: FactsContext = {"today": "2026-10-31",
 
 export const sampleFactsOutput: FactsOutput = {"facts":
  {"weightToday": [200, "kg"],
+  "staff":
+  [{"role": "physician", "id": "u1"},
+   {"role": "physician", "id": "u2"},
+   {"role": "rn", "id": "n1"}],
   "record": [],
   "receipts": [],
   "patientId": "pt-1",
@@ -1434,6 +1450,10 @@ export const tinyProgram: Program = {"version": 1,
  "id": "tiny"};
 
 export const tinyFacts: Facts = {"weightToday": [200, "kg"],
+ "staff":
+ [{"role": "physician", "id": "u1"},
+  {"role": "physician", "id": "u2"},
+  {"role": "rn", "id": "n1"}],
  "record": [],
  "receipts": [],
  "patientId": "pt-1",
@@ -2752,6 +2772,10 @@ export const tinyBatchCase: BatchCase = {"user": {"role": "physician", "id": "u1
   "id": "tiny"},
  "facts":
  {"weightToday": [200, "kg"],
+  "staff":
+  [{"role": "physician", "id": "u1"},
+   {"role": "physician", "id": "u2"},
+   {"role": "rn", "id": "n1"}],
   "record": [],
   "receipts": [],
   "patientId": "pt-1",

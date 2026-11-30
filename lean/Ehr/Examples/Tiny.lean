@@ -169,6 +169,8 @@ def facts : Facts where
   careGaps := ["colorectalScreening"]
   abnormalResult := false
   now := 600
+  staff? := some [{ id := "u1", role := .physician }, { id := "u2", role := .physician },
+    { id := "n1", role := .rn }]
 
 /-- The signed-in physician. -/
 def user : User := { id := "u1", role := .physician }

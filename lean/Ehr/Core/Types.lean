@@ -858,6 +858,12 @@ structure InteractionEvidence where
   severity : InteractionSeverity
   deriving DecidableEq, Repr, Inhabited
 
+/-- The signed-in user. -/
+structure User where
+  id : UserId
+  role : Role
+  deriving DecidableEq, Repr, Inhabited
+
 /-- The few facts from the patient record the spec needs. -/
 structure Facts where
   patientId : String
@@ -903,6 +909,11 @@ structure Facts where
   patientDirectory? : Option PatientDirectory := none
   interactions? : Option (List InteractionEvidence) := none
   criticalResults? : Option (List Multi.Critical.Ticket) := none
+  /-- New specification for owner review (2026-11-30): the hospital's staff
+  directory, user ID and role, from the chart's Practitioner and
+  PractitionerRole records. A cosign must name someone on it. Absent or empty,
+  no cosign is accepted. -/
+  staff? : Option (List User) := none
   deriving DecidableEq, Repr, Inhabited
 
 /-! ## Interpreter state and events -/
@@ -937,12 +948,6 @@ structure Captured where
   provenance? : Option String := none
   /-- New specification for owner review: trusted entry time; absent in legacy captures. -/
   enteredAt? : Option Int := none
-  deriving DecidableEq, Repr, Inhabited
-
-/-- The signed-in user. -/
-structure User where
-  id : UserId
-  role : Role
   deriving DecidableEq, Repr, Inhabited
 
 /-- Draft action text for one critical result, separate from clinical captures.

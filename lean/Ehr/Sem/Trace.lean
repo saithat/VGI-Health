@@ -12,7 +12,7 @@ def HumanTrace (ep : Props.Episode) (s t : State) (steps : Nat) : Prop :=
 /-- Completion has an explicit finite event bound for each reachable obligation.
 This does not invent a uniform bound or assert physical action exposure. -/
 def Completable (spec : Spec) (canonical prog : Program) : Prop :=
-  ∀ facts user, user.role = prog.role → Props.RecordAllowsScans spec facts →
+  ∀ facts user, user.role = prog.role → Props.RecordAllowsEntries spec facts user →
     let ep : Props.Episode := ⟨spec, prog, facts, user⟩
     Props.Always ep fun s => ∀ c ∈ Props.requiredCommitsFor spec canonical prog facts user,
       c ∉ s.commits → ∃ steps t, HumanTrace ep s t steps ∧ c ∈ t.commits

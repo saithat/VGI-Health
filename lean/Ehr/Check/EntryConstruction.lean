@@ -65,7 +65,7 @@ theorem human_entry_exists (sp : Spec) (p : Program) (facts : Facts) (user : Use
     (role : user.role ∈ el.enteredBy) (noValidation : el.validation? = none)
     (nonDose : el.kind ≠ .medicationDose)
     (nonSelector : el.id ≠ "doseUnit" ∨ el.kind ≠ .coded "dose-unit")
-    (scans : RecordAllowsScans sp facts) :
+    (scans : RecordAllowsEntries sp facts user) :
     ∃ value : Value, (step sp p facts user .human s (.enter comp.id value)).2 = .ok := by
   have member : el ∈ sp.elements := List.mem_of_find?_eq_some decl
   obtain ⟨value, hv⟩ := declared_value_witness sp facts user scans el member

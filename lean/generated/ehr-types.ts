@@ -1150,6 +1150,14 @@ export interface InteractionEvidence {
 }
 
 /**
+ * The signed-in user.
+ */
+export interface User {
+  id: UserId;
+  role: Role;
+}
+
+/**
  * The few facts from the patient record the spec needs.
  */
 export interface Facts {
@@ -1218,6 +1226,13 @@ export interface Facts {
   patientDirectory?: PatientDirectory;
   interactions?: InteractionEvidence[];
   criticalResults?: Ticket[];
+  /**
+   * New specification for owner review (2026-11-30): the hospital's staff
+   * directory, user ID and role, from the chart's Practitioner and
+   * PractitionerRole records. A cosign must name someone on it. Absent or empty,
+   * no cosign is accepted.
+   */
+  staff?: User[];
 }
 
 /**
@@ -1264,14 +1279,6 @@ export interface Captured {
    * New specification for owner review: trusted entry time; absent in legacy captures.
    */
   enteredAt?: number;
-}
-
-/**
- * The signed-in user.
- */
-export interface User {
-  id: UserId;
-  role: Role;
 }
 
 /**

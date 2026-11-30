@@ -21,6 +21,7 @@ def facts (cm : CommitId) : Facts where
   now := 20000
   medToGive? := if cm == "administerMed" then some "morphine" else none
   record := [("appointmentReason", "Held-out visit"), ("preferredPharmacy", "community")]
+  staff? := some [{ id := "heldout-second-nurse", role := .rn }]
 
 /-- New specification for owner review. Selection adds the suite's one-patient
 directory and source binding, leaving clinical data intact. -/

@@ -147,6 +147,14 @@ def loadClinical (root world : System.FilePath) (schedule : DaySchedule) : IO (L
       pure (Render.Fhir.bundleResources (← readJson contextPath)) else pure []
   let directoryContext : Render.FactsContext := { today := (schedule.sourceDates?.getD []).lookup schedule.day |>.getD (dateOf schedule.day), now := 0, record := [("viewerPersona", schedule.persona)] }
   let directory := Render.Fhir.patientDirectory directoryContext directoryResources
+  -- The simulated user is the persona; its own Practitioner record is that user.
+  let selfIds := (Render.Fhir.ofType "Practitioner" directoryResources).filterMap fun pr =>
+    if (Render.Fhir.arr pr "identifier").any (fun i =>
+        Render.Fhir.str i "system" == "https://vgi-health.example/fhir/sid/persona" &&
+        Render.Fhir.str i "value" == schedule.persona)
+    then some (Render.Fhir.str pr "id") else none
+  let asUser := fun (u : User) => if selfIds.contains u.id then { u with id := schedule.persona } else u
+  let directoryStaff := Render.Fhir.staffOf directoryResources
   let mut extras : List (String × List Json) := []
   let mut out := []
   for task in schedule.tasks do
@@ -188,7 +196,9 @@ def loadClinical (root world : System.FilePath) (schedule : DaySchedule) : IO (L
     let choice := (identities.find? (·.id == choice.id)).getD choice
     let choices := directory.patients ++ (if directory.patients.any (·.id == choice.id) then [] else [choice])
     let directory := { directory with patients := choices }
-    out := out ++ [(task.id, ({ f with sourcePatientId? := some choice.id, patientDirectory? := some directory }, display))]
+    let staff : List User := (((f.staff?.getD []) ++ directoryStaff).map asUser).eraseDups
+    let f := { f with sourcePatientId? := some choice.id, patientDirectory? := some directory }
+    out := out ++ [(task.id, ({ f with staff? := some staff }, display))]
   return out
 
 def loadFacts (root world : System.FilePath) (schedule : DaySchedule) : IO (List (String × Facts)) := do

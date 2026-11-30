@@ -74,10 +74,10 @@ cover every permitted patient/user and each required commit, including waits.
 No assumption of completability appears in the adapter interface. -/
 theorem accepted_completable [DecidableEq α] (sp : Spec) (can p : Program)
     (model : ∀ (facts : Facts) (user : User), CommitId → Graph α ε)
-    (abstraction : ∀ facts user, user.role = p.role → RecordAllowsScans sp facts →
+    (abstraction : ∀ facts user, user.role = p.role → RecordAllowsEntries sp facts user →
       ∀ c ∈ requiredCommitsFor sp can p facts user,
         EpisodeAbstraction ⟨sp, p, facts, user⟩ c (model facts user c))
-    (certificates : ∀ facts user, user.role = p.role → RecordAllowsScans sp facts →
+    (certificates : ∀ facts user, user.role = p.role → RecordAllowsEntries sp facts user →
       ∀ c, c ∈ requiredCommitsFor sp can p facts user → Candidate α)
     (accepted : ∀ facts user role scans c required,
       accept (model facts user c)

@@ -20,13 +20,15 @@ const RXNORM = { 'insulin glargine': '274783', 'insulin lispro': '86009', hepari
   acetaminophen: '161', ibuprofen: '5640', morphine: '7052', hydromorphone: '3423', oxycodone: '7804',
   'hydrocodone-acetaminophen': '214182', tramadol: '10689', ondansetron: '26225', albuterol: '435', lorazepam: '6470', alprazolam: '596' };
 const PERSONAS = {
-  P1: ['doctor', '207R00000X', 'Primary care'],
-  P2: ['doctor', '207P00000X', 'Emergency medicine'],
-  P3: ['nurse', '163W00000X', 'Inpatient nursing'],
-  RN2: ['nurse', '163W00000X', 'Second nurse'],
-  P4: ['nurse', '363LP0200X', 'Pediatric NP'],
-  P5: ['doctor', '208600000X', 'General surgery'],
+  P1: ['doctor', '207R00000X', 'Primary care', 'physician'],
+  P2: ['doctor', '207P00000X', 'Emergency medicine', 'physician'],
+  P3: ['nurse', '163W00000X', 'Inpatient nursing', 'rn'],
+  RN2: ['nurse', '163W00000X', 'Second nurse', 'rn'],
+  P4: ['nurse', '363LP0200X', 'Pediatric NP', 'np'],
+  P5: ['doctor', '208600000X', 'General surgery', 'surgeon'],
 };
+// Lean's staff directory (Render/Fhir.lean staffOf) reads this local clinical-role code.
+const CLINICAL_ROLE = 'https://vgi-health.example/fhir/CodeSystem/clinical-role';
 // Seeded resource types only. Patients and setup's Practitioners are deliberately not owned here.
 export const SEED_TYPES = ['Organization', 'Location', 'PractitionerRole', 'Appointment', 'Encounter',
   'MedicationRequest', 'Observation', 'DiagnosticReport', 'Task', 'ServiceRequest', 'Procedure',
@@ -173,9 +175,9 @@ export function buildResources(data, patients, practitioners) {
   const clinic = location('clinic', 'Adult and surgical clinic', 'wa');
   const peds = location('pediatrics', 'Pediatric clinic', 'wa');
   const roles = {};
-  for (const [p, [role, taxonomy, label]] of Object.entries(PERSONAS)) {
+  for (const [p, [role, taxonomy, label, clinical]] of Object.entries(PERSONAS)) {
     roles[p] = add(`role-${p}`, { resourceType: 'PractitionerRole', active: true, practitioner: practitioner(p),
-      organization: org, code: [concept('http://terminology.hl7.org/CodeSystem/practitioner-role', role)],
+      organization: org, code: [concept('http://terminology.hl7.org/CodeSystem/practitioner-role', role), concept(CLINICAL_ROLE, clinical)],
       specialty: [concept('http://nucc.org/provider-taxonomy', taxonomy, label)],
       location: p === 'P5' ? [clinic, or, ward, ed] : [p === 'P2' ? ed : p === 'P4' ? peds : p === 'P1' ? clinic : ward] }, `${p}-role`);
   }

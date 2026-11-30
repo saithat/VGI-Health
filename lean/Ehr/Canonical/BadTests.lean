@@ -121,7 +121,7 @@ def badCosign : State := run (adminPath "insulin lispro") (p := Bad.selfCosign)
   (f := adminFacts "insulin lispro") (u := nurse)).1.commits == []
 #guard reason (one badCosign (.enter "w4Admin.highAlertCosign" (.user "nurse1"))
   (p := Bad.selfCosign) (f := adminFacts "insulin lispro") (u := nurse)).2 ==
-  "cosign must be a different user: highAlertCosign"
+  "cosign must name another staff member with the signer's role: highAlertCosign"
 -- 6: yesterday's kg value is rejected generically by the declared record source.
 #guard !recordSourcesValid specV1 Bad.staleWeight
 #guard cap (run [.click "home.work.w5Rooming", .confirm "w5Rooming.weight"]

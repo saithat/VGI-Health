@@ -28,7 +28,8 @@ def correctionCases (sp : Spec) (p : Program) (cm : CommitId) : List Case := Id.
     finish i cm⟩ : Case)
   if cm == "administerMed" then
     return [wrong "wristbandScan" (.code "heldout-B"), wrong "medScan" (.code "amoxicillin"),
-      wrong "highAlertCosign" (.user p.owner)]
+      wrong "highAlertCosign" (.user p.owner), wrong "highAlertCosign" (.user "unlisted-nurse"),
+      wrong "highAlertCosign" (.user "")]
   if cm != "signOrders" then return []
   let mut cases := [wrong "patientIdReentry" (.text "WRONG/M/99")]
   let pre := {f with encounterKind? := some "preop"}

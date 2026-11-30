@@ -193,4 +193,42 @@ theorem T11_note (ctx : FactsContext) (b : Json) (f : Facts) (d : Display)
 
 #print axioms T11_note
 
+/-! ## T12: coded allergies and medications reach the facts (new specification
+for owner review, 2026-11-30) -/
+
+theorem factsOf_allergyClasses (ctx : FactsContext) (rs : List Json) (p : Json) :
+    (factsOf ctx rs p).allergyClasses = (baseFactsOf ctx rs p).allergyClasses := by simp [factsOf]
+
+/-- **T12 (allergy class).** Every active AllergyIntolerance in the chart whose
+code matches a formulary drug's RxNorm list (first coding, or any RxNorm coding)
+puts that drug's first class in `Facts.allergyClasses`, whatever its display text. -/
+theorem T12_allergy_class (ctx : FactsContext) (b : Json) (f : Facts) (d : Display)
+    (h : parseBundle ctx b = .ok (f, d)) (r : Json) (hr : r ∈ chartResourcesOfBundle b)
+    (ha : isAllergy r = true) (active : allergyActive r = true)
+    (drug : DrugInfo) (hd : drug ∈ formulary) (hcode : drugCodeMatches drug (field r "code") = true)
+    (cls : String) (hcls : drug.classes.head? = some cls) : cls ∈ f.allergyClasses := by
+  obtain ⟨p, rfl, _⟩ := parseBundle_eq ctx b f d h
+  rw [factsOf_allergyClasses]
+  simp only [baseFactsOf, List.mem_eraseDups, List.mem_flatMap, List.mem_filter]
+  refine ⟨r, ⟨⟨hr, ha⟩, active⟩, ?_⟩
+  simp only [allergyClassesOf, List.mem_append, List.mem_filterMap]
+  exact .inr ⟨drug, hd, by simp [hcode, hcls]⟩
+
+/-- **T12 (medication class).** Every active MedicationRequest in the chart
+whose medication code matches a formulary drug, the first such drug in the
+formulary, puts every class of that drug in `Facts.currentMedClasses`. -/
+theorem T12_med_class (ctx : FactsContext) (b : Json) (f : Facts) (d : Display)
+    (h : parseBundle ctx b = .ok (f, d)) (r : Json) (hr : r ∈ chartResourcesOfBundle b)
+    (hm : isMedRequest r = true) (active : medActive r = true) (drug : DrugInfo)
+    (hfirst : formulary.find? (fun x => drugCodeMatches x (field r "medicationCodeableConcept")) = some drug)
+    (cls : String) (hcls : cls ∈ drugClasses drug.name) : cls ∈ f.currentMedClasses := by
+  obtain ⟨p, rfl, _⟩ := parseBundle_eq ctx b f d h
+  rw [(chart_previews_preserve_clinical_facts ctx _ p).2.2.2.2.1]
+  simp only [baseFactsOf, List.mem_eraseDups, List.mem_flatMap, List.mem_filter]
+  refine ⟨r, ⟨⟨hr, hm⟩, active⟩, ?_⟩
+  simpa [medDrug, hfirst] using hcls
+
+#print axioms T12_allergy_class
+#print axioms T12_med_class
+
 end Ehr.Render.Fhir

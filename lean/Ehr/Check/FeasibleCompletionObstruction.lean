@@ -69,9 +69,10 @@ theorem unusedWorkflow_completable_not_completableWhereFeasibleSpec :
     unusedWorkflow_self_satisfies.2.2.2.2.2.1
   refine ⟨hcomp, completable_imp_completableWhereFeasible _ _ _ hcomp, ?_⟩
   intro hspec
-  have hscans : RecordAllowsScans unusedWorkflowSpec Ehr.Examples.Tiny.facts := by
-    intro ⟨el, hel, _⟩
-    simp [unusedWorkflowSpec, emptySpec] at hel
+  have hscans : RecordAllowsEntries unusedWorkflowSpec Ehr.Examples.Tiny.facts
+      Ehr.Examples.Tiny.user := by
+    refine ⟨fun ⟨el, hel, _⟩ => ?_, fun ⟨el, hel, _⟩ => ?_⟩ <;>
+      simp [unusedWorkflowSpec, emptySpec] at hel
   have hreq : "unused" ∈ specRequiredCommitsFor unusedWorkflowSpec emptyProgram.role
       Ehr.Examples.Tiny.facts Ehr.Examples.Tiny.user := by decide
   have hnot : "unused" ∉ (Episode.start ⟨unusedWorkflowSpec, emptyProgram,

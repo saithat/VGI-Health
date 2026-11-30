@@ -44,6 +44,16 @@ def firstCode (cc : Json) : String :=
   | c :: _ => str c "code"
   | [] => ""
 
+/-- The RxNorm code system URI. -/
+def rxnormSystem : String := "http://www.nlm.nih.gov/research/umls/rxnorm"
+
+/-- New specification for owner review (2026-11-30). A formulary drug matches a
+CodeableConcept when its RxNorm list has the first coding's code (any system, as
+before) or the code of any RxNorm coding. -/
+def drugCodeMatches (d : DrugInfo) (cc : Json) : Bool :=
+  d.rxnorm.contains (firstCode cc) ||
+    (codings cc).any fun c => str c "system" == rxnormSystem && d.rxnorm.contains (str c "code")
+
 /-- The CodeableConcept has a coding with this code. -/
 def hasCode (cc : Json) (code : String) : Bool :=
   (codings cc).any (fun c => str c "code" == code)
@@ -330,10 +340,9 @@ def containsStr (s key : String) : Bool :=
 class of a formulary drug named in the substance or matching its RxNorm code. -/
 def allergyClassesOf (r : Json) : List String :=
   let s := (ccText (field r "code")).toLower
-  let code := firstCode (field r "code")
   let fromTable := allergenClasses.filterMap fun (k, c) => if containsStr s k then some c else none
   let fromFormulary := formulary.filterMap fun d =>
-    if containsStr s d.name || d.rxnorm.contains code then d.classes.head? else none
+    if containsStr s d.name || drugCodeMatches d (field r "code") then d.classes.head? else none
   fromTable ++ fromFormulary
 
 /-! ## Medications (T11) -/
@@ -355,14 +364,17 @@ def medName (r : Json) : String :=
 /-- The first RxNorm-style code of the medication. -/
 def medCode (r : Json) : String := firstCode (field r "medicationCodeableConcept")
 
-/-- The formulary drug of a medication: the first whose name occurs in the
-medication's name or whose RxNorm list has the code (`""` if none). -/
+/-- The formulary drug of a medication: the first whose RxNorm list has one
+of the medication's codes, else the first whose name occurs in the medication's
+name (`""` if none). A coded drug is never displaced by a name match. -/
 def medDrug (r : Json) : String :=
   let n := (medName r).toLower
-  let c := medCode r
-  match formulary.find? (fun d => containsStr n d.name || d.rxnorm.contains c) with
+  let cc := field r "medicationCodeableConcept"
+  match formulary.find? (fun d => drugCodeMatches d cc) with
   | some d => d.name
-  | none => ""
+  | none => match formulary.find? (fun d => containsStr n d.name) with
+    | some d => d.name
+    | none => ""
 
 /-- Dosage instructions as text. -/
 def sigText (r : Json) : String :=
@@ -2272,6 +2284,32 @@ def surgicalPayloads (today : String) (rs : List Json) (p : Json) : List InfoPay
 def surgicalBindings (payloads : List InfoPayload) : List ArtifactBinding :=
   payloads.map fun p => { key := p.artifactKey, artifact := p.artifact, version := p.version }
 
+/-! ## Staff directory -/
+
+/-- The local code system naming the clinical roles Lean knows. -/
+def staffRoleSystem : String := "https://vgi-health.example/fhir/CodeSystem/clinical-role"
+
+/-- A role code from the local clinical-role system. -/
+def staffRole? (code : String) : Option Role :=
+  match code with
+  | "physician" => some .physician | "np" => some .np
+  | "rn" => some .rn | "surgeon" => some .surgeon | _ => none
+
+/-- New specification for owner review (2026-11-30). The staff directory: one
+entry per active PractitionerRole whose referenced Practitioner is present and
+not inactive, for each local clinical-role code it carries. The user ID is the
+Practitioner's resource ID, the same ID the signed-in user carries. -/
+def staffOf (rs : List Json) : List User :=
+  ((ofType "PractitionerRole" rs).filter (fun r => field r "active" != .bool false)).flatMap (fun r =>
+    match referenced? rs (field r "practitioner") with
+    | none => []
+    | some pr =>
+      let id := str pr "id"
+      if resourceType pr != "Practitioner" || id == "" || field pr "active" == .bool false then [] else
+      ((arr r "code").flatMap (arr · "coding")).filterMap fun c =>
+        if str c "system" != staffRoleSystem then none else
+        (staffRole? (str c "code")).map fun role => { id, role }) |>.eraseDups
+
 /-! ## Practitioner display identity -/
 
 /-- Only named Practitioner records can label the signed-in clinician. No
@@ -2369,6 +2407,7 @@ def baseFactsOf (ctx : FactsContext) (rs : List Json) (p : Json) : Facts :=
     now := ctx.now
     medToGive? := ctx.medToGive?
     encounterKind? := encounterKindOf ctx rs p
+    staff? := some (staffOf rs)
     receipts := ctx.receipts
     infoPayloads? := some supporting
     artifactBindings? := some (supporting.map fun payload =>
@@ -2964,7 +3003,7 @@ def runFacts (i : FactsInput) : Except String FactsOutput :=
     let selected := all.filter fun r =>
       let refs := [field r "subject", field r "patient", field r "for", field r "beneficiary"]
       refs.any (fun ref => patientReferenceMatches ref p) && resourceType r != "List"
-    let support := all.filter fun r => ["Practitioner", "Organization", "Location"].contains (resourceType r)
+    let support := all.filter fun r => ["Practitioner", "PractitionerRole", "Organization", "Location"].contains (resourceType r)
     let original := bundleResources i.bundle
     let sameIdentity := fun a b => resourceType a == resourceType b && str a "id" == str b "id"
     let versioned := original.filter (fun r => str (field r "meta") "versionId" != "")

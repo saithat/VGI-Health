@@ -362,7 +362,9 @@ theorem v1TrapProg_not_completableWhereAcceptedFeasible (sp : Spec)
     .step .human (.click "prep.go") (.step .human (.enter "prep.drug" (.code "insulin lispro"))
       (.step .human (.enter "prep.doseUnit" (.code "mg"))
         (.step .human (.enter "prep.drug" (.code "amoxicillin")) .start)))
-  have hscans : RecordAllowsScans sp v1TrapFacts := fun _ => rfl
+  have hscans : RecordAllowsEntries sp v1TrapFacts Ehr.Examples.Tiny.user :=
+    ⟨fun _ => rfl, fun _ => ⟨⟨"u2", .physician⟩,
+      by simp [v1TrapFacts, Ehr.Examples.Tiny.facts], rfl, by decide, by decide⟩⟩
   have hacc : AcceptedCommitFeasible sp v1TrapFacts Ehr.Examples.Tiny.user sTrap.clock "ackResult" :=
     ⟨v1TrapProg, [.click "prep.go", .enter "inbox.action" (.code "reviewed"),
       .enter "inbox.msg" (.text "ok"), .click "inbox.ack"], rfl, hcheck, hfeas⟩

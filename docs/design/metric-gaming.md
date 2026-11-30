@@ -282,7 +282,7 @@ harm. [ISMP Targeted Best Practices (2026–2027), BP 19](https://online.ecri.or
 supports safeguards across ordering, dispensing, administration and monitoring.
 Retaining this exact interruptive ordering notice and inline component is hospital
 policy, not a legal requirement or a claim that an alert replaces other safeguards.
-The administration cosign still checks distinct users, not blinded independent work.
+The administration cosign checks a distinct user on the staff directory with the signer's role, not blinded independent work.
 
 Vendor high-alert components now request no optional popup: the runtime opens
 interruptive alerts only on a relevant commit when the condition fires, preserving

@@ -101,6 +101,11 @@ export async function initialPatients(options: { hospital?: boolean; world?: str
       entry: generated.filter((e: Obj) => objs(obj(obj(e.resource).meta).tag).some((t: Obj) => tags.includes(str(t.code)))).map((e: Obj) => ({ item: { reference: e.fullUrl } })) } });
     for (const persona of ['P1','P2','P3','RN2','P4','P5']) entries.push({ resource: { resourceType: 'Practitioner', id: persona,
       name: [{ text: persona }], identifier: [{ system: 'https://vgi-health.example/fhir/sid/persona', value: persona }] } });
+    // Staff directory read by Lean (Render/Fhir.lean staffOf): a cosign must name one of these.
+    const clinicalRoles: Record<string, string> = { P1: 'physician', P2: 'physician', P3: 'rn', RN2: 'rn', P4: 'np', P5: 'surgeon' };
+    for (const [persona, role] of Object.entries(clinicalRoles)) entries.push({ resource: { resourceType: 'PractitionerRole', id: `role-${persona}`,
+      active: true, practitioner: { reference: `Practitioner/${persona}` },
+      code: [{ coding: [{ system: 'https://vgi-health.example/fhir/CodeSystem/clinical-role', code: role }] }] } });
   }
   // All rewrites happen before import; they are part of the immutable baseline.
   entries.push(...clinical.entry.filter((e: Obj) => e.resource && (options.hospital || !String(e.key).includes('/sh-')))

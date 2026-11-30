@@ -64,6 +64,7 @@ open Ehr.Props
 #print axioms T3_macro_run
 #print axioms T3_prefill_never_human_only
 #print axioms T3_cosign_distinct
+#print axioms T3_cosign_on_staff
 #print axioms T6_macro_is_fold
 #print axioms runMacro_ok_iff
 #print axioms T6_macro_run_safe

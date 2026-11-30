@@ -148,7 +148,8 @@ def scanMatches (facts : Facts) (target code : String) : Bool :=
 /-- A value may be entered for an element of this kind. Quantities may be in
 any unit here (a wrong unit is stored, raises the weight-in-lb alert, and never
 satisfies the guard). An identity must match the patient; a cosign must name a
-different user; a scan must match its target. -/
+different user on the staff directory with the signer's role (new
+specification for owner review, 2026-11-30); a scan must match its target. -/
 def valueAccepted (facts : Facts) (user : User) : ValueKind → Value → Bool
   | .quantity _, .qty _ _ => true
   | .medicationDose, .qty _ u => [.mg, .mcg, .units, .mL].contains u
@@ -157,7 +158,8 @@ def valueAccepted (facts : Facts) (user : User) : ValueKind → Value → Bool
   | .flag, .flag _ => true
   | .identity, .text t => t == identityText facts.identity
   | .scan target, .code c => scanMatches facts target c
-  | .cosign, .user u => !u.isEmpty && u != user.id
+  | .cosign, .user u => !u.isEmpty && u != user.id &&
+      (facts.staff?.getD []).contains { id := u, role := user.role }
   | _, _ => false
 
 /-- A value satisfies a requirement for an element of this kind: it is

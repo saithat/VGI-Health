@@ -7,7 +7,9 @@ open Ehr Ehr.Props
 scan target exists. This is a constructive sub-obligation of general T1;
 it does not assume a completion path or assert that such a path exists. -/
 theorem value_witness (facts : Facts) (user : User) (kind : ValueKind)
-    (hmed : kind = .scan "medication" → facts.medToGive?.isSome = true) :
+    (hmed : kind = .scan "medication" → facts.medToGive?.isSome = true)
+    (hcos : kind = .cosign →
+      ∃ u ∈ facts.staff?.getD [], u.role = user.role ∧ u.id ≠ user.id ∧ u.id ≠ "") :
     ∃ value, valueSatisfies facts user kind value = true := by
   cases kind with
   | quantity unit => exact ⟨.qty 0 unit, by simp [valueSatisfies, valueAccepted]⟩
@@ -17,9 +19,10 @@ theorem value_witness (facts : Facts) (user : User) (kind : ValueKind)
   | flag => exact ⟨.flag true, rfl⟩
   | identity => exact ⟨.text (identityText facts.identity), by simp [valueSatisfies, valueAccepted]⟩
   | cosign =>
-    by_cases h : user.id = "second"
-    · exact ⟨.user "third", by simp [valueSatisfies, valueAccepted, h]⟩
-    · exact ⟨.user "second", by simpa [valueSatisfies, valueAccepted, ne_comm] using h⟩
+    obtain ⟨u, mem, role, other, named⟩ := hcos rfl
+    refine ⟨.user u.id, ?_⟩
+    have same : ({ id := u.id, role := user.role } : User) = u := by cases u; simp_all
+    simp [valueSatisfies, valueAccepted, named, other, same, mem]
   | scan target =>
     by_cases hw : target = "wristband"
     · subst target
@@ -35,9 +38,9 @@ theorem value_witness (facts : Facts) (user : User) (kind : ValueKind)
 /-- The property's scan-domain assumption supplies the premise above for
 every declared element. No encounter or role restriction is introduced. -/
 theorem declared_value_witness (spec : Spec) (facts : Facts) (user : User)
-    (hscan : RecordAllowsScans spec facts) (el : ElementSpec) (hel : el ∈ spec.elements) :
+    (hrec : RecordAllowsEntries spec facts user) (el : ElementSpec) (hel : el ∈ spec.elements) :
     ∃ value, valueSatisfies facts user el.kind value = true :=
-  value_witness facts user el.kind (fun h => hscan ⟨el, hel, h⟩)
+  value_witness facts user el.kind (fun h => hrec.1 ⟨el, hel, h⟩) (fun h => hrec.2 ⟨el, hel, h⟩)
 
 #print axioms value_witness
 #print axioms declared_value_witness

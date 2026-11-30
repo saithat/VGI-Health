@@ -67,6 +67,22 @@ theorem T3_cosign_distinct (sp : Spec) (prog : Program) (facts : Facts) (user : 
       ∃ u, x.value = .user u ∧ u ≠ user.id := by
   sorry
 
+/-- **T3 (double check by authorized staff).** New specification for owner
+review (2026-11-30). If a step adds commit `c`, then every applicable,
+not-per-order-line cosign requirement of `c` was met by a human-entered value
+naming a non-empty user, other than the signed-in user, who is on the staff
+directory with the signed-in user's role. -/
+theorem T3_cosign_on_staff (sp : Spec) (prog : Program) (facts : Facts) (user : User)
+    (actor : Actor) (s : State) (e : Event) (c : CommitId)
+    (hnew : c ∉ s.commits) (hafter : c ∈ (step sp prog facts user actor s e).1.commits)
+    (rq : EntryReq) (hrq : rq ∈ sp.entries) (hc : rq.commit = c)
+    (hper : rq.perOrderLine = false) (hwhen : whenHolds facts s rq.when = true)
+    (el : ElementSpec) (hel : sp.element? rq.element = some el) (hk : el.kind = .cosign) :
+    ∃ x ∈ s.captured, x.element = el.id ∧ x.byHuman = true ∧
+      ∃ u, x.value = .user u ∧ u ≠ "" ∧ u ≠ user.id ∧
+        ({ id := u, role := user.role } : User) ∈ facts.staff?.getD [] := by
+  sorry
+
 /-- **T2 (receipts are sound).** If a step adds commit `c`, then every review
 requirement of `c` that applies and whose info was not shown on the screen
 was covered by a valid receipt (same data version, inside the time window,

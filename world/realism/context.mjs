@@ -93,6 +93,9 @@ export function dayContext({seed,day,date,schedules,state,previous,population,ch
   const lab = make('Organization','lab',{active:true,name:'VGI Central Laboratory'});
   const providers = {};
   for(const p of ['P1','P2','P3','P4','P5','RN2','SURG2','SURG3']) providers[p] = make('Practitioner',`provider-${p}`,{active:true,identifier:[{system:p.startsWith('SURG')?SYSTEM:'https://vgi-health.example/fhir/sid/persona',value:p}],name:[{text:{P1:'Dr. Maya Chen, MD',P2:'Dr. Marcus Okafor, MD',P3:'Rosa Delgado, RN',P4:'Priya Raman, MSN, CPNP',P5:'Dr. James Whitaker, MD, FACS',RN2:'Ethan Park, RN',SURG2:'Dr. Taylor Morgan',SURG3:'Dr. Dana Ruiz'}[p]}]});
+  // Staff directory: each provider's clinical role, read by Lean's staffOf.
+  const ROLES={P1:'physician',P2:'physician',P3:'rn',P4:'np',P5:'surgeon',RN2:'rn',SURG2:'surgeon',SURG3:'surgeon'};
+  for(const [p,role] of Object.entries(ROLES)) make('PractitionerRole',`role-${p}`,{active:true,practitioner:ref(providers[p]),organization:ref(hospital),code:[{coding:[{system:'https://vgi-health.example/fhir/CodeSystem/clinical-role',code:role}]}]});
   const units = {};
   for(const p of Object.keys(LABELS)) units[p] = make('Location',`unit-${p}`,{status:'active',mode:'instance',name:p==='P3'?'4 West Medical-Surgical Unit':LABELS[p],managingOrganization:ref(hospital),physicalType:cc('wa','Ward','http://terminology.hl7.org/CodeSystem/location-physical-type')},p);
   const list = (p,key,name,rows) => make('List',`${p}-${key}`,{status:'current',mode:'snapshot',title:name,code:cc(key,name),date:stamp(date,420),source:ref(providers[p]),entry:rows.map(r=>({item:ref(r)}))},p);

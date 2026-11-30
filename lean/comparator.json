@@ -6,6 +6,7 @@
     "Ehr.Proofs.commitGuard_iff",
     "Ehr.Proofs.T0_entry_values",
     "Ehr.Proofs.T3_cosign_distinct",
+    "Ehr.Proofs.T3_cosign_on_staff",
     "Ehr.Proofs.T2_receipts_sound",
     "Ehr.Proofs.T2_shownOnCommit_shown",
     "Ehr.Proofs.T3_macro_step",
