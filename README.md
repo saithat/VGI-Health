@@ -1,4 +1,4 @@
-_README last reviewed against commit `ae7cf392` (2026-11-25)._
+_README last reviewed against commit `6cd6e942` (2026-11-29)._
 
 # VGI Health
 
