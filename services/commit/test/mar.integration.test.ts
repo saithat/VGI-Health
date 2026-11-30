@@ -46,6 +46,11 @@ test('OIDC MAR: two nurses, exactly one dose; stale rejection, evidence reductio
         subject: { reference: `Patient/${kind}-patient` }, encounter: { reference: 'Encounter/enc-1' },
         medicationCodeableConcept: { text: kind === 'high' ? 'insulin lispro' : 'amoxicillin' },
         dosageInstruction: [{ timing: { event: [scheduledTime] }, doseAndRate: [{ doseQuantity: { value: 500, unit: 'mg' } }] }] } });
+      // Staff directory, as bootstrap writes it: a cosign must name a listed same-role colleague.
+      for (const nurse of ['nurse-a', 'nurse-b']) objs(obj(p.bundle).entry).push(
+        { resource: { resourceType: 'Practitioner', id: nurse, meta: { versionId: '1' }, name: [{ text: nurse }] } },
+        { resource: { resourceType: 'PractitionerRole', id: `role-${nurse}`, meta: { versionId: '1' }, active: true, practitioner: { reference: `Practitioner/${nurse}` },
+          code: [{ coding: [{ system: 'https://vgi-health.example/fhir/CodeSystem/clinical-role', code: 'rn' }] }] } });
       if (kind === 'failure') {
         objs(obj(p.bundle).entry).push({ resource: { resourceType: 'MedicationAdministration', id: 'prior-dose', meta: { versionId: '1' },
           status: 'completed', request: { reference: 'MedicationRequest/mar-order' }, subject: { reference: 'Patient/failure-patient' } } });
