@@ -9,6 +9,9 @@ import type { GeometryAtlas, PointerEvent } from '../metrics/geometry';
 export const BOUNDED_POINT_ASSUMPTION = 'simulation assumption: ignored bounded clicks project the measured reveal point of the remembered ordinal slot onto the attempted viewport; no additional scroll or clinical event';
 type Observation = NonNullable<DayResult['observations']>[number];
 interface Row extends PointerEvent { t: number; result: unknown; }
+/** An ignored remembered-location click: no clinical event and, by
+ * BOUNDED_POINT_ASSUMPTION, no additional scroll. */
+export function boundedMissClick(row: Pick<Row,'event'|'ops'|'result'>): string | null { return ghost(row as Row); }
 function ghost(row: Row): string | null {
   if (row.result !== 'ignored' || !row.ops.includes('point') || !row.event || typeof row.event !== 'object' || !('click' in row.event)) return null;
   const payload = row.event.click;

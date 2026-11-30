@@ -1,6 +1,6 @@
 import {publishReplayPointer, taskSlots} from './replay-pool.js';
 import {designOf} from './layout-design.js';
-import { BOUNDED_POINT_ASSUMPTION, projectBoundedPoints } from '../../app/src/dashboard/bounded-pointing.js';
+import { BOUNDED_POINT_ASSUMPTION, boundedMissClick, projectBoundedPoints } from '../../app/src/dashboard/bounded-pointing.js';
 import { measuredPointingTrace } from '../../app/src/dashboard/trajectory-travel.js';
 import {z} from 'zod';
 import {existsSync} from 'node:fs';
@@ -53,6 +53,9 @@ export function geometryScrollPlan(result:DayResult, atlas:GeometryAtlas & {trac
   if('scroll' in row.event)continue;
   const index=indices.get(row.task)??0;indices.set(row.task,index+1);
   const step=steps[i];
+  // An ignored remembered-location click pays no scroll (BOUNDED_POINT_ASSUMPTION),
+  // so an unknown remembered slot leaves nothing to price. Real actions still need geometry.
+  if((!step || step.scrollPx===null) && boundedMissClick(row))continue;
   if(!step || step.scrollPx===null)throw new UnpricedGeometry(`Target scrolling requires complete admitted geometry: task ${row.task}, action ${index + 1} (${JSON.stringify(row.event)}) has no measured position`);
   if(step.scrolls)plan.push({task:row.task,index,event:row.event,scrolls:step.scrolls});
  }

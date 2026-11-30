@@ -165,6 +165,16 @@ it('converges event-bound native scroll pricing and refuses oscillating timing',
  })).rejects.toThrow('oscillated');
 });
 
+it('prices no scroll for an ignored remembered-location click, but still refuses an unmeasured real action',async()=>{
+ const {geometryScrollPlan,UnpricedGeometry}=await import('../src/geometry.js');
+ const row=(event:unknown,result:string,screen='s')=>({task:'t',t:0,screen,event,ops:['point','click'],result});
+ const miss=row({click:{comp:'####'}},'ignored','unmeasured');
+ const day=(trace:unknown[])=>({day:1,persona:'P1',trace,tasks:[],observations:[]}) as unknown as import('../src/schema.js').DayResult;
+ expect(geometryScrollPlan(day([miss,row({click:{comp:'c'}},'ok')]),atlas)).toEqual(
+   geometryScrollPlan(day([row({click:{comp:'c'}},'ok')]),atlas).map(p=>({...p,index:1})));
+ expect(()=>geometryScrollPlan(day([row({click:{comp:'c'}},'ok','unmeasured')]),atlas)).toThrow(UnpricedGeometry);
+ expect(()=>geometryScrollPlan(day([row({click:{comp:'####'}},'ok','unmeasured')]),atlas)).toThrow(UnpricedGeometry);
+});
 it('attributes exact trace geometry to the original clinical component',async()=>{
  const {attributeDay}=await import('../src/locality.js');
  const first=required(atlas.states[0]),c=required(first.components.c);
