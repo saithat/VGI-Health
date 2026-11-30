@@ -76,12 +76,9 @@ export function factsContext(
       ["viewerPersona", user.persona === "RN2" ? "P3" : user.persona],
       ...record,
     ],
+    // The setting comes from the selected Encounter's class, derived in Lean
+    // (Render/Fhir.lean encounterKindOf); a persona never implies it.
     ...(context?.encounter.id ? { encounterId: context.encounter.id } : {}),
-    ...(user.persona === "P2"
-      ? { encounterKind: "emergency" }
-      : user.persona === "P3" || user.persona === "RN2"
-        ? { encounterKind: "inpatient" }
-        : {}),
   };
 }
 export function projectLive(

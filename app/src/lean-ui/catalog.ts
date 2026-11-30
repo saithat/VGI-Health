@@ -64,11 +64,6 @@ export async function openCatalogProgram(root: HTMLElement, status: HTMLElement)
     now: 540,
     receipts: [],
     record: [["viewerPersona", persona]],
-    ...(persona === "P2"
-      ? { encounterKind: "emergency" }
-      : persona === "P3"
-        ? { encounterKind: "inpatient" }
-        : {}),
   };
   const graph = await worldDirectory(workDate);
   const extraPatients = catalog.patients.map((p) => ({

@@ -262,6 +262,14 @@ export function mapCommit(input: CommitInput): Bundle {
       throw new Error(`Invalid ${id}`);
     return result;
   };
+  // A written unit is the unit Lean committed: a captured quantity's own unit,
+  // else an explicit unit field. Never a default.
+  const capturedUnit = (id: string, slot = 0) => {
+    const value = field(id, slot)?.value;
+    return typeof value === "object" && "qty" in value
+      ? value.qty.unit
+      : undefined;
+  };
   const add = <T extends Resource>(resource: T): Reference<T> => {
     const uuid = `${input.transactionId.slice(0, 24)}${String(entries.length + 1).padStart(12, "0")}`;
     const fullUrl = `urn:uuid:${uuid}`;
@@ -922,10 +930,13 @@ export function mapCommit(input: CommitInput): Bundle {
         throw new Error("Unknown administration status");
       const doseRaw = text("administeredDose");
       const parsed = doseRaw.match(/^(\d+(?:\.\d+)?)\s*(mg|mcg|g|mL|units)$/);
+      const enteredUnit = capturedUnit("dose") ?? text("doseUnit");
+      if (field("dose") && !enteredUnit)
+        throw new Error("Enter the administered dose unit");
       const dose: Quantity | undefined = parsed
-        ? { value: Number(parsed[1]), unit: parsed[2] ?? "mg" }
+        ? { value: Number(parsed[1]), unit: required(parsed[2] ?? "", "dose unit") }
         : field("dose")
-          ? { value: number("dose"), unit: text("doseUnit") || "mg" }
+          ? { value: number("dose"), unit: enteredUnit }
           : order.dosageInstruction?.[0]?.doseAndRate?.[0]?.doseQuantity;
       if (completed && !dose)
         throw new Error("Enter the administered dose and unit");
@@ -1066,15 +1077,26 @@ export function mapCommit(input: CommitInput): Bundle {
             : {}),
         },
       };
-      if (text("refillDose"))
+      if (text("refillDose")) {
+        const unit = required(capturedUnit("refillDose") ?? "", "refill dose unit");
+        // The refill keeps the prescription's drug: a dose in another unit
+        // (insulin in units, entered as mg) is refused, never written.
+        const prior =
+          original.dosageInstruction?.[0]?.doseAndRate?.[0]?.doseQuantity
+            ?.unit;
+        if (prior && prior !== unit)
+          throw new Error(
+            `Refill dose unit ${unit} differs from the prescription's ${prior}`,
+          );
         request.dosageInstruction = [
           {
             ...original.dosageInstruction?.[0],
             doseAndRate: [
-              { doseQuantity: { value: number("refillDose"), unit: "mg" } },
+              { doseQuantity: { value: number("refillDose"), unit } },
             ],
           },
         ];
+      }
       if (text("refillNote")) request.note = [{ text: text("refillNote") }];
       const renewal = add(request);
       finishTask();

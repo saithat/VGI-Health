@@ -266,6 +266,27 @@ describe("pure Lean commit → FHIR transaction", () => {
         ],
       }),
     ).toThrow("different encounter");
+    // A numeric dose is written in its captured unit, never defaulted to mg.
+    expect(
+      resources({
+        commitId: "administerMed",
+        medication,
+        captured: [
+          captured("adminStatus", "given"),
+          captured("dose", { qty: { tenths: 50, unit: "units" } }),
+        ],
+      })[0],
+    ).toMatchObject({ dosage: { dose: { value: 5, unit: "units" } } });
+    expect(() =>
+      resources({
+        commitId: "administerMed",
+        medication,
+        captured: [
+          captured("adminStatus", "given"),
+          captured("dose", "5"),
+        ],
+      }),
+    ).toThrow("administered dose unit");
   });
   it("records CVX vaccine, lot, manufacturer, site, performer and VIS dates", () => {
     const result = resources({
@@ -360,6 +381,34 @@ describe("pure Lean commit → FHIR transaction", () => {
       priorPrescription: { reference: "MedicationRequest/old" },
       dispenseRequest: { quantity: { value: 90 }, numberOfRepeatsAllowed: 2 },
     });
+    // The written refill dose carries the committed unit; a unit that differs
+    // from the prescription's (insulin in units) is refused, never stored as mg.
+    const dosed = (unit: string) => ({
+      ...renewal,
+      dosageInstruction: [
+        { doseAndRate: [{ doseQuantity: { value: 10, unit } }] },
+      ],
+    });
+    expect(
+      resources({
+        commitId: "approveRefill",
+        task,
+        renewal: dosed("mg"),
+        captured: [captured("refillDose", 20)],
+      })[0],
+    ).toMatchObject({
+      dosageInstruction: [
+        { doseAndRate: [{ doseQuantity: { value: 20, unit: "mg" } }] },
+      ],
+    });
+    expect(() =>
+      resources({
+        commitId: "approveRefill",
+        task,
+        renewal: dosed("units"),
+        captured: [captured("refillDose", 20)],
+      }),
+    ).toThrow("differs from the prescription's units");
   });
   it("files an operative note and procedure, and records consent", () => {
     expect(
