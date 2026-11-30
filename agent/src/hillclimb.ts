@@ -239,7 +239,7 @@ export class Deadline extends Error {}
 export function climbingGate(
   deps: Pick<
     LoopDeps,
-    "ehr" | "screens" | "worldDir" | "worldSeed" | "store" | "incompletePenalty"
+    "ehr" | "dayEhr" | "screens" | "worldDir" | "worldSeed" | "store" | "incompletePenalty"
   >,
   input: Context,
   past: readonly TrainDay[],
@@ -288,9 +288,10 @@ export function climbingGate(
     program: Program,
     schedule: DaySchedule,
     policy: "expert" | "bounded",
+    ehr = deps.ehr,
   ) {
     checkTime();
-    const result = await deps.ehr.simulate({
+    const result = await ehr.simulate({
       specVersion,
       program,
       schedule,
@@ -324,7 +325,9 @@ export function climbingGate(
     if (hit instanceof LeanLayoutRefusal || hit instanceof UnpricedGeometry) throw hit;
     if (hit) return hit;
     try {
-      const replay = await simulate(program, schedule, policy);
+      // The baseline is priced as the days showed it; candidates stay strict.
+      const replay = await simulate(program, schedule, policy,
+        cache === baseline ? (deps.dayEhr ?? deps.ehr) : deps.ehr);
       cache.set(key, replay);
       return replay;
     } catch (error) {

@@ -51,6 +51,9 @@ export interface LoopDeps {
   runId: string;
   store: RunStore;
   ehr: EhrClient;
+  /** The deployed program as a worked day shows it: a design rule refused on a
+   * state no night saw falls back to the reference layout. Defaults to `ehr`. */
+  dayEhr?: EhrClient;
   /** Offline per-version screen check; must pass before any `ehr deploy`. */
   screens: ScreenChecker;
   agent: AgentBackend;

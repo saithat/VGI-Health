@@ -1,7 +1,7 @@
 import { applyLayoutRules, layoutRuleSchema, denseOutline, type LayoutRule } from '../src/layout-rules.js';
 import { layoutDesignSchema, withDesign } from '../src/layout-design.js';
 import { layoutRunner, viewports } from '../src/lean-layout-native.js';
-import { LeanScreenChecker } from '../src/lean-screencheck.js';
+import { LeanScreenChecker, splitRuleFallbacks } from '../src/lean-screencheck.js';
 import { createFakeEhr } from '../src/fake/ehr-fake.js';
 import { fakeCanonical } from '../src/fake/fixtures.js';
 import { decodeProposalResponse, LlmAgent } from '../src/agent.js';
@@ -68,6 +68,21 @@ it.each(badRules)('returns a refused rule to repair, never silently deploying it
         expect(verdict.message).toMatch(/unknown target.*missing/);
     expect(checker.referenceStats.admissions).toBeGreaterThan(0);
     await expect(checker.geometry({ program, specVersion: 'v1' })).rejects.toThrow();
+});
+it('a worked day keeps a state whose refused rule fell back to a passing reference; nothing else', async () => {
+    const rule = { screen: 's', findings: [], ruleFallback: true as const }, other = { screen: 's', findings: [] };
+    expect(splitRuleFallbacks([rule, other], true)).toEqual({ fallbacks: [rule], refusals: [other] });
+    expect(splitRuleFallbacks([rule, other], false)).toEqual({ fallbacks: [], refusals: [rule, other] });
+    // A day state where the pinned rule breaks G10 and the reference also does:
+    // both providers refuse, because nothing that passed could be shown.
+    const program = withDesign(structuredClone(fakeCanonical('v1')), layoutDesignSchema.parse([{ screen: 's', rules: [{ kind: 'pin', target: { id: 'c' } }] }]));
+    const busy = { ...ui, workspace: [...ui.workspace, button('x0'), button('x1'), button('x2'), button('x3')] };
+    const checker = new LeanScreenChecker(createFakeEhr(), { states: async (input) => [{ screen: 's', ui: input.result ? busy : ui, state: 's' }], limits: async () => ({ s: { limit: 6, source: 'fixture' } }) });
+    expect((await checker.check({ program, specVersion: 'v1' })).status).toBe('pass');
+    const day = { day: 3, persona: 'P1', programVersion: 0, trace: [], floor: [], complaints: [],
+        tasks: [{ task: 't', clicks: 0, keystrokes: 0, scrolls: 0, popups: 0, overrides: 0, searches: 0, backtracks: 0, klmDeciSec: 0, completed: true }] };
+    await expect(checker.geometry({ program, specVersion: 'v1', result: day })).rejects.toThrow(/"ruleFallback":true/);
+    await expect(checker.dayGeometry({ program, specVersion: 'v1', result: day })).rejects.toThrow(/first-viewport-targets/);
 });
 it('rejects misspelled rule fields rather than erasing them', () => {
     expect(layoutDesignSchema.safeParse([{ screen: 's', rules: [{ kind: 'firstViewport', target: { id: 'c' }, typo: true }] }]).success).toBe(false);

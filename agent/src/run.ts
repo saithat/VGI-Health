@@ -296,6 +296,7 @@ export async function runDays(opts: RunOptions): Promise<RunSummary> {
     retryWrites=retryWrites.then(async()=>writeJson(manifestFile,{...JSON.parse(await readFile(manifestFile,'utf8')),driftedCallIds:manifestData.driftedCallIds}));await retryWrites;
   }},work);}finally{const {appendFile}=await import('node:fs/promises');await appendFile(path.join(dir,'lean-timings.jsonl'),JSON.stringify({persona,day,night,elapsedMs:performance.now()-started})+'\n');}};
   const workerDeps=new Map<string,LoopDeps>();
+  const dayEhrs=new Map<string,EhrClient>();
   const states:SeedState[]=[];
   for(const id of personaIds){
 
@@ -304,12 +305,17 @@ export async function runDays(opts: RunOptions): Promise<RunSummary> {
     const rawGeometry=workerScreens.geometry;
     const geometry=rawGeometry?((input:Parameters<typeof rawGeometry>[0])=>retryInfrastructure('geometry',()=>rawGeometry(input),false)):undefined;
     const workerEhr=geometry?geometryEhr(workerNative,geometry,dir,true):workerNative;
+    // The worked day tolerates a design rule refused on a state no night saw:
+    // the reference layout is shown there (see LeanScreenChecker.dayGeometry).
+    const rawDay=workerScreens.dayGeometry;
+    const dayEhr=geometry?geometryEhr(workerNative,input=>retryInfrastructure('geometry',()=>rawDay(input),false),dir,true):workerNative;
+    dayEhrs.set(id,dayEhr);
     const state:SeedState={rejected:new Set()};states.push(state);
     const agent={
       name:deps.agent.name,model:deps.agent.model,
       proposeCandidates:async (ctx:Parameters<typeof deps.agent.proposeCandidates>[0])=>deps.agent.proposeCandidates({...ctx,parts:leanLayoutPrompt(ctx.parts,await workerScreens.promptDesign((await store.login(id)).program),await leanTrainingLog(dir,id,Number(/^night-(\d+)/.exec(ctx.callId)?.[1]??0)))}),
     };
-    workerDeps.set(id,{...deps,agent,ehr:workerEhr,screens:workerScreens,seedState:state});
+    workerDeps.set(id,{...deps,agent,ehr:workerEhr,dayEhr,screens:workerScreens,seedState:state});
   }
 
 
@@ -390,7 +396,7 @@ export async function runDays(opts: RunOptions): Promise<RunSummary> {
     // Login -> shift -> logout.
     await personaPhase([...views],opts.parallel??false,async ([id,view])=>context(id,day,null,async()=>{
       const deps=workerDeps.get(id);if(!deps)throw new Error(`Missing worker ${id}`);
-      const ehr=deps.ehr;
+      const ehr=dayEhrs.get(id);if(!ehr)throw new Error(`Missing worker ${id}`);
       const schedule = await world.schedule(day, id);
       if (!schedule) throw new Error(`world has no schedule for day ${day} / ${id}`);
       const { program, certificate } = await store.login(id);

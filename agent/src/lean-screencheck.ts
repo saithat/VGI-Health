@@ -183,6 +183,17 @@ export async function vendorDensityLimits(
   }
   return limits;
 }
+/** A worked day may keep a state whose design rule was refused when the
+ * reference layout shown instead passed; any other failure on that state (or
+ * any failure at all for nights and candidates) refuses the program. */
+export function splitRuleFallbacks<
+  F extends { screen: string; ruleFallback?: true },
+>(failures: readonly F[], allowRuleFallback: boolean) {
+  const fallbacks = allowRuleFallback
+    ? failures.filter((f) => f.ruleFallback)
+    : [];
+  return { fallbacks, refusals: failures.filter((f) => !fallbacks.includes(f)) };
+}
 export interface LeanCheckerOptions {
   artifactsDir?: string;
   runner?: LayoutRunner;
@@ -208,7 +219,7 @@ const verdictOf = (reply: LayoutReply): Verdict => ({
 type SampleMeasurement = {
   verdict: Verdict;
   selection: "dense" | "fallback" | "custom" | "refused";
-  failures: {screen:string; findings:unknown[]}[];
+  failures: {screen:string; findings:unknown[]; ruleFallback?: true}[];
   admission?: Verdict;
   geometry: GeometryAtlas["states"];
   references?: unknown;
@@ -486,7 +497,13 @@ export class LeanScreenChecker implements ScreenChecker {
                 stableStringify(c.shape) === stableStringify(shapes[i]),
             ),
         );
-    const ruleFailures: { screen: string; findings: unknown[] }[] = [];
+    // `ruleFallback`: the design's rule was refused on this state and the
+    // reference layout was shown instead, so what is on screen passed.
+    const ruleFailures: {
+      screen: string;
+      findings: unknown[];
+      ruleFallback?: true;
+    }[] = [];
     if (!input.result)
       for (const c of design.filter(ruleCase)) {
         if (!samples.some((s) => appliesTo(c, s.screen)))
@@ -624,6 +641,7 @@ export class LeanScreenChecker implements ScreenChecker {
               ].filter((f) => !f.warning);
               failures.push({
                 screen: s.screen,
+                ruleFallback: true,
                 findings: [
                   {
                     rule: "layout-rule",
@@ -727,9 +745,7 @@ export class LeanScreenChecker implements ScreenChecker {
           extra.push({ index: start + offset, reply: result.admission });
       }
     }
-    const failures: { screen: string; findings: unknown[] }[] = [
-      ...ruleFailures,
-    ];
+    const failures: typeof ruleFailures = [...ruleFailures];
     const rules: Record<string, number> = {};
     for (const failure of ruleFailures)
       for (const f of failure.findings) {
@@ -1040,23 +1056,56 @@ export class LeanScreenChecker implements ScreenChecker {
     }
     return result;
   }
-  geometry: GeometryProvider = async (input) => {
+  /** Strict: any refusal on a measured state refuses the program. Nights and
+   * candidate replays use this. */
+  geometry: GeometryProvider = (input) => this.measuredGeometry(input, false);
+  /** A worked day of the deployed program. Where its design's rule is refused
+   * on a state the night never saw, the reference layout is what the day
+   * shows; that is recorded in `rule-fallbacks.jsonl`, not fatal. Every other
+   * refusal is still fatal. */
+  dayGeometry: GeometryProvider = (input) => this.measuredGeometry(input, true);
+  private async measuredGeometry(
+    input: Parameters<GeometryProvider>[0],
+    allowRuleFallback: boolean,
+  ) {
     if (designOf(input.program) === undefined) withDesign(input.program);
     const checked = await this.check(input);
     if (checked.status === "fail") throw new LeanLayoutRefusal(checked);
     if (checked.status === "error") throw Error(checked.message);
     const measured = await this.measure(input, await this.spec(input));
-    if (measured.failures.length)
+    const { fallbacks, refusals } = splitRuleFallbacks(
+      measured.failures,
+      allowRuleFallback,
+    );
+    if (fallbacks.length) {
+      console.warn(
+        `rule fallback: ${input.program.owner} v${input.program.version} day ${input.result?.day ?? "?"}: reference layout shown on ${[...new Set(fallbacks.map((f) => f.screen))].join(", ")}`,
+      );
+      if (this.opts.artifactsDir) {
+        await mkdir(this.opts.artifactsDir, { recursive: true });
+        await appendFile(
+          path.join(this.opts.artifactsDir, "rule-fallbacks.jsonl"),
+          JSON.stringify({
+            persona: input.program.owner,
+            version: input.program.version,
+            day: input.result?.day ?? null,
+            programHash: geometryProgramHash(input.program),
+            fallbacks,
+          }) + "\n",
+        );
+      }
+    }
+    if (refusals.length)
       throw new LeanLayoutRefusal({
         mode: "lean",
         status: "fail",
         pages: measured.pages,
         bundles: [],
         failingFiles: [],
-        failingScreens: [...new Set(measured.failures.map((f) => f.screen))],
+        failingScreens: [...new Set(refusals.map((f) => f.screen))],
         message: JSON.stringify({
           gate: "Lean geometry state admission",
-          findings: measured.failures,
+          findings: refusals,
         }),
       });
     return measured.atlas;
