@@ -167,9 +167,13 @@ it('converges event-bound native scroll pricing and refuses oscillating timing',
 
 it('prices no scroll for an ignored remembered-location click, but still refuses an unmeasured real action',async()=>{
  const {geometryScrollPlan,UnpricedGeometry}=await import('../src/geometry.js');
- const row=(event:unknown,result:string,screen='s')=>({task:'t',t:0,screen,event,ops:['point','click'],result});
+ const row=(event:{click:{comp:string}},result:'ok'|'ignored',screen='s')=>({task:'t',t:0,screen,event,ops:['point' as const,'click' as const],result});
  const miss=row({click:{comp:'####'}},'ignored','unmeasured');
- const day=(trace:unknown[])=>({day:1,persona:'P1',trace,tasks:[],observations:[]}) as unknown as import('../src/schema.js').DayResult;
+ const {createFakeEhr,fakeCanonical}=await import('../src/fake/ehr-fake.js');
+ const {fakeWorld}=await import('./helpers.js');const {loadWorld}=await import('../src/world.js');
+ const world=await loadWorld(await fakeWorld(1)),persona=required(world.personas.get('P1')),schedule=required(await world.schedule(1,'P1'));
+ const raw=await createFakeEhr().simulate({specVersion:'v1',program:fakeCanonical('v1'),persona,schedule,worldDir:world.dir,seed:1});
+ const day=(trace:typeof raw.trace)=>({...raw,trace});
  expect(geometryScrollPlan(day([miss,row({click:{comp:'c'}},'ok')]),atlas)).toEqual(
    geometryScrollPlan(day([row({click:{comp:'c'}},'ok')]),atlas).map(p=>({...p,index:1})));
  expect(()=>geometryScrollPlan(day([row({click:{comp:'c'}},'ok','unmeasured')]),atlas)).toThrow(UnpricedGeometry);
