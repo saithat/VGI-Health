@@ -77,6 +77,8 @@ end VerificationAudit
 #audit_axioms Ehr.Proofs.T0_entry_values
 #spec_surface Ehr.Proofs.T3_cosign_distinct
 #audit_axioms Ehr.Proofs.T3_cosign_distinct
+#spec_surface Ehr.Proofs.T3_cosign_on_staff
+#audit_axioms Ehr.Proofs.T3_cosign_on_staff
 #spec_surface Ehr.Proofs.T2_receipts_sound
 #audit_axioms Ehr.Proofs.T2_receipts_sound
 #spec_surface Ehr.Proofs.T2_shownOnCommit_shown
