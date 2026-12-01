@@ -716,7 +716,7 @@
       }
     },
     "v2/P2": {
-      "vendorProgramSha256": "d70235b85b9932894cad18552e13a0b1e33665c0b3758d7ee53d4c575f314ac4",
+      "vendorProgramSha256": "e95d713e82941b985f9e92602a0c9dd46c779be5e9d8a3d4cda99c408052ead8",
       "limits": {
         "chartHistory": 20,
         "chartSummary": 9,
@@ -790,6 +790,11 @@
           "measurementContext": "d30419d75aa131d96ae52081d11ae3cbbbfc4ad2775ea681c7dc87a4b3cb5162",
           "referenceSource": "release"
         }
+      },
+      "repinned": {
+        "from": "d70235b85b9932894cad18552e13a0b1e33665c0b3758d7ee53d4c575f314ac4",
+        "commit": "e5d4aefc",
+        "reason": "Vendor Program gained the imaging/procedure prior-auth group after measurement; limits carried over (recorded browser gate retired) until lean-paged-density.json is re-probed on the current Program."
       }
     },
     "v2/P3": {
@@ -856,7 +861,7 @@
       }
     },
     "v2/P4": {
-      "vendorProgramSha256": "25b2e588fba4a8b87087b37fcd4e921c3d980483ca9ff49ea5948acb35130976",
+      "vendorProgramSha256": "4ad589ef6f8f63a9e984c99c05133cf400b8003f94be4c495393fc17b59fa91d",
       "limits": {
         "chartHistory": 20,
         "chartSummary": 11,
@@ -972,6 +977,11 @@
           "measurementContext": "d30419d75aa131d96ae52081d11ae3cbbbfc4ad2775ea681c7dc87a4b3cb5162",
           "referenceSource": "release"
         }
+      },
+      "repinned": {
+        "from": "25b2e588fba4a8b87087b37fcd4e921c3d980483ca9ff49ea5948acb35130976",
+        "commit": "e5d4aefc",
+        "reason": "Vendor Program gained the imaging/procedure prior-auth group after measurement; limits carried over (recorded browser gate retired) until lean-paged-density.json is re-probed on the current Program."
       }
     },
     "v2/P5": {
@@ -1297,7 +1307,7 @@
       }
     },
     "v3/P2": {
-      "vendorProgramSha256": "d059e539c88342a77a17df9894cf79057f18ecfa3a0dff20b68295cb50939682",
+      "vendorProgramSha256": "1421ee3209780dfa2762c8ba202c7475cf21f355dd07847b58b4d269d3ca9b6c",
       "limits": {
         "chartHistory": 20,
         "chartSummary": 9,
@@ -1371,6 +1381,11 @@
           "measurementContext": "d30419d75aa131d96ae52081d11ae3cbbbfc4ad2775ea681c7dc87a4b3cb5162",
           "referenceSource": "release"
         }
+      },
+      "repinned": {
+        "from": "d059e539c88342a77a17df9894cf79057f18ecfa3a0dff20b68295cb50939682",
+        "commit": "e5d4aefc",
+        "reason": "Vendor Program gained the imaging/procedure prior-auth group after measurement; limits carried over (recorded browser gate retired) until lean-paged-density.json is re-probed on the current Program."
       }
     },
     "v3/P3": {
@@ -1437,7 +1452,7 @@
       }
     },
     "v3/P4": {
-      "vendorProgramSha256": "8ebffce89d95fb8af7bb12e0e550ffa57fb5b75092e5a82389a8810e185a5105",
+      "vendorProgramSha256": "1eaeb6aed0819b6ce3fd27468c98be4cd2fb860bea01ee76ff3a0127b106cf95",
       "limits": {
         "chartHistory": 20,
         "chartSummary": 11,
@@ -1553,6 +1568,11 @@
           "measurementContext": "d30419d75aa131d96ae52081d11ae3cbbbfc4ad2775ea681c7dc87a4b3cb5162",
           "referenceSource": "release"
         }
+      },
+      "repinned": {
+        "from": "8ebffce89d95fb8af7bb12e0e550ffa57fb5b75092e5a82389a8810e185a5105",
+        "commit": "e5d4aefc",
+        "reason": "Vendor Program gained the imaging/procedure prior-auth group after measurement; limits carried over (recorded browser gate retired) until lean-paged-density.json is re-probed on the current Program."
       }
     },
     "v3/P5": {
