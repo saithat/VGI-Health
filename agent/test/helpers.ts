@@ -1,4 +1,4 @@
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -7,8 +7,17 @@ import { createFakeEhr } from '../src/fake/ehr-fake.js';
 import { writeFakeWorld } from '../src/fake/world.js';
 import { llmRecordSchema, type LlmRecord } from '../src/backends/recording.js';
 
+// Temp dirs made by a test file; test/setup.ts removes them when the file ends
+// (helpers may be imported mid-test, too late to register a hook here).
+const created: string[] = [];
+export async function removeTmpDirs(): Promise<void> {
+  await Promise.all(created.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
+}
+
 export async function tmp(prefix: string): Promise<string> {
-  return mkdtemp(path.join(tmpdir(), `agent-test-${prefix}-`));
+  const dir = await mkdtemp(path.join(tmpdir(), `agent-test-${prefix}-`));
+  created.push(dir);
+  return dir;
 }
 
 export async function fakeWorld(days: number): Promise<string> {
