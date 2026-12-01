@@ -1,4 +1,5 @@
 import { UsageLimitError,usageLimitIn } from '../usage-limit.js';
+import { BackendRequestError } from '../errors.js';
 import { z } from 'zod';
 import { confinedArgs,auditTranscript } from './isolation.js';
 /**
@@ -123,6 +124,8 @@ export class CodexLlm implements JsonLlm {
         const limit=failed?usageLimitIn(stdout,stderr,'codex'):null;
         if(limit){reject(Object.assign(new UsageLimitError(limit),{transcript:{stdout:stdout,stderr}}));return;}
         if (code === 0) resolve({ stdout, stderr });
+        // An oversized prompt fails the same way on every retry: a request error, not infrastructure.
+        else if (/"input_error_code":"input_too_large"/.test(stderr + stdout)) reject(Object.assign(new BackendRequestError(`codex backend: input too large: ${stderr.slice(-600)}`), { transcript: {stdout:stdout,stderr}, audit: auditTranscript(stdout) }));
         else reject(Object.assign(new Error(`codex backend: exit ${String(code)}: ${stderr}`), { transcript: {stdout:stdout,stderr}, audit: auditTranscript(stdout) }));
       });
       child.stdin.end(stdin);

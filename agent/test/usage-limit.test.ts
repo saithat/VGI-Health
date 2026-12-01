@@ -8,7 +8,7 @@ import { UsageLimitError,apiUsageLimit,usageLimitIn } from '../src/usage-limit.j
 import { ClaudeLlm } from '../src/backends/claude.js';
 import { CodexLlm } from '../src/backends/codex.js';
 import { RecordingLlm } from '../src/backends/recording.js';
-import { InfrastructureError,InfrastructureExhaustedError } from '../src/errors.js';
+import { BackendRequestError,InfrastructureError,InfrastructureExhaustedError } from '../src/errors.js';
 
 const lines = (events: unknown[]) => events.map(e => JSON.stringify(e)).join('\n');
 const dirs: string[] = [];
@@ -47,6 +47,22 @@ it.skipIf(!existsSync('/usr/bin/bwrap'))('a Codex backend usage limit is an infr
   const recorded = await readdir(path.join(dir, 'llm/night-01/P1'));
   expect(recorded.filter(f => f.includes('.attempt-'))).toEqual(['propose-0.attempt-1.error.json']);
   expect(recorded).not.toContain('propose-0.json');
+});
+
+it.skipIf(!existsSync('/usr/bin/bwrap'))('an oversized Codex prompt is a request error: not retried, not infrastructure, never a model response', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'input-too-large-')); dirs.push(dir);
+  const fake = path.join(dir, 'codex');
+  // As codex app-server reported night 6 of bench-10day (2026-12-01).
+  await writeFile(fake, `#!/bin/sh\ncat >/dev/null\necho 'Error: turn/start: turn/start failed: Input exceeds the maximum length of 1048576 characters. (code -32602), data: {"input_error_code":"input_too_large","max_chars":1048576,"actual_chars":1413156}' >&2\nexit 1\n`);
+  await chmod(fake, 0o755);
+  const llm = new RecordingLlm(new CodexLlm({ model: 'gpt-test', binary: fake, serviceTier: 'default' }), dir);
+  const request = { callId: 'night-06/P1/migrate-1', purpose: 'migrate' as const, system: 's', prompt: 'p', schemaName: 'Proposal', schema: { type: 'object' } };
+  const error: unknown = await llm.complete(request).catch((e: unknown) => e);
+  expect(error).toBeInstanceOf(BackendRequestError);
+  expect(error).not.toBeInstanceOf(InfrastructureError);
+  const recorded = await readdir(path.join(dir, 'llm/night-06/P1'));
+  expect(recorded.filter(f => f.includes('.attempt-'))).toEqual(['migrate-1.attempt-1.error.json']);
+  expect(recorded).not.toContain('migrate-1.json');
 });
 
 it('an exhausted rate limit from the direct claude (SDK) backend is the same resumable usage-limit error, on both request paths', async () => {

@@ -94,10 +94,20 @@ function header(title: string, persona: PersonaView, program: Program, spec: Spe
   ].join('\n');
 }
 
+/** A hill-climb night can rewrite a whole layout (~250k characters of patch);
+ * a few such nights exceeded the backend's input limit. Its effect is already
+ * in the current program, so an oversized patch is summarized instead. */
+export const HISTORY_PATCH_CHARS = 20_000;
+function patchView(patch: JsonPatchOp[]): unknown {
+  const chars = JSON.stringify(patch).length;
+  if (chars <= HISTORY_PATCH_CHARS) return patch;
+  const paths = [...new Set(patch.map((op) => op.path.split('/').slice(0, 3).join('/')))];
+  return { omitted: `patch of ${patch.length} operations (${chars} characters); its result is the current program shown above`, paths: paths.slice(0, 40) };
+}
 function historyBlock(history: readonly HistoryItem[], withPatches: boolean): string {
   if (history.length === 0) return '(none yet)';
   return history.map((h) => json({
-    night: h.night, mode: h.mode, outcome: h.outcome, chosen: h.chosen, ...(h.screenFailures?.length?{screenFailures:h.screenFailures}:{}), ...(withPatches ? { patch: h.patch } : {}),
+    night: h.night, mode: h.mode, outcome: h.outcome, chosen: h.chosen, ...(h.screenFailures?.length?{screenFailures:h.screenFailures.map((f)=>({...f,patch:patchView(f.patch)}))}:{}), ...(withPatches ? { patch: patchView(h.patch) } : {}),
   })).join('\n');
 }
 
