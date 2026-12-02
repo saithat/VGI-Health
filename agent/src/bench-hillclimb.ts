@@ -3,6 +3,7 @@
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { z } from "zod";
 import { ClimbHost, climbingGate, climbWorkspace } from "./hillclimb.js";
 import { nativeCancellation } from "./native-process.js";
@@ -30,7 +31,7 @@ import {
 import { REPO_ROOT, readJson } from "./util.js";
 
 async function prepare(night: number, id: string) {
-  const dir = path.join(REPO_ROOT, "runs/lean-10day");
+  const dir = path.resolve(REPO_ROOT, "runs", options.run);
   const scratch = await mkdtemp(path.join(tmpdir(), "bench-hillclimb-"));
   console.log(JSON.stringify({ persona: id, night, scratch }));
   const sourceStore = new RunStore(dir, path.join(scratch, "custom"), true);
@@ -45,7 +46,9 @@ async function prepare(night: number, id: string) {
     }),
   );
   const world = await loadWorld(
-    path.join(REPO_ROOT, "runs/world", path.basename(manifest.world)),
+    options.world
+      ? path.resolve(options.world)
+      : path.join(REPO_ROOT, "runs/world", path.basename(manifest.world)),
   );
   if (world.manifest.seed !== manifest.worldSeed)
     throw Error("World seed mismatch");
@@ -215,14 +218,23 @@ async function prepare(night: number, id: string) {
   };
 }
 
-const [nightArg = "9", mode] = process.argv.slice(2);
+// A retained run (under runs/) and, when it is not runs/world/<name>, its world.
+const usage =
+  "Usage: bench-hillclimb.ts 1|9 [--capacity|--contended] [--run NAME] [--world DIR]";
+const { values: options, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    capacity: { type: "boolean", default: false },
+    contended: { type: "boolean", default: false },
+    run: { type: "string", default: "lean-10day" },
+    world: { type: "string" },
+  },
+});
+const [nightArg = "9", ...extra] = positionals;
 const night = Number(nightArg);
-if (
-  ![1, 9].includes(night) ||
-  (mode && !["--capacity", "--contended"].includes(mode)) ||
-  process.argv.length > 4
-)
-  throw Error("Usage: bench-hillclimb.ts 1|9 [--capacity|--contended]");
+if (![1, 9].includes(night) || extra.length || (options.capacity && options.contended))
+  throw Error(usage);
+const mode = options.capacity ? "--capacity" : options.contended ? "--contended" : undefined;
 const ids = mode ? ["P1", "P2", "P3", "P4", "P5"] : ["P1"];
 const sessions = await Promise.all(ids.map((id) => prepare(night, id)));
 if (mode === "--capacity") {

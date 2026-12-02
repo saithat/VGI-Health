@@ -96,6 +96,8 @@ export TMPDIR=/home/saithat/Projects/run-tmp
 (cd agent && EHR_MEASURE_WORKERS=4 NODE_OPTIONS=--max-old-space-size=8192 node --import tsx src/bench-hillclimb.ts 9 --contended)
 ```
 
+The benchmark reads `runs/lean-10day` by default. `--run NAME` (a name under `runs/` or an absolute path) selects another retained run, and `--world DIR` gives its world when that is not `runs/world/<name>`.
+
 The harness reports native simulation counts and time, and uncached geometry capture counts and time, by day and policy in `passes`. Expert counts include the expert convergence performed for bounded rehearsals. These are summed worker elapsed times; nested phases overlap. Each saved verdict must cover the expected days and task counts before and after for both policies. A gate refusal is saved for diagnosis and makes the benchmark exit unsuccessfully.
 
 ### Current retained-input limitation
@@ -108,6 +110,8 @@ On source `02ad11f9`, the retained P1 v6 is refused by the current native gate: 
 | Five personas | 1.128 | 1.117 | 0.90 | 0.90/0.88/0.43 → 4.15/1.77/0.76 |
 
 Geometry worker-seconds and convergence passes were zero in both runs. Memory was sampled once per second across the host and its children, including workspace preparation; `uptime` was recorded before and after each command. All six P1 verdict files (unchanged, reorder and repeat in both runs) were byte-identical, SHA-256 `01e91342935f848f4793816fd13e0e38149d5ce982288ffd21525f831d5e0ab0`; they contain the refusal and no scored tasks. A current-rule-compatible benchmark input is needed before profiling or comparing measurement optimizations. The historical measurements below remain historical.
+
+A scored input exists in `bench-10day` (recorded 2026-12-01 on `40de9c35`; world retained as `runs/bench-10day-world-40de9c35/naloxone-native-10day`). With the `--run` and `--world` options, night 1 for P1 alone (four workers, 42 tasks on day 1) scored every task under both policies: unchanged 422 s cold (layout admission 368 worker-seconds of it), reorder 110 s, repeat 0.01 s from the verdict cache.
 
 ### Historical P1 benchmark
 
