@@ -2,19 +2,21 @@
  "schemaVersion": 1,
  "rule": "limit = max(measured vendor limit, most active targets in view (first viewport or fixed plus one scroll window, Lean G10) of the vendor release Program's dense layout with bounded lists over the retained recorded no-agent states)",
  "provenance": {
-  "generator": "dense-reference-v10",
-  "layoutExecutableSha256": "34a320635c107e8dd8171548dde7f7fb438488479da5489a6fb8920d4d5adf8d",
+  "generator": "dense-reference-v12",
+  "layoutExecutableSha256": "f575ed5138c4f60795c6b4a6e6ffe679120a364688e72a28e3e48bbc8c161ba2",
   "windowMirrorSha256": "9e4445a86b465c70e2892d0554eb5a44565182ded5fe79daf3974b2807248905",
-  "generatorSha256": "f9e69fd8f1c0797ca3b94f4040d3ac2b24b98a4c17042468b96e56b351d1d19c",
+  "generatorSha256": "18cf08d3a80e5af1b3dec39d554a58fe55e32256b7826aefa5f30c04b8edad73",
   "measuredSources": {
    "docs/audits/r5-per-screen.json": "fd229fb26454be5d56c752cf178de6f1c351978c61e87850e6f19def48ae68d3",
-   "docs/methods/lean-screen-density.json": "0f0bd37d48cc4f31c22ab99bdc57853f425e382e57bc7961a71b8d961ed1cb38"
+   "docs/methods/lean-screen-density.json": "7c1613ebdbf3248ae3bbcb86de3db2939887c5d098b60bf770824d9dfa2bcdd6"
   },
   "visitedSha256": {
-   "probe/merged-visited.json": "9c61c877390943e7c5da1cf0d349171fb4d5a5c4a0ccdf2d2ab68a91cb2eda56"
+   "probe/merged-visited.json": "9c61c877390943e7c5da1cf0d349171fb4d5a5c4a0ccdf2d2ab68a91cb2eda56",
+   "bench-10day-P2/visited.json": "ea802fd4f8255ea1083dbf3b65f8e0a87beec15df0024905490e61ab2f2a7430",
+   "bench-10day-P4/visited.json": "e3a7eee449e7341ae9ec4fad6d2a57c6eb31ce3449b551a627fbac6cf4892bfc"
   },
-  "days": 84,
-  "states": 132843,
+  "days": 104,
+  "states": 151134,
   "programs": {
    "core-10day/P1/day-2": {
     "release": "v1",
@@ -326,13 +328,13 @@
     "release": "v3",
     "arm": "no-agent",
     "programSha256": "4a27b2abf1bfb95af2f03666d65a48227f8a0f19acafca726411e38d1376ff85",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P1/day-2": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "e46950e0c01b1a677c982d7a386d72b3511b6f436a68f4613b3122880b0ef6ed",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P1/day-4": {
     "release": "v2",
@@ -344,13 +346,13 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "e46950e0c01b1a677c982d7a386d72b3511b6f436a68f4613b3122880b0ef6ed",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P1/day-1": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "e46950e0c01b1a677c982d7a386d72b3511b6f436a68f4613b3122880b0ef6ed",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P1/day-6": {
     "release": "v2",
@@ -374,7 +376,7 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "b6d4b15bc976f7101cd0207874f82d419c21e876d466cc70d08f45031ee10a0d",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P2/day-4": {
     "release": "v2",
@@ -386,55 +388,55 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "b6d4b15bc976f7101cd0207874f82d419c21e876d466cc70d08f45031ee10a0d",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P2/day-1": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "b6d4b15bc976f7101cd0207874f82d419c21e876d466cc70d08f45031ee10a0d",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-4": {
     "release": "v2",
     "arm": "no-agent",
     "programSha256": "f292f31ee1ee99abf11f07433cc5c04a3e61ce83ac85791160dd8107be4e9bdf",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-2": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "1d93c444411535f0d3300a7801b37dec56c03353373350271c6acd411f93cbba",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-6": {
     "release": "v2",
     "arm": "no-agent",
     "programSha256": "f292f31ee1ee99abf11f07433cc5c04a3e61ce83ac85791160dd8107be4e9bdf",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-7": {
     "release": "v3",
     "arm": "no-agent",
     "programSha256": "af4bfc168a03165baa7a3159a79dc5c9bb6237846ce694a0cce871e0ed17c4ea",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-3": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "1d93c444411535f0d3300a7801b37dec56c03353373350271c6acd411f93cbba",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-5": {
     "release": "v2",
     "arm": "no-agent",
     "programSha256": "f292f31ee1ee99abf11f07433cc5c04a3e61ce83ac85791160dd8107be4e9bdf",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P3/day-1": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "1d93c444411535f0d3300a7801b37dec56c03353373350271c6acd411f93cbba",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P4/day-7": {
     "release": "v3",
@@ -446,13 +448,13 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "6db4192e6b7d64a0b1e12b2e949e450e71290390067c71e249def043a8eb23a1",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P4/day-1": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "6db4192e6b7d64a0b1e12b2e949e450e71290390067c71e249def043a8eb23a1",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P4/day-5": {
     "release": "v2",
@@ -464,7 +466,7 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "6db4192e6b7d64a0b1e12b2e949e450e71290390067c71e249def043a8eb23a1",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P4/day-6": {
     "release": "v2",
@@ -482,7 +484,7 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "4ae4ea908306a204c13e294846722fb9675ab2e54ce66afdcb1874344f5c0924",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P5/day-5": {
     "release": "v2",
@@ -494,19 +496,19 @@
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "4ae4ea908306a204c13e294846722fb9675ab2e54ce66afdcb1874344f5c0924",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P5/day-1": {
     "release": "v1",
     "arm": "no-agent",
     "programSha256": "4ae4ea908306a204c13e294846722fb9675ab2e54ce66afdcb1874344f5c0924",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P5/day-7": {
     "release": "v3",
     "arm": "no-agent",
     "programSha256": "f53993065e773681b83b9281ebf1fe4827721d4364643334090f76aaab9dd05f",
-    "sameAsCurrentRelease": false
+    "sameAsCurrentRelease": true
    },
    "rules3-10day-invalid-simloop/P5/day-6": {
     "release": "v2",
@@ -519,6 +521,126 @@
     "arm": "no-agent",
     "programSha256": "90e20422a43c1aa491f78a66ddadde54ea89d0d59f8ba1faa7a291eb5ed82a68",
     "sameAsCurrentRelease": false
+   },
+   "bench-10day/P2/day-1": {
+    "release": "v1",
+    "arm": "no-agent",
+    "programSha256": "b6d4b15bc976f7101cd0207874f82d419c21e876d466cc70d08f45031ee10a0d",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-2": {
+    "release": "v1",
+    "arm": "no-agent",
+    "programSha256": "b6d4b15bc976f7101cd0207874f82d419c21e876d466cc70d08f45031ee10a0d",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-3": {
+    "release": "v1",
+    "arm": "no-agent",
+    "programSha256": "b6d4b15bc976f7101cd0207874f82d419c21e876d466cc70d08f45031ee10a0d",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-4": {
+    "release": "v2",
+    "arm": "no-agent",
+    "programSha256": "0acbffc766f0cf5ee193538f205a0365452f43037e0b9a8b3f7b53d63fb1ced0",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-5": {
+    "release": "v2",
+    "arm": "no-agent",
+    "programSha256": "0acbffc766f0cf5ee193538f205a0365452f43037e0b9a8b3f7b53d63fb1ced0",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-6": {
+    "release": "v2",
+    "arm": "no-agent",
+    "programSha256": "0acbffc766f0cf5ee193538f205a0365452f43037e0b9a8b3f7b53d63fb1ced0",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-7": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "a9e94882e85b2591c1272f89e3b52457eb71d18993dfab5ae8c23a3fa515e2a3",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-8": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "a9e94882e85b2591c1272f89e3b52457eb71d18993dfab5ae8c23a3fa515e2a3",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-9": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "a9e94882e85b2591c1272f89e3b52457eb71d18993dfab5ae8c23a3fa515e2a3",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P2/day-10": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "a9e94882e85b2591c1272f89e3b52457eb71d18993dfab5ae8c23a3fa515e2a3",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-1": {
+    "release": "v1",
+    "arm": "no-agent",
+    "programSha256": "6db4192e6b7d64a0b1e12b2e949e450e71290390067c71e249def043a8eb23a1",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-2": {
+    "release": "v1",
+    "arm": "no-agent",
+    "programSha256": "6db4192e6b7d64a0b1e12b2e949e450e71290390067c71e249def043a8eb23a1",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-3": {
+    "release": "v1",
+    "arm": "no-agent",
+    "programSha256": "6db4192e6b7d64a0b1e12b2e949e450e71290390067c71e249def043a8eb23a1",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-4": {
+    "release": "v2",
+    "arm": "no-agent",
+    "programSha256": "88a988ffbeafe36902fa048a8b19bad1cee65db2e382e972de37816159878e85",
+    "sameAsCurrentRelease": false
+   },
+   "bench-10day/P4/day-5": {
+    "release": "v2",
+    "arm": "no-agent",
+    "programSha256": "88a988ffbeafe36902fa048a8b19bad1cee65db2e382e972de37816159878e85",
+    "sameAsCurrentRelease": false
+   },
+   "bench-10day/P4/day-6": {
+    "release": "v2",
+    "arm": "no-agent",
+    "programSha256": "88a988ffbeafe36902fa048a8b19bad1cee65db2e382e972de37816159878e85",
+    "sameAsCurrentRelease": false
+   },
+   "bench-10day/P4/day-7": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "49484aca5d61dde1027244c4110aca9132903cf1b605c5a8e8e90d7304234261",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-8": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "49484aca5d61dde1027244c4110aca9132903cf1b605c5a8e8e90d7304234261",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-9": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "49484aca5d61dde1027244c4110aca9132903cf1b605c5a8e8e90d7304234261",
+    "sameAsCurrentRelease": true
+   },
+   "bench-10day/P4/day-10": {
+    "release": "v3",
+    "arm": "no-agent",
+    "programSha256": "49484aca5d61dde1027244c4110aca9132903cf1b605c5a8e8e90d7304234261",
+    "sameAsCurrentRelease": true
    }
   }
  },
@@ -750,27 +872,37 @@
    "vendorDense": 9,
    "firstViewport": 9,
    "scrollWindow": 9,
-   "shapes": 116,
+   "shapes": 170,
+   "applied": "measured"
+  },
+  "v1/P2/home": {
+   "limit": 10,
+   "measured": 10,
+   "measuredSource": "runs/rules4-10day/reports/screens/P2/v0/b8efa117c7bb87c5b2c77d5df392e54f99020f615fc9930cd0f6034b6ba5773d.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.2958e58cf6deac7d22bb035f2c7597f49fd07e9be0c95124951cfa55ae81a482/screen-policy.json",
+   "vendorDense": 10,
+   "firstViewport": 10,
+   "scrollWindow": 10,
+   "shapes": 1,
    "applied": "measured"
   },
   "v1/P2/w3Disposition": {
-   "limit": 32,
+   "limit": 35,
    "measured": 32,
    "measuredSource": "runs/rules4-10day/reports/screens/P2/v0/b8efa117c7bb87c5b2c77d5df392e54f99020f615fc9930cd0f6034b6ba5773d.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.2958e58cf6deac7d22bb035f2c7597f49fd07e9be0c95124951cfa55ae81a482/screen-policy.json",
-   "vendorDense": 31,
+   "vendorDense": 35,
    "firstViewport": 30,
-   "scrollWindow": 31,
-   "shapes": 348,
-   "applied": "measured"
+   "scrollWindow": 35,
+   "shapes": 525,
+   "applied": "vendor-dense"
   },
   "v1/P2/w3Orders": {
    "limit": 56,
    "measured": 56,
    "measuredSource": "runs/rules4-10day/reports/screens/P2/v0/b8efa117c7bb87c5b2c77d5df392e54f99020f615fc9930cd0f6034b6ba5773d.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.2958e58cf6deac7d22bb035f2c7597f49fd07e9be0c95124951cfa55ae81a482/screen-policy.json",
    "vendorDense": 52,
-   "firstViewport": 41,
+   "firstViewport": 42,
    "scrollWindow": 52,
-   "shapes": 3268,
+   "shapes": 5111,
    "applied": "measured"
   },
   "v1/P2/w3Provider": {
@@ -780,7 +912,7 @@
    "vendorDense": 23,
    "firstViewport": 22,
    "scrollWindow": 23,
-   "shapes": 348,
+   "shapes": 516,
    "applied": "vendor-dense"
   },
   "v1/P2/w3Sign": {
@@ -790,7 +922,7 @@
    "vendorDense": 31,
    "firstViewport": 18,
    "scrollWindow": 31,
-   "shapes": 314,
+   "shapes": 500,
    "applied": "vendor-dense"
   },
   "v1/P2/w3TrackBoard": {
@@ -800,7 +932,7 @@
    "vendorDense": 28,
    "firstViewport": 28,
    "scrollWindow": 28,
-   "shapes": 2,
+   "shapes": 4,
    "applied": "vendor-dense"
   },
   "v1/P2/w3Triage": {
@@ -810,7 +942,7 @@
    "vendorDense": 41,
    "firstViewport": 37,
    "scrollWindow": 41,
-   "shapes": 212,
+   "shapes": 323,
    "applied": "measured"
   },
   "v1/P2/workspace:edTrackBoard": {
@@ -818,9 +950,9 @@
    "measured": 15,
    "measuredSource": "Lean default (no per-screen measurement)",
    "vendorDense": 25,
-   "firstViewport": 24,
+   "firstViewport": 25,
    "scrollWindow": 25,
-   "shapes": 8,
+   "shapes": 11,
    "applied": "vendor-dense"
   },
   "v1/P3/chartHistory": {
@@ -920,7 +1052,7 @@
    "vendorDense": 23,
    "firstViewport": 23,
    "scrollWindow": 23,
-   "shapes": 4,
+   "shapes": 5,
    "applied": "vendor-dense"
   },
   "v1/P4/chartSummary": {
@@ -930,7 +1062,7 @@
    "vendorDense": 11,
    "firstViewport": 11,
    "scrollWindow": 11,
-   "shapes": 120,
+   "shapes": 159,
    "applied": "measured"
   },
   "v1/P4/home": {
@@ -940,7 +1072,7 @@
    "vendorDense": 12,
    "firstViewport": 12,
    "scrollWindow": 12,
-   "shapes": 26,
+   "shapes": 36,
    "applied": "measured"
   },
   "v1/P4/w5Close": {
@@ -948,9 +1080,9 @@
    "measured": 28,
    "measuredSource": "runs/rules4-10day/reports/screens/P4/v0/3360263db67fd99f4cbee75d05fc5f3fcfb0b11a645a0a7d747090875ed195ab.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.9121d0f6bfadba1478a52849a76f0af42442bc51835fe2177bc6b11175557b8f/screen-policy.json",
    "vendorDense": 27,
-   "firstViewport": 19,
+   "firstViewport": 27,
    "scrollWindow": 27,
-   "shapes": 370,
+   "shapes": 492,
    "applied": "measured"
   },
   "v1/P4/w5Growth": {
@@ -970,7 +1102,7 @@
    "vendorDense": 23,
    "firstViewport": 19,
    "scrollWindow": 23,
-   "shapes": 98,
+   "shapes": 145,
    "applied": "measured"
   },
   "v1/P4/w5Note": {
@@ -980,7 +1112,7 @@
    "vendorDense": 24,
    "firstViewport": 20,
    "scrollWindow": 24,
-   "shapes": 104,
+   "shapes": 134,
    "applied": "measured"
   },
   "v1/P4/w5Orders": {
@@ -990,7 +1122,7 @@
    "vendorDense": 42,
    "firstViewport": 38,
    "scrollWindow": 42,
-   "shapes": 632,
+   "shapes": 912,
    "applied": "measured"
   },
   "v1/P4/w5Rooming": {
@@ -1000,7 +1132,7 @@
    "vendorDense": 38,
    "firstViewport": 34,
    "scrollWindow": 38,
-   "shapes": 338,
+   "shapes": 456,
    "applied": "measured"
   },
   "v1/P4/w5Sign": {
@@ -1010,7 +1142,7 @@
    "vendorDense": 25,
    "firstViewport": 17,
    "scrollWindow": 25,
-   "shapes": 118,
+   "shapes": 178,
    "applied": "measured"
   },
   "v1/P4/workspace:scheduleTasks": {
@@ -1020,7 +1152,7 @@
    "vendorDense": 23,
    "firstViewport": 23,
    "scrollWindow": 23,
-   "shapes": 10,
+   "shapes": 12,
    "applied": "vendor-dense"
   },
   "v1/P5/chartSummary": {
@@ -1453,6 +1585,16 @@
    "shapes": 8,
    "applied": "vendor-dense"
   },
+  "v2/P2/chartHistory": {
+   "limit": 23,
+   "measured": 20,
+   "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v1/5439dc94598b8609c38674e257012f62350ab582d9fca97890d9f6983ae62c31.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
+   "vendorDense": 23,
+   "firstViewport": 23,
+   "scrollWindow": 23,
+   "shapes": 1,
+   "applied": "vendor-dense"
+  },
   "v2/P2/chartSummary": {
    "limit": 9,
    "measured": 9,
@@ -1460,7 +1602,7 @@
    "vendorDense": 9,
    "firstViewport": 9,
    "scrollWindow": 9,
-   "shapes": 110,
+   "shapes": 152,
    "applied": "measured"
   },
   "v2/P2/w3Disposition": {
@@ -1470,7 +1612,7 @@
    "vendorDense": 35,
    "firstViewport": 30,
    "scrollWindow": 35,
-   "shapes": 324,
+   "shapes": 462,
    "applied": "vendor-dense"
   },
   "v2/P2/w3Orders": {
@@ -1480,7 +1622,7 @@
    "vendorDense": 52,
    "firstViewport": 41,
    "scrollWindow": 52,
-   "shapes": 3520,
+   "shapes": 4868,
    "applied": "measured"
   },
   "v2/P2/w3OrderSets": {
@@ -1488,9 +1630,9 @@
    "measured": 61,
    "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v1/5439dc94598b8609c38674e257012f62350ab582d9fca97890d9f6983ae62c31.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
    "vendorDense": 46,
-   "firstViewport": 36,
+   "firstViewport": 37,
    "scrollWindow": 46,
-   "shapes": 2,
+   "shapes": 3,
    "applied": "measured"
   },
   "v2/P2/w3Provider": {
@@ -1500,7 +1642,7 @@
    "vendorDense": 23,
    "firstViewport": 22,
    "scrollWindow": 23,
-   "shapes": 324,
+   "shapes": 450,
    "applied": "vendor-dense"
   },
   "v2/P2/w3Sign": {
@@ -1510,7 +1652,7 @@
    "vendorDense": 31,
    "firstViewport": 18,
    "scrollWindow": 31,
-   "shapes": 340,
+   "shapes": 481,
    "applied": "vendor-dense"
   },
   "v2/P2/w3TrackBoard": {
@@ -1530,7 +1672,7 @@
    "vendorDense": 41,
    "firstViewport": 37,
    "scrollWindow": 41,
-   "shapes": 216,
+   "shapes": 299,
    "applied": "measured"
   },
   "v2/P2/workspace:edTrackBoard": {
@@ -1540,7 +1682,7 @@
    "vendorDense": 25,
    "firstViewport": 24,
    "scrollWindow": 25,
-   "shapes": 8,
+   "shapes": 10,
    "applied": "vendor-dense"
   },
   "v2/P3/chartHistory": {
@@ -1633,6 +1775,16 @@
    "shapes": 12,
    "applied": "measured"
   },
+  "v2/P4/chartHistory": {
+   "limit": 20,
+   "measured": 20,
+   "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P4/v1/1e1489daa03f127cc40ffb0516a19ae2eb34b88f40febeb51662f7ae8cfc904b.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.94a3d5fda567837acc3048b5242e1b23ea1b2bb92b6cd8bc1c6eae9b3678ae1e/screen-policy.json",
+   "vendorDense": 19,
+   "firstViewport": 19,
+   "scrollWindow": 19,
+   "shapes": 1,
+   "applied": "measured"
+  },
   "v2/P4/chartSummary": {
    "limit": 11,
    "measured": 11,
@@ -1640,7 +1792,7 @@
    "vendorDense": 11,
    "firstViewport": 11,
    "scrollWindow": 11,
-   "shapes": 108,
+   "shapes": 137,
    "applied": "measured"
   },
   "v2/P4/home": {
@@ -1650,7 +1802,7 @@
    "vendorDense": 12,
    "firstViewport": 12,
    "scrollWindow": 12,
-   "shapes": 20,
+   "shapes": 27,
    "applied": "measured"
   },
   "v2/P4/w2Inbox": {
@@ -1660,7 +1812,7 @@
    "vendorDense": 19,
    "firstViewport": 19,
    "scrollWindow": 19,
-   "shapes": 2,
+   "shapes": 3,
    "applied": "measured"
   },
   "v2/P4/w5Close": {
@@ -1670,7 +1822,7 @@
    "vendorDense": 31,
    "firstViewport": 31,
    "scrollWindow": 31,
-   "shapes": 364,
+   "shapes": 468,
    "applied": "vendor-dense"
   },
   "v2/P4/w5Growth": {
@@ -1680,7 +1832,7 @@
    "vendorDense": 14,
    "firstViewport": 14,
    "scrollWindow": 14,
-   "shapes": 6,
+   "shapes": 10,
    "applied": "measured"
   },
   "v2/P4/w5Immunizations": {
@@ -1690,7 +1842,7 @@
    "vendorDense": 33,
    "firstViewport": 32,
    "scrollWindow": 33,
-   "shapes": 56,
+   "shapes": 80,
    "applied": "vendor-dense"
   },
   "v2/P4/w5Note": {
@@ -1700,7 +1852,7 @@
    "vendorDense": 24,
    "firstViewport": 20,
    "scrollWindow": 24,
-   "shapes": 100,
+   "shapes": 127,
    "applied": "measured"
   },
   "v2/P4/w5Orders": {
@@ -1710,7 +1862,7 @@
    "vendorDense": 41,
    "firstViewport": 37,
    "scrollWindow": 41,
-   "shapes": 576,
+   "shapes": 774,
    "applied": "measured"
   },
   "v2/P4/w5Rooming": {
@@ -1720,7 +1872,7 @@
    "vendorDense": 38,
    "firstViewport": 34,
    "scrollWindow": 38,
-   "shapes": 312,
+   "shapes": 411,
    "applied": "measured"
   },
   "v2/P4/w5Sign": {
@@ -1730,7 +1882,7 @@
    "vendorDense": 25,
    "firstViewport": 25,
    "scrollWindow": 25,
-   "shapes": 122,
+   "shapes": 166,
    "applied": "measured"
   },
   "v2/P4/w7Queue": {
@@ -1740,7 +1892,7 @@
    "vendorDense": 18,
    "firstViewport": 18,
    "scrollWindow": 18,
-   "shapes": 2,
+   "shapes": 4,
    "applied": "measured"
   },
   "v2/P4/workspace:scheduleTasks": {
@@ -1750,7 +1902,7 @@
    "vendorDense": 23,
    "firstViewport": 23,
    "scrollWindow": 23,
-   "shapes": 8,
+   "shapes": 11,
    "applied": "vendor-dense"
   },
   "v2/P5/chartSummary": {
@@ -2170,17 +2322,27 @@
    "vendorDense": 9,
    "firstViewport": 9,
    "scrollWindow": 9,
-   "shapes": 59,
+   "shapes": 111,
+   "applied": "measured"
+  },
+  "v3/P2/home": {
+   "limit": 10,
+   "measured": 10,
+   "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v2/f687b7ad374e8523a1c6b5e46f15fbe7f5ddc067a5b07738d4f723d1fb174a46.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
+   "vendorDense": 10,
+   "firstViewport": 10,
+   "scrollWindow": 10,
+   "shapes": 1,
    "applied": "measured"
   },
   "v3/P2/w3Disposition": {
-   "limit": 34,
+   "limit": 35,
    "measured": 32,
    "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v2/f687b7ad374e8523a1c6b5e46f15fbe7f5ddc067a5b07738d4f723d1fb174a46.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
-   "vendorDense": 34,
+   "vendorDense": 35,
    "firstViewport": 30,
-   "scrollWindow": 34,
-   "shapes": 177,
+   "scrollWindow": 35,
+   "shapes": 354,
    "applied": "vendor-dense"
   },
   "v3/P2/w3Orders": {
@@ -2190,7 +2352,7 @@
    "vendorDense": 46,
    "firstViewport": 43,
    "scrollWindow": 46,
-   "shapes": 1988,
+   "shapes": 3807,
    "applied": "measured"
   },
   "v3/P2/w3OrderSets": {
@@ -2200,17 +2362,17 @@
    "vendorDense": 49,
    "firstViewport": 42,
    "scrollWindow": 49,
-   "shapes": 1,
+   "shapes": 5,
    "applied": "measured"
   },
   "v3/P2/w3Provider": {
-   "limit": 22,
+   "limit": 23,
    "measured": 18,
    "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v2/f687b7ad374e8523a1c6b5e46f15fbe7f5ddc067a5b07738d4f723d1fb174a46.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
-   "vendorDense": 22,
+   "vendorDense": 23,
    "firstViewport": 22,
-   "scrollWindow": 22,
-   "shapes": 177,
+   "scrollWindow": 23,
+   "shapes": 341,
    "applied": "vendor-dense"
   },
   "v3/P2/w3Sign": {
@@ -2218,10 +2380,20 @@
    "measured": 26,
    "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v2/f687b7ad374e8523a1c6b5e46f15fbe7f5ddc067a5b07738d4f723d1fb174a46.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
    "vendorDense": 31,
-   "firstViewport": 17,
+   "firstViewport": 21,
    "scrollWindow": 31,
-   "shapes": 181,
+   "shapes": 352,
    "applied": "vendor-dense"
+  },
+  "v3/P2/w3TrackBoard": {
+   "limit": 24,
+   "measured": 24,
+   "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P2/v2/f687b7ad374e8523a1c6b5e46f15fbe7f5ddc067a5b07738d4f723d1fb174a46.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.158cc7c1b3d7358fb8290fa39cb962fb0291dff25759091dbf200621b8ea0152/screen-policy.json",
+   "vendorDense": 24,
+   "firstViewport": 24,
+   "scrollWindow": 24,
+   "shapes": 1,
+   "applied": "measured"
   },
   "v3/P2/w3Triage": {
    "limit": 44,
@@ -2230,7 +2402,7 @@
    "vendorDense": 41,
    "firstViewport": 37,
    "scrollWindow": 41,
-   "shapes": 113,
+   "shapes": 216,
    "applied": "measured"
   },
   "v3/P2/workspace:edTrackBoard": {
@@ -2240,7 +2412,7 @@
    "vendorDense": 23,
    "firstViewport": 23,
    "scrollWindow": 23,
-   "shapes": 4,
+   "shapes": 6,
    "applied": "vendor-dense"
   },
   "v3/P3/chartHistory": {
@@ -2334,14 +2506,14 @@
    "applied": "measured"
   },
   "v3/P4/chartHistory": {
-   "limit": 20,
+   "limit": 23,
    "measured": 20,
    "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P4/v2/7c76fea9bd1e658e7cd5bea4e1dc15f3d7a85ab1ee4e0359f64c6f75a9187835.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.1344b7fd9f1af8e85a9f6f3135da38aacc3f295faa92165600a09540358d04ed/screen-policy.json",
-   "vendorDense": 19,
-   "firstViewport": 19,
-   "scrollWindow": 19,
-   "shapes": 3,
-   "applied": "measured"
+   "vendorDense": 23,
+   "firstViewport": 23,
+   "scrollWindow": 23,
+   "shapes": 4,
+   "applied": "vendor-dense"
   },
   "v3/P4/chartSummary": {
    "limit": 11,
@@ -2350,7 +2522,7 @@
    "vendorDense": 11,
    "firstViewport": 11,
    "scrollWindow": 11,
-   "shapes": 76,
+   "shapes": 110,
    "applied": "measured"
   },
   "v3/P4/home": {
@@ -2360,7 +2532,7 @@
    "vendorDense": 12,
    "firstViewport": 12,
    "scrollWindow": 12,
-   "shapes": 13,
+   "shapes": 19,
    "applied": "measured"
   },
   "v3/P4/w5Close": {
@@ -2370,7 +2542,17 @@
    "vendorDense": 27,
    "firstViewport": 27,
    "scrollWindow": 27,
-   "shapes": 270,
+   "shapes": 401,
+   "applied": "measured"
+  },
+  "v3/P4/w5Growth": {
+   "limit": 23,
+   "measured": 23,
+   "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P4/v2/7c76fea9bd1e658e7cd5bea4e1dc15f3d7a85ab1ee4e0359f64c6f75a9187835.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.1344b7fd9f1af8e85a9f6f3135da38aacc3f295faa92165600a09540358d04ed/screen-policy.json",
+   "vendorDense": 14,
+   "firstViewport": 14,
+   "scrollWindow": 14,
+   "shapes": 1,
    "applied": "measured"
   },
   "v3/P4/w5Immunizations": {
@@ -2380,7 +2562,7 @@
    "vendorDense": 23,
    "firstViewport": 19,
    "scrollWindow": 23,
-   "shapes": 30,
+   "shapes": 44,
    "applied": "measured"
   },
   "v3/P4/w5Note": {
@@ -2390,17 +2572,17 @@
    "vendorDense": 24,
    "firstViewport": 20,
    "scrollWindow": 24,
-   "shapes": 75,
+   "shapes": 108,
    "applied": "measured"
   },
   "v3/P4/w5Orders": {
    "limit": 52,
    "measured": 52,
    "measuredSource": "runs/rules3-10day-invalid-simloop/reports/screens/P4/v2/7c76fea9bd1e658e7cd5bea4e1dc15f3d7a85ab1ee4e0359f64c6f75a9187835.4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.1344b7fd9f1af8e85a9f6f3135da38aacc3f295faa92165600a09540358d04ed/screen-policy.json",
-   "vendorDense": 42,
+   "vendorDense": 43,
    "firstViewport": 38,
-   "scrollWindow": 42,
-   "shapes": 486,
+   "scrollWindow": 43,
+   "shapes": 849,
    "applied": "measured"
   },
   "v3/P4/w5Rooming": {
@@ -2410,7 +2592,7 @@
    "vendorDense": 38,
    "firstViewport": 34,
    "scrollWindow": 38,
-   "shapes": 212,
+   "shapes": 330,
    "applied": "measured"
   },
   "v3/P4/w5Sign": {
@@ -2420,7 +2602,7 @@
    "vendorDense": 25,
    "firstViewport": 17,
    "scrollWindow": 25,
-   "shapes": 87,
+   "shapes": 155,
    "applied": "measured"
   },
   "v3/P4/workspace:scheduleTasks": {
@@ -2430,7 +2612,7 @@
    "vendorDense": 22,
    "firstViewport": 22,
    "scrollWindow": 22,
-   "shapes": 5,
+   "shapes": 7,
    "applied": "vendor-dense"
   },
   "v3/P5/chartHistory": {

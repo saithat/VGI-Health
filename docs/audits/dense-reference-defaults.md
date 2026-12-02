@@ -146,9 +146,10 @@ v1/v3 and P5 v2) and the ED track board (15 → 25). 120,591 of the 132,843
 states (90.8%) stay within the measured limit; v8 without paging refused
 4.7% at it. The pager's four targets account for part of the excess, the dense
 placement of navigation and tabs for the rest; the probe does not separate
-them. None of the 84 retained no-agent Programs equals today's release export
-byte for byte (later vendor fixes); the limits are those of the recorded vendor
-layouts.
+them. 21 of the 84 retained no-agent Programs equal today's release export in
+content; the rest predate later vendor fixes. (An earlier version of this audit
+said none did: the comparison was sensitive to JSON key order, fixed
+2026-12-02.) The limits are those of the recorded vendor layouts.
 
 **v10 Lean-mode initialization (before the alert occurrence fix).** A one-day replayed run (`run-days --screens
 lean --backend replay --days 1 --personas P1,P5 --seed-policy none`, no model

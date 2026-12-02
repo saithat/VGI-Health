@@ -320,11 +320,19 @@ candidate's own layout never sets a limit. `limitFor`, the agent's
 `vendorDensityLimits` and the painter's `referenceLimit` read it first and
 report which limit applied; Lean-mode run manifests fingerprint it.
 
-The current file covers all 84 retained persona-days (132,843 states, 218
-release/persona/screen keys). 101 keys take the vendor layout's larger value,
+The current file covers 104 retained persona-days (151,134 states, 224
+release/persona/screen keys). 104 keys take the vendor layout's larger value,
 most of them by a few targets; the largest steps are the result review
 (`w2Result`, 11 → 23) and the ED track board (15 → 25). Screens it does not
 cover keep the measured limit.
+
+The 20 added days are the `bench-10day` no-agent arm for P2 and P4, recorded
+after the v2/v3 P2/P4 vendor Programs changed (`e5d4aefc`), so those Programs'
+current layouts are measured. Its world is retained as
+`runs/bench-10day-world-40de9c35`; pass `--world` to `visited.mjs`. Effective
+limit changes: P2 `w3Disposition` v1 32 → 35 and v3 34 → 35, P2 v3
+`w3Provider` 22 → 23, P2 v2 and P4 v3 `chartHistory` 20 → 23. New
+specification for owner review.
 
 ## Default integration evidence
 

@@ -42,7 +42,9 @@ const programs={};
 for(const d of days) {
   const programFile=join(opts['recordings-root']??'/home/saithat/Projects/VGI-Health','runs',d.run,'no-agent/days',`day-${String(d.day).padStart(2,'0')}`,`${d.persona}.program.json`);
   const program=read(programFile),release=read(`releases/${program.specVersion}/personas/${d.persona}.json`);
-  const normal=p=>{const {id,owner,version:_,...rest}=p;return digest(rest);};
+  // Key order differs between a recorded Program and its release file; compare content.
+  const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+  const normal=p=>{const {id,owner,version:_,...rest}=p;return digest(sorted(rest));};
   programs[`${d.run}/${d.persona}/day-${d.day}`]={release:program.specVersion,arm:'no-agent',programSha256:digest(program),sameAsCurrentRelease:normal(program)===normal(release)};
 }
 const result={schemaVersion:1,
