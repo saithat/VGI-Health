@@ -20,11 +20,12 @@ structure Input where
   events : Array TraceEvent
   projection : Render.Fhir.FactsInput
   startMinute : Nat
+  actor : Option String := none
   deriving FromJson
 
 def replay (sp : Spec) (prog : Program) (i : Input) : IO Unit := do
   let display := (← Cli.Sim.ioExcept (Render.Fhir.runFacts i.projection)).display
-  let user : User := { id := prog.owner, role := prog.role }
+  let user : User := { id := i.actor.getD prog.owner, role := prog.role }
   let out ← IO.getStdout
   let mut count := 0
   for segment in i.segments do

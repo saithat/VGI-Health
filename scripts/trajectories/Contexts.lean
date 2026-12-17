@@ -12,12 +12,14 @@ def main (args : List String) : IO UInt32 := do
   let prog ← Ehr.Cli.Sim.readAs Program programPath
   let day ← Ehr.Cli.Sim.readAs DayResult dayPath
   let rawFacts ← Ehr.Cli.Sim.loadFacts root world schedule
-  let user : User := { id := prog.owner, role := prog.role }
   let mut receipts : List (String × List Receipt) := []
   let mut tasks : List Json := []
   let ordered := day.tasks.filterMap fun row => schedule.tasks.find? (·.id == row.task)
   for task in ordered do
-    let startMs := (day.workload?.bind fun w => (w.timings.find? (·.task == task.id)).bind (·.startMs?)).getD (task.startMin * 60000)
+    let timing := day.workload?.bind fun w => w.timings.find? (·.task == task.id)
+    let startMs := (timing.bind (·.startMs?)).getD (task.startMin * 60000)
+    let actorId := (timing.bind (·.actor?)).filter (!·.isEmpty) |>.getD prog.owner
+    let user : User := { id := actorId, role := prog.role }
     let task := { task with startMin := startMs / 60000 }
     let raw := (rawFacts.lookup task.id).getD default
     let facts := { raw with
@@ -55,7 +57,7 @@ def main (args : List String) : IO UInt32 := do
     if !remaining.isEmpty && divergence.isNone then
       divergence := some (Json.mkObj [("eventIndex", toJson offset), ("reason", toJson "unconsumed events after all clinical episodes")])
     receipts := (task.patientId, state.receipts) :: receipts.filter (·.1 != task.patientId)
-    tasks := tasks ++ [Json.mkObj [("id", toJson task.id), ("segments", toJson segments),
+    tasks := tasks ++ [Json.mkObj [("id", toJson task.id), ("actor", toJson actorId), ("segments", toJson segments),
       ("nativeMismatch", toJson divergence), ("eventsVerified", toJson offset)]]
   IO.FS.writeFile output (toJson tasks).compress
   return 0

@@ -65,6 +65,7 @@ const record = z.record(z.string(), z.unknown());
 const contextsSchema = z.array(
   z.object({
     id: z.string(),
+    actor: z.string().optional(),
     nativeMismatch: z.unknown(),
     segments: z.array(
       z.object({
@@ -219,7 +220,7 @@ export async function traceStates(
             const common = {
               spec: input.spec,
               program,
-              user: { id: program.owner, role: program.role },
+              user: { id: context.actor ?? program.owner, role: program.role },
               facts: segment.facts,
               display,
             };
@@ -285,6 +286,7 @@ export async function traceStates(
           projection,
           segments: context.segments,
           startMinute: Math.floor(startMs / 60000),
+          ...(context.actor ? { actor: context.actor } : {}),
           events: events.map((e) => e.event),
         }) + "\n",
       );

@@ -455,7 +455,8 @@ export async function runDays(opts: RunOptions): Promise<RunSummary> {
         await writeJson(baselineFile.replace('.json','.program.json'), canonical);
         await writeJson(baselineFile, baseline);
       }
-      await noAgentDay(deps,view,await releaseForPersona(inForce,id),schedule,!Object.values(releaseDays).includes(day)?null:makeHoldout(deps,view,await validationSchedules(Math.max(1,day-1),d=>world.schedule(d,id)),boundedTrainMemory.get(id)));
+      const dayWorkload = !Object.values(releaseDays).includes(day) ? undefined : (await Promise.all(Array.from({length: world.manifest.days}, (_, i) => world.schedule(i + 1, id)))).flatMap(s => s?.tasks ?? []);
+      await noAgentDay(deps,view,await releaseForPersona(inForce,id),schedule,!Object.values(releaseDays).includes(day)?null:makeHoldout(deps,view,await validationSchedules(Math.max(1,day-1),d=>world.schedule(d,id)),boundedTrainMemory.get(id)),dayWorkload);
       const m = result.tasks.reduce((a, t) => ({ c: a.c + t.clicks, k: a.k + t.keystrokes, s: a.s + t.scrolls, t: a.t + t.klmDeciSec }), { c: 0, k: 0, s: 0, t: 0 });
       const baseline = await readJson(baselineFile, dayResultSchema);
       const controlFile = path.join(dir,'no-agent/days',`day-${String(day).padStart(2,'0')}`,`${id}.json`);
@@ -489,7 +490,7 @@ export async function runDays(opts: RunOptions): Promise<RunSummary> {
       if(next) {
         const nextSchedule=await world.schedule(day+1,id);
         if(!nextSchedule)throw Error(`Missing no-agent reference schedule ${id}/${day+1}`);
-        await noAgentDay(deps,view,next,nextSchedule,makeHoldout(deps,view,await validationSchedules(day,d=>world.schedule(d,id)),boundedTrainMemory.get(id)));
+        await noAgentDay(deps,view,next,nextSchedule,makeHoldout(deps,view,await validationSchedules(day,d=>world.schedule(d,id)),boundedTrainMemory.get(id)),declaredWorkload);
       }
       if (opts.resume && existsSync(store.decisionPath(day, id))) {
         const record = await store.readDecision(day, id);

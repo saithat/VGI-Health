@@ -11,7 +11,7 @@ import {certificateSchema,programSchema,type DaySchedule} from './schema.js';
 import type {Release} from './releases.js';
 import type {PersonaView} from './prompts.js';
 import {pad2,readJson,writeJson} from './util.js';
-export async function noAgentDay(deps:LoopDeps,persona:PersonaView,release:Release,schedule:DaySchedule,holdout:Holdout|null) {
+export async function noAgentDay(deps:LoopDeps,persona:PersonaView,release:Release,schedule:DaySchedule,holdout:Holdout|null,workload?:DaySchedule['tasks']) {
  const armDir=path.join(deps.store.dir,'no-agent'), armStore=new RunStore(armDir,path.join(armDir,'custom'),deps.screens.mode==='lean');
  const day=schedule.day, file=path.join(armDir,'days',`day-${pad2(day)}`,`${persona.id}.json`);
  if(existsSync(file))return readJson(file,dayResultSchema);
@@ -21,7 +21,7 @@ export async function noAgentDay(deps:LoopDeps,persona:PersonaView,release:Relea
  if(program.specVersion!==release.specVersion){
   if(!holdout)throw Error('Vendor migration requires validation');
   const canonical={...personalize(release.canonical,persona.params,persona.userId),id:program.id,version:program.version+1,specVersion:release.specVersion};
-  const gate={specVersion:release.specVersion,prev:program,canonical:release.canonical,nextVersion:program.version+1};
+  const gate={specVersion:release.specVersion,prev:program,canonical:release.canonical,nextVersion:program.version+1,...(workload?{workload}:{})};
   const restamped=await checkPatch(deps.ehr,program,[],gate);
   const attempts:unknown[]=[];
   let accepted=false;
@@ -36,7 +36,7 @@ export async function noAgentDay(deps:LoopDeps,persona:PersonaView,release:Relea
    const fallback=candidate===canonical;
    const validation=await holdout.validate(canonical,candidate,release.specVersion).catch(error=>{if(error instanceof InfrastructureError)throw error;attempts.push({fallback,error:String(error)});return null;});
    if(!completionOk(validation)||!learnabilityOk(validation)){attempts.push({fallback,reason:'validation incomplete'});continue;}
-   const checked=await deps.ehr.check({specVersion:release.specVersion,program:candidate,prev:fallback?canonical:gate.prev,canonical:release.canonical});
+   const checked=await deps.ehr.check({specVersion:release.specVersion,program:candidate,prev:fallback?canonical:gate.prev,canonical:release.canonical,...(workload?{workload}:{})});
    if(checked!=='ok'){attempts.push({fallback,check:checked});continue;}
    const deployed=await deployVersion({...deps,store:armStore},persona.id,candidate,{...gate,referenceProgram:candidate,prev:fallback?canonical:gate.prev,validation});
    attempts.push({fallback,validation,deployed});
