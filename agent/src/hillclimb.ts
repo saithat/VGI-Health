@@ -58,7 +58,7 @@ export const estimateInstruction =
 export const keepClimbingInstruction =
   "A passing measure is a step, not the finish. Keep the passing patch as your new working base and look for the next improvement on top of it. Re-measure the combined patch against the deployed version. Once further changes stop helping, finish with `night done` on the best combined patch.";
 export function climbReadme(persona: string, role: string, search: "first" | "climb" = "first") {
-  return `You are redesigning the EHR for ${persona}, a simulated ${role}. Reduce expert modeled time over all observed days, with full completion and no modeled-time increase for either clinician. The checker enforces the clinical and screen rules.
+  return `You are redesigning the EHR for ${persona}, a simulated ${role}. Reduce expert modeled time over all observed days, with full completion and no modeled-time increase for either clinician. The checker enforces the clinical and screen rules. Component \`hotkey\` fields are immutable; optimize layout and workflow structure rather than keyboard shortcuts.
 
 persona.json describes this clinician. days/N.json contains their recorded tasks and trace on the program in versions/V.json. program.json is your working copy of the deployed program, including its layouts. spec.json is the active rulebook.
 

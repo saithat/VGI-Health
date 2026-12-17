@@ -215,7 +215,14 @@ def act (ctx : Context) (params : PersonaParams) (task : Task) (r : Runner)
   let mut out := { r with episode := interruptionCheckpoint ctx task r.episode }
   let ctx := currentContext ctx out.episode
   let c? := (eventComp e).bind (shownComp? ctx.sp ctx.prog ctx.facts out.episode.state)
-  let (ops, rng) := actionOps ctx params out.episode.state e out.episode.rng (task.choices.noteTexts?.getD [])
+  -- New specification for owner review: a bounded clinician uses a button's
+  -- hotkey only once memory for that control is confident (no day-1 adoption).
+  let allowHotkey := match c? with
+    | some c =>
+        let key := semanticKey c
+        (out.memory.entries.find? (·.key == key)).any (confident task.day ·)
+    | none => false
+  let (ops, rng) := actionOps ctx params out.episode.state e out.episode.rng (task.choices.noteTexts?.getD []) allowHotkey
   if let some c := c? then
     let p := placement ctx out.episode.state c
     if ops.contains .point then

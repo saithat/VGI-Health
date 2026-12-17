@@ -50,11 +50,11 @@ Lean types; JSON uses constructor-keyed objects ({"field": {"element": "...", "s
 - Enter once: no element may be asked twice on one path unless the later one is a pre-filled link or copy.
 - Alerts: the interpreter opens condition-triggered interruptive alerts at the commit automatically, even when the component has popup=false. popup=true requests an immediate screen popup and is rejected for interruptive alerts by noFalseAlarms. Preserve certified interruptive alert components and their popup=false settings; passive alerts never pop up. Removable-tier alerts may be made passive or removed. Do not bundle unrelated safety or macro edits into workflow optimizations.
 - Every commit stays reachable from the start screen, and every screen keeps the patient banner.
-- Do not edit the program's id, version, owner, role, or specVersion; the loop sets them. The shared patientSelection binding is immutable and must remain enabled.
+- Do not edit the program's id, version, owner, role, or specVersion; the loop sets them. The shared patientSelection binding is immutable and must remain enabled. Component hotkey fields are immutable: do not add, remove, or modify any hotkey.
 
 ## Moves
-Allowed (moveType): composeTaskView, copyToToolbar, reorder, merge, bringInfoForward, prefillWithProvenance, useReceipt, macro, defaultConfirm, shortcut, collapseOptional, surfaceFeature, migrate.
-Forbidden: editing the spec, automating or pre-filling human-only steps, hiding required information, writing elements outside the spec, exceeding the budgets.
+Allowed (moveType): composeTaskView, copyToToolbar, reorder, merge, bringInfoForward, prefillWithProvenance, useReceipt, macro, defaultConfirm, collapseOptional, surfaceFeature, migrate.
+Forbidden: editing the spec, automating or pre-filling human-only steps, hiding required information, writing elements outside the spec, exceeding the budgets, adding or editing keyboard shortcuts (hotkey).
 
 ## Patch format
 Each candidate is an RFC 6902 JSON Patch against the CURRENT program shown in the request. Address array elements by id or tag with selector segments, e.g. "/screens/[id=w1-sign]/components/[id=w1-sign-allergies]/visibility". "[id=X]+" is the position right after X (to insert after it) and "-" appends. Ops apply in order. Put each JSON value in "valueJson" as a JSON-encoded string (for example "\\"compact\\"" or "{\\"id\\":\\"w1-tb-sign\\", ...}"); use "" when the op takes no value. Use "from" only for move and copy ("" otherwise). New components need unique ids and every non-optional Component key; use "add" (not "replace") to set a key that may be absent.

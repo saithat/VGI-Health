@@ -42,6 +42,15 @@ export function applyToProgram(
   for (const key of ['id', 'owner', 'role', 'version', 'specVersion','patientSelection'] as const) {
     if (parsed.data[key] !== program[key]) throw new Error(`Candidate may not change program metadata: ${key}`);
   }
+  // New specification for owner review: hotkey edits are frozen so agents
+  // optimize layout and workflow structure rather than keyboard shortcuts.
+  const prevHotkeys = new Map(allComponents(program).map(({ component }) => [component.id, component.hotkey]));
+  for (const { component } of allComponents(parsed.data)) {
+    const before = prevHotkeys.get(component.id);
+    if (component.hotkey !== before) {
+      throw new Error(`Candidate may not add, remove, or modify hotkey on component: ${component.id}`);
+    }
+  }
   const out: Program = { ...parsed.data, version: next.version };
   if (next.specVersion !== undefined) out.specVersion = next.specVersion;
   if(nextDesign!==undefined)withDesign(out,nextDesign);

@@ -144,15 +144,28 @@ def noteEntryOps (notes : List NoteText) (element : String) (v : Value)
   | some a => activate ++ (List.replicate a.selections [.point, .click]).flatten ++
       List.replicate (min (typedLen v) a.typedCharacters) .key
 
+/-- New specification for owner review: a hotkey fires only on a button whose
+non-empty hotkey is unique among shown buttons on the current screen, matching
+`Render/Ui.lean` and `app/src/lean-ui/painter.ts`. -/
+def hotkeyActive (ctx : Context) (s : State) (c : Component) : Bool :=
+  match c.kind, c.hotkey? with
+  | .button _, some hk =>
+      hk.toList.any (!·.isWhitespace) &&
+      ((shown ctx s).filter fun d => match d.kind, d.hotkey? with
+        | .button _, some hk' => hk' == hk
+        | _, _ => false).length == 1
+  | _, _ => false
+
 def actionOps (ctx : Context) (params : PersonaParams) (s : State) (e : Event)
-    (rng : UInt64) (notes : List NoteText := []) : List Op × UInt64 := Id.run do
+    (rng : UInt64) (notes : List NoteText := []) (allowHotkey : Bool := true) : List Op × UInt64 := Id.run do
   let mut seed := rng
   let mut mouse := true
-  if let some c := (eventComp e).bind (shownComp? ctx.sp ctx.prog ctx.facts s) then
-    if c.hotkey?.isSome then
-      let (n, next) := draw seed 100
-      seed := next
-      mouse := n ≥ params.keyboardShare
+  if allowHotkey then
+    if let some c := (eventComp e).bind (shownComp? ctx.sp ctx.prog ctx.facts s) then
+      if hotkeyActive ctx s c then
+        let (n, next) := draw seed 100
+        seed := next
+        mouse := n ≥ params.keyboardShare
   let activate : List Op := if mouse then [.point, .click] else [.key]
   match e with
   -- New specification for owner review. Deleting a field costs one edit key.
