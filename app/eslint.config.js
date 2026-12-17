@@ -20,6 +20,7 @@ const boundary = {
             "/src/dashboard/data.ts",
             "/src/browser/data.ts",
             "/src/data/commitService.ts",
+            "/src/option1/host/kernelClient.ts",
           ].some((path) =>
             context.filename.replaceAll("\\", "/").endsWith(path),
           )

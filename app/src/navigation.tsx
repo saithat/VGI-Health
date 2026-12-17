@@ -8,6 +8,9 @@ const Browse = lazy(() =>
 const Dashboard = lazy(() =>
   import("./dashboard/Dashboard").then((m) => ({ default: m.Dashboard })),
 );
+const Option1 = lazy(() =>
+  import("./option1/Option1App").then((m) => ({ default: m.Option1App })),
+);
 
 export function navigate(to: string) {
   const url = new URL(to, location.href);
@@ -75,6 +78,8 @@ export function Router() {
     <Suspense fallback={<p role="status">Loading workspace…</p>}>
       {path === "/dashboard" ? (
         <Dashboard key={`${route}:${episode}`} />
+      ) : path === "/option1" ? (
+        <Option1 key={`${route}:${episode}`} />
       ) : path === "/browse" ? (
         <Browse key={`${route}:${episode}`} />
       ) : url.searchParams.get("workflow") === "adt" ? (

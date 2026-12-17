@@ -9,6 +9,7 @@ import react from "@vitejs/plugin-react";
 import { runsPlugin } from "./scripts/runs-plugin";
 import { tailscalePlugin } from "./scripts/tailscale-plugin";
 import { specReviewPlugin } from "./scripts/spec-review-plugin";
+import { kernelPlugin } from "./scripts/kernel-plugin";
 
 /** Same-origin guarded commit authority. */
 const commitProxy = {
@@ -51,6 +52,7 @@ export default defineConfig({
     specReviewPlugin(),
     tailscalePlugin(),
     tryBreakPlugin(),
+    kernelPlugin(),
     compressionPlugin(),
   ],
   test: { environment: "jsdom", include: ["tests/**/*.test.{ts,tsx,js}"] },
