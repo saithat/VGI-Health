@@ -53,6 +53,7 @@ export const bannerDataSchema = z.object({
   weight: z.string(),
   location: z.string(),
   encounterClass: z.string(),
+  identityCode: z.string(),
   allergies: z.array(z.string()),
 });
 

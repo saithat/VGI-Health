@@ -147,12 +147,12 @@ const FAVORITE_PRESETS: Record<
     { element: "doseUnit", value: { code: { c: "mg" } } },
     { element: "route", value: { code: { c: "PO" } } },
     { element: "freq", value: { code: { c: "TID" } } },
-    { element: "duration", value: { text: { s: "10 days" } } },
-    { element: "quantity", value: { text: { s: "30" } } },
-    { element: "refills", value: { code: { c: "0" } } },
-    { element: "prn", value: { flag: { b: false } } },
-    { element: "substitution", value: { flag: { b: true } } },
-    { element: "pharmacy", value: { text: { s: "Clinic Pharmacy" } } },
+    { element: "duration", value: { code: { c: "10d" } } },
+    { element: "quantity", value: { qty: { tenths: 300, unit: "none" } } },
+    { element: "refills", value: { qty: { tenths: 0, unit: "none" } } },
+    { element: "prn", value: { code: { c: "no" } } },
+    { element: "substitution", value: { code: { c: "yes" } } },
+    { element: "pharmacy", value: { code: { c: "clinic-pharmacy" } } },
     { element: "indication", value: { text: { s: "Acute bacterial sinusitis" } } },
     { element: "orderDiagnosis", value: { code: { c: "J01.90" } } },
   ],
@@ -162,12 +162,12 @@ const FAVORITE_PRESETS: Record<
     { element: "doseUnit", value: { code: { c: "mg" } } },
     { element: "route", value: { code: { c: "PO" } } },
     { element: "freq", value: { code: { c: "daily" } } },
-    { element: "duration", value: { text: { s: "90 days" } } },
-    { element: "quantity", value: { text: { s: "90" } } },
-    { element: "refills", value: { code: { c: "3" } } },
-    { element: "prn", value: { flag: { b: false } } },
-    { element: "substitution", value: { flag: { b: true } } },
-    { element: "pharmacy", value: { text: { s: "Clinic Pharmacy" } } },
+    { element: "duration", value: { code: { c: "90d" } } },
+    { element: "quantity", value: { qty: { tenths: 900, unit: "none" } } },
+    { element: "refills", value: { qty: { tenths: 30, unit: "none" } } },
+    { element: "prn", value: { code: { c: "no" } } },
+    { element: "substitution", value: { code: { c: "yes" } } },
+    { element: "pharmacy", value: { code: { c: "clinic-pharmacy" } } },
     { element: "indication", value: { text: { s: "Essential hypertension" } } },
     { element: "orderDiagnosis", value: { code: { c: "I10" } } },
   ],
@@ -177,12 +177,12 @@ const FAVORITE_PRESETS: Record<
     { element: "doseUnit", value: { code: { c: "mg" } } },
     { element: "route", value: { code: { c: "PO" } } },
     { element: "freq", value: { code: { c: "BID" } } },
-    { element: "duration", value: { text: { s: "90 days" } } },
-    { element: "quantity", value: { text: { s: "180" } } },
-    { element: "refills", value: { code: { c: "3" } } },
-    { element: "prn", value: { flag: { b: false } } },
-    { element: "substitution", value: { flag: { b: true } } },
-    { element: "pharmacy", value: { text: { s: "Clinic Pharmacy" } } },
+    { element: "duration", value: { code: { c: "90d" } } },
+    { element: "quantity", value: { qty: { tenths: 1800, unit: "none" } } },
+    { element: "refills", value: { qty: { tenths: 30, unit: "none" } } },
+    { element: "prn", value: { code: { c: "no" } } },
+    { element: "substitution", value: { code: { c: "yes" } } },
+    { element: "pharmacy", value: { code: { c: "clinic-pharmacy" } } },
     { element: "indication", value: { text: { s: "Type 2 diabetes mellitus" } } },
     { element: "orderDiagnosis", value: { code: { c: "E11.9" } } },
   ],
@@ -330,6 +330,12 @@ function buildSnapshot(
 ): Record<string, unknown> {
   const bannerParsed = jsonRecordSchema.safeParse(session.display["banner"]);
   const banner = bannerParsed.success ? bannerParsed.data : {};
+  const idParsed = z
+    .object({ initials: z.string(), sex: z.string(), ageYears: z.number() })
+    .safeParse(session.facts["identity"]);
+  const identityCode = idParsed.success
+    ? `${idParsed.data.initials}/${idParsed.data.sex}/${idParsed.data.ageYears}`
+    : "";
   const allergies = extractListStrings(session.display["allergies"], ["substance", "name", "display", "label"]);
   const meds = extractListStrings(session.display["meds"], ["name", "drug", "display", "label"]);
 
@@ -381,6 +387,7 @@ function buildSnapshot(
         weight: readString(banner, "weight", ""),
         location: readString(banner, "location", ""),
         encounterClass: readString(banner, "encounterClass", ""),
+        identityCode,
         allergies,
       },
       interruptiveAlert,

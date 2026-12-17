@@ -44,6 +44,9 @@ export function PatientBanner() {
               <Badge color="gray" variant="light">
                 Sex: {banner.sex || "—"}
               </Badge>
+              <Badge color="gray" variant="light" data-vgi-identity-code={banner.identityCode}>
+                ID: {banner.identityCode || "—"}
+              </Badge>
               <Badge color="teal" variant="light">
                 Weight: {banner.weight || "Not recorded"}
               </Badge>
