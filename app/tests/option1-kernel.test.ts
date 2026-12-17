@@ -1,6 +1,11 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { createKernelRuntime } from "../scripts/kernel-plugin";
-import { kernelSnapshotSchema, patientsResponseSchema } from "../src/option1/host/types";
+import {
+  kernelSnapshotSchema,
+  patientsResponseSchema,
+  rolloutResponseSchema,
+  rulesResponseSchema,
+} from "../src/option1/host/types";
 
 describe("Option 1 native Lean kernel runtime", () => {
   const runtime = createKernelRuntime();
@@ -48,5 +53,44 @@ describe("Option 1 native Lean kernel runtime", () => {
     expect(favSnap.mustShow.commitGuards.signOrders.missingEntries.length).toBeLessThan(
       initSnap.mustShow.commitGuards.signOrders.missingEntries.length,
     );
+  });
+
+  it("configures hospital rules in Spec JSON and detects broken clinician workflows in rollout", async () => {
+    const getRes = await runtime.handle("GET", "/__kernel/rules");
+    expect(getRes.status).toBe(200);
+    const initial = rulesResponseSchema.parse(getRes.payload);
+    expect(initial.policy.requireAntibioticStewardship).toBe(false);
+
+    // Baseline rollout: all clinicians compatible under default v1 policy
+    const baseRolloutRes = await runtime.handle("POST", "/__kernel/rollout", {
+      policy: initial.policy,
+    });
+    expect(baseRolloutRes.status).toBe(200);
+    const baseRollout = rolloutResponseSchema.parse(baseRolloutRes.payload);
+    expect(baseRollout.results.length).toBe(3);
+    for (const row of baseRollout.results) {
+      expect(row.status).toBe("compatible");
+    }
+
+    // Enable a new clinical rule in Spec JSON (zero new Lean proofs)
+    const stricterPolicy = {
+      ...initial.policy,
+      requireAntibioticStewardship: true,
+    };
+    const saveRes = await runtime.handle("POST", "/__kernel/rules", stricterPolicy);
+    expect(saveRes.status).toBe(200);
+    const saved = rulesResponseSchema.parse(saveRes.payload);
+    expect(saved.summary.signOrdersEntries).toBe(initial.summary.signOrdersEntries + 1);
+
+    // Rollout impact check must detect migration_required with exact native Lean refusal
+    const strictRolloutRes = await runtime.handle("POST", "/__kernel/rollout", {
+      policy: stricterPolicy,
+    });
+    expect(strictRolloutRes.status).toBe(200);
+    const strictRollout = rolloutResponseSchema.parse(strictRolloutRes.payload);
+    for (const row of strictRollout.results) {
+      expect(row.status).toBe("migration_required");
+      expect(row.blockingReason).toContain("stewardshipJustification");
+    }
   });
 });

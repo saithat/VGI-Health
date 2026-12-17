@@ -1,9 +1,14 @@
 import {
   kernelSnapshotSchema,
   patientsResponseSchema,
+  rolloutResponseSchema,
+  rulesResponseSchema,
   type ClinicalAction,
   type KernelSnapshot,
   type PatientSummary,
+  type RolloutResponse,
+  type RulePolicy,
+  type RulesResponse,
 } from "./types";
 
 async function parseError(res: Response): Promise<string> {
@@ -46,4 +51,30 @@ export async function dispatchKernelAction(
   });
   if (!res.ok) throw new Error(await parseError(res));
   return kernelSnapshotSchema.parse(await res.json());
+}
+
+export async function fetchRules(): Promise<RulesResponse> {
+  const res = await fetch("/__kernel/rules", { cache: "no-store" });
+  if (!res.ok) throw new Error(await parseError(res));
+  return rulesResponseSchema.parse(await res.json());
+}
+
+export async function saveRules(policy: RulePolicy): Promise<RulesResponse> {
+  const res = await fetch("/__kernel/rules", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(policy),
+  });
+  if (!res.ok) throw new Error(await parseError(res));
+  return rulesResponseSchema.parse(await res.json());
+}
+
+export async function generateRollout(policy: RulePolicy): Promise<RolloutResponse> {
+  const res = await fetch("/__kernel/rollout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ policy }),
+  });
+  if (!res.ok) throw new Error(await parseError(res));
+  return rolloutResponseSchema.parse(await res.json());
 }

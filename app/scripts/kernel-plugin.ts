@@ -49,6 +49,30 @@ const eventBodySchema = z.object({
   action: actionSchema,
 });
 
+const rulePolicySchema = z.object({
+  requirePatientIdReentry: z.boolean(),
+  requireDosingWeightKg: z.boolean(),
+  requireAllergyReview: z.boolean(),
+  requireCurrentMedsReview: z.boolean(),
+  requireIndication: z.boolean(),
+  requireOrderDiagnosis: z.boolean(),
+  requireAntibioticStewardship: z.boolean(),
+  drugAllergyAlertTier: z.enum(["interruptive", "passive"]),
+});
+
+type RulePolicy = z.infer<typeof rulePolicySchema>;
+
+const DEFAULT_RULE_POLICY: RulePolicy = {
+  requirePatientIdReentry: true,
+  requireDosingWeightKg: true,
+  requireAllergyReview: true,
+  requireCurrentMedsReview: true,
+  requireIndication: true,
+  requireOrderDiagnosis: true,
+  requireAntibioticStewardship: false,
+  drugAllergyAlertTier: "interruptive",
+};
+
 const patientIndexSchema = z.object({
   referenceDate: z.string(),
   patients: z.array(
@@ -93,11 +117,7 @@ const receiptSchema = z.object({
   info: z.string(),
 });
 
-const popupSchema = z.object({
-  alert: z.string(),
-  label: z.string().optional(),
-  reason: z.string().optional(),
-});
+const popupTupleSchema = z.tuple([z.string(), z.string()]);
 
 const W1_REQUIRED_ENTRIES = [
   "patientIdReentry",
@@ -324,9 +344,88 @@ function extractListStrings(value: unknown, keys: string[]): string[] {
   });
 }
 
+function buildEffectiveSpec(
+  baseSpec: Record<string, unknown>,
+  policy: RulePolicy,
+): Record<string, unknown> {
+  const baseEntries = Array.isArray(baseSpec["entries"]) ? baseSpec["entries"] : [];
+  const baseElements = Array.isArray(baseSpec["elements"]) ? baseSpec["elements"] : [];
+  const baseReviews = Array.isArray(baseSpec["reviews"]) ? baseSpec["reviews"] : [];
+  const baseAlerts = Array.isArray(baseSpec["alerts"]) ? baseSpec["alerts"] : [];
+
+  const disabledEntries = new Set<string>();
+  if (!policy.requirePatientIdReentry) disabledEntries.add("patientIdReentry");
+  if (!policy.requireDosingWeightKg) disabledEntries.add("dosingWeight");
+  if (!policy.requireIndication) disabledEntries.add("indication");
+  if (!policy.requireOrderDiagnosis) disabledEntries.add("orderDiagnosis");
+
+  const entries = baseEntries.filter((item) => {
+    const parsed = z.object({ commit: z.string(), element: z.string() }).safeParse(item);
+    if (!parsed.success) return true;
+    if (parsed.data.commit === "signOrders" && disabledEntries.has(parsed.data.element)) {
+      return false;
+    }
+    return true;
+  });
+
+  const elements = [...baseElements];
+  if (policy.requireAntibioticStewardship) {
+    const hasEl = elements.some((el) => {
+      const p = z.object({ id: z.string() }).safeParse(el);
+      return p.success && p.data.id === "stewardshipJustification";
+    });
+    if (!hasEl) {
+      elements.push({
+        id: "stewardshipJustification",
+        label: "Antibiotic stewardship justification",
+        kind: "text",
+        humanOnly: true,
+        prefill: "never",
+        friction: "compliance",
+        fhirTarget: "MedicationRequest.note.text",
+        enteredBy: ["physician", "np", "surgeon"],
+      });
+    }
+    entries.push({
+      commit: "signOrders",
+      element: "stewardshipJustification",
+      perOrderLine: false,
+      when: "always",
+    });
+  }
+
+  const disabledReviews = new Set<string>();
+  if (!policy.requireAllergyReview) disabledReviews.add("allergyList");
+  if (!policy.requireCurrentMedsReview) disabledReviews.add("currentMeds");
+
+  const reviews = baseReviews.filter((item) => {
+    const parsed = z.object({ commit: z.string(), info: z.string() }).safeParse(item);
+    if (!parsed.success) return true;
+    if (parsed.data.commit === "signOrders" && disabledReviews.has(parsed.data.info)) {
+      return false;
+    }
+    return true;
+  });
+
+  const alerts = baseAlerts.map((item) => {
+    const parsed = jsonRecordSchema.safeParse(item);
+    if (!parsed.success || parsed.data["id"] !== "drugAllergyOrder") return item;
+    return { ...parsed.data, tier: policy.drugAllergyAlertTier };
+  });
+
+  return {
+    ...baseSpec,
+    elements,
+    entries,
+    reviews,
+    alerts,
+  };
+}
+
 function buildSnapshot(
   session: Session,
   alertLabels: Map<string, string>,
+  policy: RulePolicy,
 ): Record<string, unknown> {
   const bannerParsed = jsonRecordSchema.safeParse(session.display["banner"]);
   const banner = bannerParsed.success ? bannerParsed.data : {};
@@ -360,19 +459,31 @@ function buildSnapshot(
 
   let interruptiveAlert: { id: string; label: string; detail: string } | null = null;
   const popupRaw = session.state["popup"];
-  if (popupRaw && typeof popupRaw === "object") {
-    const parsedPopup = popupSchema.safeParse(popupRaw);
-    if (parsedPopup.success) {
-      interruptiveAlert = {
-        id: parsedPopup.data.alert,
-        label: parsedPopup.data.label ?? alertLabels.get(parsedPopup.data.alert) ?? parsedPopup.data.alert,
-        detail: parsedPopup.data.reason ?? "Clinical safety alert triggered by native Lean guard.",
-      };
-    }
+  const parsedPopup = popupTupleSchema.safeParse(popupRaw);
+  if (parsedPopup.success) {
+    const [alertId, alertKey] = parsedPopup.data;
+    interruptiveAlert = {
+      id: alertId,
+      label: alertLabels.get(alertId) ?? alertId,
+      detail: `Triggered by native Lean clinical guard (${alertKey}). Human acknowledgment required before signing.`,
+    };
   }
 
-  const missingEntries = W1_REQUIRED_ENTRIES.filter((el) => !(el in captured));
-  const missingReviews = (["allergyList", "currentMeds"] as const).filter((info) => !reviewedInfos.has(info));
+  const activeRequiredEntries: string[] = W1_REQUIRED_ENTRIES.filter((el) => {
+    if (el === "patientIdReentry" && !policy.requirePatientIdReentry) return false;
+    if (el === "dosingWeight" && !policy.requireDosingWeightKg) return false;
+    if (el === "indication" && !policy.requireIndication) return false;
+    if (el === "orderDiagnosis" && !policy.requireOrderDiagnosis) return false;
+    return true;
+  });
+  if (policy.requireAntibioticStewardship) {
+    activeRequiredEntries.push("stewardshipJustification");
+  }
+  const missingEntries = activeRequiredEntries.filter((el) => !(el in captured));
+  const activeRequiredReviews = (["allergyList", "currentMeds"] as const).filter((info) =>
+    info === "allergyList" ? policy.requireAllergyReview : policy.requireCurrentMedsReview,
+  );
+  const missingReviews = activeRequiredReviews.filter((info) => !reviewedInfos.has(info));
 
   return {
     sessionId: session.id,
@@ -436,6 +547,7 @@ export function createKernelRuntime(): KernelRuntime {
   let userCache: { id: string; role: string } | null = null;
   let alertLabels = new Map<string, string>();
   let reviewButtons = new Map<string, { screen: string; comp: string }>();
+  let activePolicy: RulePolicy = { ...DEFAULT_RULE_POLICY };
   const sessions = new Map<string, Session>();
 
   function ensureLoaded() {
@@ -489,7 +601,28 @@ export function createKernelRuntime(): KernelRuntime {
     if (!specCache || !programCache || !userCache || !kernel) {
       throw new Error("Kernel failed to initialize");
     }
-    return { kernel, spec: specCache, program: programCache, user: userCache };
+    const effectiveSpec = buildEffectiveSpec(specCache, activePolicy);
+    return { kernel, baseSpec: specCache, spec: effectiveSpec, program: programCache, user: userCache };
+  }
+
+  function summarizeSpec(spec: Record<string, unknown>) {
+    const entries = Array.isArray(spec["entries"]) ? spec["entries"] : [];
+    const reviews = Array.isArray(spec["reviews"]) ? spec["reviews"] : [];
+    const alerts = Array.isArray(spec["alerts"]) ? spec["alerts"] : [];
+    const signOrdersEntries = entries.filter((e) => {
+      const p = z.object({ commit: z.string() }).safeParse(e);
+      return p.success && p.data.commit === "signOrders";
+    });
+    const signOrdersReviews = reviews.filter((r) => {
+      const p = z.object({ commit: z.string() }).safeParse(r);
+      return p.success && p.data.commit === "signOrders";
+    });
+    return {
+      totalEntries: entries.length,
+      signOrdersEntries: signOrdersEntries.length,
+      signOrdersReviews: signOrdersReviews.length,
+      totalAlerts: alerts.length,
+    };
   }
 
   async function handle(
@@ -498,6 +631,141 @@ export function createKernelRuntime(): KernelRuntime {
     body?: unknown,
   ): Promise<{ status: number; payload: unknown }> {
     try {
+      if (url === "/__kernel/rules" && method === "GET") {
+        const { spec } = ensureLoaded();
+        return {
+          status: 200,
+          payload: { policy: activePolicy, summary: summarizeSpec(spec) },
+        };
+      }
+
+      if (url === "/__kernel/rules" && method === "POST") {
+        const parsed = rulePolicySchema.parse(body);
+        activePolicy = parsed;
+        const { spec } = ensureLoaded();
+        return {
+          status: 200,
+          payload: { policy: activePolicy, summary: summarizeSpec(spec) },
+        };
+      }
+
+      if (url === "/__kernel/rollout" && method === "POST") {
+        const policy = body && typeof body === "object" && "policy" in body
+          ? rulePolicySchema.parse(jsonRecordSchema.parse(body)["policy"])
+          : activePolicy;
+        const { kernel: k, baseSpec, program, user } = ensureLoaded();
+        const candidateSpec = buildEffectiveSpec(baseSpec, policy);
+        const idx = patientIndexSchema.parse(JSON.parse(readFileSync(indexPath, "utf8")));
+        const samplePatient = idx.patients.find((p) => p.penicillinAllergy) ?? idx.patients[0];
+        if (!samplePatient) return { status: 500, payload: { error: "No synthetic patient fixtures available" } };
+        const bundle = jsonRecordSchema.parse(
+          JSON.parse(readFileSync(resolve(root, "fixtures/synthea", samplePatient.file), "utf8")),
+        );
+        const factsRes = factsOutputSchema.parse(
+          await k.call("facts", {
+            bundle,
+            context: {
+              today: idx.referenceDate,
+              now: 540,
+              receipts: [],
+              record: [["viewerPersona", "P1"]],
+            },
+          }),
+        );
+        const idParsed = z
+          .object({ initials: z.string(), sex: z.string(), ageYears: z.number() })
+          .safeParse(factsRes.facts["identity"]);
+        const identityCode = idParsed.success
+          ? `${idParsed.data.initials}/${idParsed.data.sex}/${idParsed.data.ageYears}`
+          : "";
+
+        const clinicians = [
+          { id: "P1", role: "Primary Care Physician", workspace: "app/src/option1/clinicians/P1/Workspace.tsx", favorite: "lisinopril" as const },
+          { id: "P2", role: "Emergency Physician", workspace: "app/src/option1/clinicians/P2/Workspace.tsx", favorite: "amoxicillin" as const },
+          { id: "P3", role: "Pediatric / Outpatient NP", workspace: "app/src/option1/clinicians/P3/Workspace.tsx", favorite: "metformin" as const },
+        ];
+
+        const results = [];
+        for (const clinician of clinicians) {
+          let state = jsonRecordSchema.parse(
+            await k.call("init", { spec: candidateSpec, program, facts: factsRes.facts, user }),
+          );
+          const stepOn = async (screen: string, event: Record<string, unknown>) => {
+            const out = stepOutputSchema.parse(
+              await k.call("step", {
+                spec: candidateSpec,
+                program,
+                facts: factsRes.facts,
+                user,
+                state: { ...state, screen },
+                event,
+              }),
+            );
+            state = out.state;
+            return out.result;
+          };
+
+          // Replay the clinician's current workflow sequence under the candidate Spec
+          for (const item of FAVORITE_PRESETS[clinician.favorite]) {
+            const target = W1_ELEMENT_MAP[item.element];
+            if (target) await stepOn(target.screen, { enter: { comp: target.comp, value: item.value } });
+          }
+          await stepOn("w1Rooming", { enter: { comp: "w1Rooming.weight", value: { qty: { tenths: 720, unit: "kg" } } } });
+          await stepOn("w1Orders", { enter: { comp: "w1Orders.dosingWeight", value: { qty: { tenths: 720, unit: "kg" } } } });
+          await stepOn("w1Sign", { enter: { comp: "w1Sign.patientIdReentry", value: { text: { s: identityCode } } } });
+
+          const receipts = Array.isArray(state["receipts"]) ? state["receipts"] : [];
+          state = {
+            ...state,
+            receipts: [
+              ...receipts,
+              { info: "allergyList", dataVersion: 0, time: 540, user: user.id, role: user.role },
+              { info: "currentMeds", dataVersion: 0, time: 540, user: user.id, role: user.role },
+            ],
+          };
+
+          let signRes = await stepOn("w1Sign", { click: { comp: "w1Sign.commit.signOrders" } });
+          let triggeredAlert: string | null = null;
+          for (let tries = 0; tries < 4; tries++) {
+            const popupParsed = popupTupleSchema.safeParse(state["popup"]);
+            if (!popupParsed.success) break;
+            const [alertId] = popupParsed.data;
+            triggeredAlert = triggeredAlert ? `${triggeredAlert}, ${alertId}` : alertId;
+            await stepOn("w1Sign", { ack: { alert: alertId } });
+            signRes = await stepOn("w1Sign", { click: { comp: "w1Sign.commit.signOrders" } });
+          }
+
+          const commits = Array.isArray(state["commits"]) ? state["commits"] : [];
+          const signed = commits.includes("signOrders");
+          const blockingReason =
+            !signed && typeof signRes === "object" && "blocked" in signRes
+              ? signRes.blocked.reason
+              : null;
+
+          results.push({
+            clinician: clinician.id,
+            role: clinician.role,
+            workspace: clinician.workspace,
+            status: signed ? "compatible" : "migration_required",
+            blockingReason,
+            triggeredAlert,
+            recommendedAction: signed
+              ? "No UI migration needed — existing workflow passes native Lean guard."
+              : `Run night agent on ${clinician.workspace} to satisfy "${blockingReason ?? "new rule"}" and verify with gate:option1.`,
+          });
+        }
+
+        return {
+          status: 200,
+          payload: {
+            policy,
+            summary: summarizeSpec(candidateSpec),
+            samplePatient: samplePatient.name ?? samplePatient.id,
+            results,
+          },
+        };
+      }
+
       if (url === "/__kernel/patients" && method === "GET") {
         const idx = patientIndexSchema.parse(JSON.parse(readFileSync(indexPath, "utf8")));
         const sorted = [...idx.patients].sort((a, b) => {
@@ -552,7 +820,7 @@ export function createKernelRuntime(): KernelRuntime {
           lastResult: "ok",
         };
         sessions.set(session.id, session);
-        return { status: 200, payload: buildSnapshot(session, alertLabels) };
+        return { status: 200, payload: buildSnapshot(session, alertLabels, activePolicy) };
       }
 
       if (url === "/__kernel/session/event" && method === "POST") {
@@ -594,7 +862,7 @@ export function createKernelRuntime(): KernelRuntime {
             if (!has) {
               session.state = {
                 ...session.state,
-                receipts: [...existing, { info: action.info, dataVersion: 0, at: 540, by: user.id, role: user.role }],
+                receipts: [...existing, { info: action.info, dataVersion: 0, time: 540, user: user.id, role: user.role }],
               };
             }
             session.lastResult = "ok";
@@ -614,7 +882,7 @@ export function createKernelRuntime(): KernelRuntime {
           }
         }
 
-        return { status: 200, payload: buildSnapshot(session, alertLabels) };
+        return { status: 200, payload: buildSnapshot(session, alertLabels, activePolicy) };
       }
 
       return { status: 404, payload: { error: "Unknown kernel endpoint" } };

@@ -94,3 +94,49 @@ export const kernelSnapshotSchema = z.object({
 });
 
 export type KernelSnapshot = z.infer<typeof kernelSnapshotSchema>;
+
+export const rulePolicySchema = z.object({
+  requirePatientIdReentry: z.boolean(),
+  requireDosingWeightKg: z.boolean(),
+  requireAllergyReview: z.boolean(),
+  requireCurrentMedsReview: z.boolean(),
+  requireIndication: z.boolean(),
+  requireOrderDiagnosis: z.boolean(),
+  requireAntibioticStewardship: z.boolean(),
+  drugAllergyAlertTier: z.enum(["interruptive", "passive"]),
+});
+
+export type RulePolicy = z.infer<typeof rulePolicySchema>;
+
+export const specSummarySchema = z.object({
+  totalEntries: z.number(),
+  signOrdersEntries: z.number(),
+  signOrdersReviews: z.number(),
+  totalAlerts: z.number(),
+});
+
+export const rulesResponseSchema = z.object({
+  policy: rulePolicySchema,
+  summary: specSummarySchema,
+});
+
+export type RulesResponse = z.infer<typeof rulesResponseSchema>;
+
+export const rolloutResultSchema = z.object({
+  clinician: z.string(),
+  role: z.string(),
+  workspace: z.string(),
+  status: z.enum(["compatible", "migration_required"]),
+  blockingReason: z.string().nullable(),
+  triggeredAlert: z.string().nullable(),
+  recommendedAction: z.string(),
+});
+
+export const rolloutResponseSchema = z.object({
+  policy: rulePolicySchema,
+  summary: specSummarySchema,
+  samplePatient: z.string(),
+  results: z.array(rolloutResultSchema),
+});
+
+export type RolloutResponse = z.infer<typeof rolloutResponseSchema>;
