@@ -77,6 +77,48 @@ export const commitGuardSchema = z.object({
   missingReviews: z.array(z.string()),
 });
 
+export const chartDataSchema = z.object({
+  vitals: z.array(z.object({ name: z.string(), value: z.string(), unit: z.string(), date: z.string() })),
+  labs: z.array(
+    z.object({
+      name: z.string(),
+      value: z.string(),
+      unit: z.string(),
+      refRange: z.string(),
+      abnormal: z.boolean(),
+      date: z.string(),
+    }),
+  ),
+  problems: z.array(z.object({ name: z.string(), code: z.string(), status: z.string(), onset: z.string() })),
+  notes: z.array(
+    z.object({
+      id: z.string(),
+      noteType: z.string(),
+      author: z.string(),
+      date: z.string(),
+      status: z.string(),
+      text: z.string(),
+    }),
+  ),
+  encounters: z.array(
+    z.object({
+      encType: z.string(),
+      encClass: z.string(),
+      start: z.string(),
+      provider: z.string(),
+      location: z.string(),
+    }),
+  ),
+});
+
+export const traceEventSchema = z.object({
+  index: z.number(),
+  timestampMs: z.number(),
+  actionType: z.string(),
+  detail: z.string(),
+  result: z.string(),
+});
+
 export const kernelSnapshotSchema = z.object({
   sessionId: z.string(),
   patientId: z.string(),
@@ -88,6 +130,8 @@ export const kernelSnapshotSchema = z.object({
       signOrders: commitGuardSchema,
     }),
   }),
+  chart: chartDataSchema,
+  trace: z.array(traceEventSchema),
   captured: z.record(z.string(), z.unknown()),
   commits: z.array(z.string()),
   lastResult: stepResultSchema,

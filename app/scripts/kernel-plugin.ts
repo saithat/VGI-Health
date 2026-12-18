@@ -308,6 +308,14 @@ class NativeLeanKernel {
   }
 }
 
+interface TraceEvent {
+  index: number;
+  timestampMs: number;
+  actionType: string;
+  detail: string;
+  result: string;
+}
+
 interface Session {
   id: string;
   patientId: string;
@@ -315,6 +323,7 @@ interface Session {
   display: Record<string, unknown>;
   state: Record<string, unknown>;
   lastResult: z.infer<typeof stepResultSchema>;
+  trace: TraceEvent[];
 }
 
 function readString(obj: Record<string, unknown>, key: string, fallback = ""): string {
@@ -485,6 +494,86 @@ function buildSnapshot(
   );
   const missingReviews = activeRequiredReviews.filter((info) => !reviewedInfos.has(info));
 
+  const vitals = (Array.isArray(session.display["vitals"]) ? session.display["vitals"] : [])
+    .slice(0, 16)
+    .map((item) => {
+      const r = jsonRecordSchema.safeParse(item);
+      return r.success
+        ? {
+            name: readString(r.data, "name"),
+            value: readString(r.data, "value"),
+            unit: readString(r.data, "unit"),
+            date: readString(r.data, "date").slice(0, 10),
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const labs = (Array.isArray(session.display["labs"]) ? session.display["labs"] : [])
+    .slice(0, 24)
+    .map((item) => {
+      const r = jsonRecordSchema.safeParse(item);
+      return r.success
+        ? {
+            name: readString(r.data, "name"),
+            value: readString(r.data, "value"),
+            unit: readString(r.data, "unit"),
+            refRange: readString(r.data, "refRange"),
+            abnormal: Boolean(r.data["abnormal"]),
+            date: readString(r.data, "date").slice(0, 10),
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const problems = (Array.isArray(session.display["problems"]) ? session.display["problems"] : [])
+    .slice(0, 20)
+    .map((item) => {
+      const r = jsonRecordSchema.safeParse(item);
+      return r.success
+        ? {
+            name: readString(r.data, "name"),
+            code: readString(r.data, "code"),
+            status: readString(r.data, "status"),
+            onset: readString(r.data, "onset").slice(0, 10),
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const notes = (Array.isArray(session.display["notes"]) ? session.display["notes"] : [])
+    .slice(0, 8)
+    .map((item) => {
+      const r = jsonRecordSchema.safeParse(item);
+      return r.success
+        ? {
+            id: readString(r.data, "id"),
+            noteType: readString(r.data, "noteType", "Clinical Note"),
+            author: readString(r.data, "author"),
+            date: readString(r.data, "date").slice(0, 10),
+            status: readString(r.data, "status"),
+            text: readString(r.data, "text").trim().slice(0, 2000),
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const encounters = (Array.isArray(session.display["encounters"]) ? session.display["encounters"] : [])
+    .slice(0, 12)
+    .map((item) => {
+      const r = jsonRecordSchema.safeParse(item);
+      return r.success
+        ? {
+            encType: readString(r.data, "encType"),
+            encClass: readString(r.data, "encClass"),
+            start: readString(r.data, "start").slice(0, 10),
+            provider: readString(r.data, "provider"),
+            location: readString(r.data, "location"),
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
   return {
     sessionId: session.id,
     patientId: session.patientId,
@@ -525,6 +614,14 @@ function buildSnapshot(
         },
       },
     },
+    chart: {
+      vitals,
+      labs,
+      problems,
+      notes,
+      encounters,
+    },
+    trace: session.trace,
     captured,
     commits,
     lastResult: session.lastResult,
@@ -818,6 +915,7 @@ export function createKernelRuntime(): KernelRuntime {
           display: factsRes.display,
           state: { ...stateRes, screen: "w1Orders" },
           lastResult: "ok",
+          trace: [],
         };
         sessions.set(session.id, session);
         return { status: 200, payload: buildSnapshot(session, alertLabels, activePolicy) };
@@ -881,6 +979,28 @@ export function createKernelRuntime(): KernelRuntime {
             if (resStep !== "ok") break;
           }
         }
+
+        const resultLabel =
+          typeof session.lastResult === "string"
+            ? session.lastResult
+            : `blocked: ${session.lastResult.blocked.reason}`;
+        const detail =
+          action.type === "enter"
+            ? action.element
+            : action.type === "markReviewed"
+              ? action.info
+              : action.type === "ackAlert"
+                ? action.alert
+                : action.type === "commit"
+                  ? action.commit
+                  : action.favorite;
+        session.trace.push({
+          index: session.trace.length + 1,
+          timestampMs: Date.now(),
+          actionType: action.type,
+          detail,
+          result: resultLabel,
+        });
 
         return { status: 200, payload: buildSnapshot(session, alertLabels, activePolicy) };
       }
