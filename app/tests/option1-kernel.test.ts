@@ -1,4 +1,5 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, expect, it } from "vitest";
+import { withData } from "./data";
 import { createKernelRuntime } from "../scripts/kernel-plugin";
 import {
   kernelSnapshotSchema,
@@ -7,7 +8,9 @@ import {
   rulesResponseSchema,
 } from "../src/option1/host/types";
 
-describe("Option 1 native Lean kernel runtime", () => {
+withData("programs/canonical/v1.json", "fixtures/synthea/index.json").describe(
+  "Option 1 native Lean kernel runtime",
+  () => {
   const runtime = createKernelRuntime();
 
   afterAll(() => {
